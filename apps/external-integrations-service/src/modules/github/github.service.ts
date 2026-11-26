@@ -3586,7 +3586,7 @@ export class GithubService implements OnModuleInit {
   >();
 
   /** The history octokit of an installation, reused for HISTORY_OCTOKIT_TTL_MS. */
-  private historyOctokit(installationId: number): Octokit {
+  public historyOctokit(installationId: number): Octokit {
     const now = Date.now();
     const cached = this.historyOctokits.get(installationId);
     if (cached && cached.expiresAt > now) return cached.octokit;
@@ -3603,7 +3603,7 @@ export class GithubService implements OnModuleInit {
     return octokit;
   }
 
-  private historyRequestOptions(): { signal: AbortSignal; retries: number } {
+  public historyRequestOptions(): { signal: AbortSignal; retries: number } {
     return {
       signal: AbortSignal.timeout(HISTORY_PROVIDER_TIMEOUT_MS),
       retries: 0,

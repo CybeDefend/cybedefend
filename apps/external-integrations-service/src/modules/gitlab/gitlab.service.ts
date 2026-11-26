@@ -3880,7 +3880,7 @@ export class GitlabService {
    * @param apiCall A function that performs the desired Axios API call. It will receive a valid access token.
    * @returns The result of the API call.
    */
-  private async callGitlabApi<T>(
+  public async callGitlabApi<T>(
     integration: GitlabIntegration,
     apiCall: (accessToken: string) => Promise<AxiosResponse<T>>,
   ): Promise<AxiosResponse<T>> {
