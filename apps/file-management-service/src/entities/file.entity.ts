@@ -20,6 +20,8 @@ export enum FileStatus {
 @Index('IDX_file_scan_status_updatedAt', ['status', 'updatedAt'])
 @Index('IDX_file_scan_scanId', ['scanId'])
 @Index('IDX_file_scan_projectId', ['projectId'])
+// Backs a listing by projectId ordered by createdAt.
+@Index('IDX_file_scan_project_created', ['projectId', 'createdAt'])
 export class FileScan {
   @UuidPrimaryColumn()
   id: string;

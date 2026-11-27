@@ -7,7 +7,7 @@ import { resolveProtoBasePath } from './proto-base-path';
 import { serviceAuthClientChannelOptions } from '../service-auth/service-auth.edition';
 import { grpcClientChannelCredentials } from '../service-auth/grpc-channel-credentials';
 
-interface GrpcClientConfig {
+export interface GrpcClientConfig {
   name: string;
   protoPackage: string;
   protoPath: string;
@@ -42,49 +42,56 @@ export const GRPC_KEEPALIVE_CHANNEL_OPTIONS = {
   'grpc.client_idle_timeout_ms': 24 * 60 * 60 * 1000,
 } as const;
 
+/**
+ * One gRPC client module: the channel credentials, service-auth options,
+ * message limits and keepalive policy every client of this service shares.
+ * Every client registration goes through it, so a channel cannot miss a
+ * change to that policy.
+ */
+export function registerGrpcClient(client: GrpcClientConfig): DynamicModule {
+  return ClientsModule.registerAsync([
+    {
+      name: client.name,
+      imports: [ConfigModule],
+      useFactory: (config: ConfigService) => {
+        const protoBasePath = resolveProtoBasePath({
+          nodeEnv: config.get<string>('NODE_ENV'),
+          override: config.get<string>('PROTO_BASE_PATH'),
+          devPath: join(process.cwd(), '../../libs/protos'),
+        });
+        return {
+          transport: Transport.GRPC,
+          options: {
+            package: client.protoPackage,
+            credentials: grpcClientChannelCredentials(client.protoPackage),
+            protoPath: join(protoBasePath, client.protoPath),
+            url: config.get<string>(client.envUrl, client.defaultUrl),
+            loader: {
+              includeDirs: [protoBasePath],
+              keepCase: false,
+              longs: String,
+              enums: String,
+              defaults: true,
+              oneofs: true,
+            },
+            channelOptions: {
+              ...serviceAuthClientChannelOptions(),
+              'grpc.max_send_message_length': 50 * 1024 * 1024, // 50MB
+              'grpc.max_receive_message_length': 50 * 1024 * 1024, // 50MB
+              ...GRPC_KEEPALIVE_CHANNEL_OPTIONS,
+            },
+          },
+        };
+      },
+      inject: [ConfigService],
+    },
+  ]);
+}
+
 @Module({})
 export class GrpcModule {
   static register(): DynamicModule {
-    // Modules contenant les providers dynamiques
-    const grpcClientModules = grpcClients.map((client) =>
-      ClientsModule.registerAsync([
-        {
-          name: client.name,
-          imports: [ConfigModule],
-          useFactory: (config: ConfigService) => {
-            const protoBasePath = resolveProtoBasePath({
-              nodeEnv: config.get<string>('NODE_ENV'),
-              override: config.get<string>('PROTO_BASE_PATH'),
-              devPath: join(process.cwd(), '../../libs/protos'),
-            });
-            return {
-              transport: Transport.GRPC,
-              options: {
-                package: client.protoPackage,
-                credentials: grpcClientChannelCredentials(client.protoPackage),
-                protoPath: join(protoBasePath, client.protoPath),
-                url: config.get<string>(client.envUrl, client.defaultUrl),
-                loader: {
-                  includeDirs: [protoBasePath],
-                  keepCase: false,
-                  longs: String,
-                  enums: String,
-                  defaults: true,
-                  oneofs: true,
-                },
-                channelOptions: {
-                  ...serviceAuthClientChannelOptions(),
-                  'grpc.max_send_message_length': 50 * 1024 * 1024, // 50MB
-                  'grpc.max_receive_message_length': 50 * 1024 * 1024, // 50MB
-                  ...GRPC_KEEPALIVE_CHANNEL_OPTIONS,
-                },
-              },
-            };
-          },
-          inject: [ConfigService],
-        },
-      ]),
-    );
+    const grpcClientModules = grpcClients.map(registerGrpcClient);
 
     return {
       module: GrpcModule,

@@ -60,6 +60,8 @@ import {
   FileServiceClient,
 } from '@grpc/file-management/file_management';
 import {
+  ORGANIZATION_SERVICE_NAME,
+  OrganizationServiceClient,
   PROJECT_SERVICE_NAME,
   ProjectServiceClient,
 } from '@grpc/global-management/global_management';
@@ -84,6 +86,7 @@ import {
 } from '../../core/constants/scan-failure-codes';
 import { verifyHmacSignature } from '../../core/utils/webhook-verify.util';
 import { RepositoryScanOptions } from '../../core/products/repository-link-product';
+import { assertOrganizationExists } from '../../core/utils/organization-exists.util';
 import {
   ENTITLEMENTS_PORT,
   EntitlementsPort,
@@ -178,6 +181,7 @@ export class GithubService implements OnModuleInit {
   private scanServiceClient!: ScanServiceClient;
   private fileServiceClient!: FileServiceClient;
   private projectServiceClient!: ProjectServiceClient;
+  private organizationServiceClient!: OrganizationServiceClient;
 
   private appId: number;
   private privateKey: string;
@@ -284,6 +288,10 @@ export class GithubService implements OnModuleInit {
     this.projectServiceClient =
       this.globalManagementClient.getService<ProjectServiceClient>(
         PROJECT_SERVICE_NAME,
+      );
+    this.organizationServiceClient =
+      this.globalManagementClient.getService<OrganizationServiceClient>(
+        ORGANIZATION_SERVICE_NAME,
       );
   }
 
@@ -493,22 +501,39 @@ export class GithubService implements OnModuleInit {
   }
 
   /**
-   * Lazy-fill the `github_branches` table for a repository on first read.
+   * Lazy-fill the `github_branches` table for a repository on first read:
+   * a full branch sync (see {@link syncBranches}) that also drops the branches
+   * GitHub no longer has and marks the repository's branches as synced.
+   */
+  private async lazyFillBranches(repo: GithubRepository): Promise<void> {
+    await this.syncBranches(repo, { removeStale: true });
+  }
+
+  /**
+   * Sync the `github_branches` rows of a repository with GitHub.
    *
-   * Fetches the full branch list from the GitHub API and reconciles it with
-   * our DB inside a single transaction:
+   * Fetches the full branch list from the GitHub API and writes it inside a
+   * single transaction:
    *   1. update `defaultBranch` on the parent repo if GitHub reports a drift
    *   2. upsert one row per fresh branch (idempotent on the unique
    *      `(repositoryId, name)` index), 500 rows per statement
-   *   3. delete orphan rows that no longer exist on GitHub
-   *   4. stamp `branchesSyncedAt = now` and save the parent repo
+   *   3. with `removeStale`, delete orphan rows that no longer exist on GitHub
+   *   4. with `removeStale`, stamp `branchesSyncedAt = now` and save the repo
    *
+   * Without `removeStale` the sync is upsert-only: it never deletes a row and
+   * leaves `branchesSyncedAt` as it was, so a later read still reconciles.
    * If any step throws, the whole transaction rolls back and
    * `branchesSyncedAt` stays NULL — the next call will retry.
+   *
+   * @returns the number of branches GitHub listed (all upserted).
    */
   @Span()
-  private async lazyFillBranches(repo: GithubRepository): Promise<void> {
+  private async syncBranches(
+    repo: GithubRepository,
+    { removeStale }: { removeStale: boolean },
+  ): Promise<number> {
     const startedAt = Date.now();
+    const logTag = removeStale ? 'BRANCHES_LAZY_FILL' : 'BRANCHES_UPSERT';
     const installationOctokit = this.createInstallationOctokit(
       repo.integration.installationId,
     );
@@ -544,7 +569,7 @@ export class GithubService implements OnModuleInit {
       if (page >= MAX_PAGES) {
         truncated = true;
         this.logger.warn(
-          `BRANCHES_LAZY_FILL repo=${repo.id} provider=github hit page cap ${MAX_PAGES}; branch list is truncated — skipping orphan reconciliation and leaving branchesSyncedAt unset so the next read retries`,
+          `${logTag} repo=${repo.id} provider=github hit page cap ${MAX_PAGES}; branch list is truncated — skipping orphan reconciliation and leaving branchesSyncedAt unset so the next read retries`,
         );
         break;
       }
@@ -572,12 +597,13 @@ export class GithubService implements OnModuleInit {
         })),
       );
 
-      // 3 & 4 only run for a COMPLETE sync. A truncated list (MAX_PAGES cap hit)
-      // must never drive the destructive NOT IN reconciliation — that would
-      // delete real branches beyond the fetched tail — and must not be cached,
-      // so branchesSyncedAt stays NULL and the next read retries. Upserts above
-      // are safe to keep (they only add the branches we did fetch).
-      if (!truncated) {
+      // 3 & 4 only run for a COMPLETE sync that asked for them. A truncated
+      // list (MAX_PAGES cap hit) must never drive the destructive NOT IN
+      // reconciliation — that would delete real branches beyond the fetched
+      // tail — and must not be cached, so branchesSyncedAt stays NULL and the
+      // next read retries. Upserts above are safe to keep (they only add the
+      // branches we did fetch).
+      if (removeStale && !truncated) {
         // 3. Orphan reconciliation — drop rows that no longer exist on GitHub.
         const names = branchesData.map((b) => b.name);
         await deleteStaleBranches(manager, GithubBranch, repo.id, names);
@@ -589,8 +615,86 @@ export class GithubService implements OnModuleInit {
     });
 
     this.logger.log(
-      `BRANCHES_LAZY_FILL repo=${repo.id} provider=github count=${branchesData.length} durationMs=${Date.now() - startedAt}`,
+      `${logTag} repo=${repo.id} provider=github count=${branchesData.length} durationMs=${Date.now() - startedAt}`,
     );
+    return branchesData.length;
+  }
+
+  /**
+   * Re-sync one GitHub installation of an organization with GitHub, without
+   * removing anything: the repositories GitHub lists are stored or refreshed,
+   * then every stored repository's branches are upserted. No branch is deleted
+   * and no repository is marked as branch-synced, so a partial or failing
+   * GitHub answer cannot drop real rows; the next read still reconciles.
+   *
+   * One repository's failure is logged and the others go on.
+   *
+   * @throws RpcException NOT_FOUND when the integration is not the
+   *   organization's, or the organization no longer exists.
+   */
+  @Span()
+  async reconcileIntegration(
+    organizationId: string,
+    integrationId: string,
+  ): Promise<{ reposUpserted: number; branchesUpserted: number }> {
+    const integration = await this.assertIntegrationInOrg(
+      organizationId,
+      integrationId,
+    );
+
+    const reposUpserted = await this.syncInstallationRepositories(integration);
+
+    const repositories = await this.githubRepositoryIntegration.find({
+      where: { integrationId: integration.id },
+      relations: ['integration'],
+    });
+    let branchesUpserted = 0;
+    let failed = 0;
+    for (const repository of repositories) {
+      try {
+        branchesUpserted += await this.syncBranches(repository, {
+          removeStale: false,
+        });
+      } catch (error: unknown) {
+        failed++;
+        this.logger.error(
+          `INTEGRATION_RECONCILE_REPO_FAILED integration=${integration.id} repo=${repository.id} provider=github: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+
+    this.logger.log(
+      `INTEGRATION_RECONCILE integration=${integration.id} provider=github repos=${reposUpserted} branches=${branchesUpserted} failedRepos=${failed}`,
+    );
+    return { reposUpserted, branchesUpserted };
+  }
+
+  /**
+   * The organization's GitHub integration of that id, with its repositories.
+   *
+   * @throws RpcException NOT_FOUND when the integration belongs to another
+   *   organization (or does not exist), or when global-management no longer
+   *   knows the organization.
+   */
+  private async assertIntegrationInOrg(
+    organizationId: string,
+    integrationId: string,
+  ): Promise<GithubIntegration> {
+    const integration = await this.githubIntegrationRepository.findOne({
+      where: { id: integrationId, organizationId },
+      relations: ['repositories'],
+    });
+    if (!integration) {
+      throw new RpcException({
+        message: 'Integration not found',
+        code: status.NOT_FOUND,
+      });
+    }
+    await assertOrganizationExists(
+      this.organizationServiceClient,
+      organizationId,
+    );
+    return integration;
   }
 
   // ============================================================================
@@ -747,7 +851,7 @@ export class GithubService implements OnModuleInit {
     scanId: string,
     projectId: string,
     branch: string,
-    graphOnly: boolean,
+    options: RepositoryScanOptions,
   ): Promise<void> {
     try {
       await safeGrpcCall(
@@ -756,10 +860,10 @@ export class GithubService implements OnModuleInit {
           projectId,
           privateScan: false,
           vulnerabilityTypes: ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'],
-          initializerUserId: 'github-integration',
+          initializerUserId: options.initializerUserId || 'github-integration',
           branch,
-          sourceType: 'github',
-          graphOnly,
+          sourceType: options.sourceType || 'github',
+          graphOnly: options.graphOnly === true,
         }),
       );
       this.logger.log(`Created scan record ${scanId} for project ${projectId}`);
@@ -1016,8 +1120,12 @@ export class GithubService implements OnModuleInit {
     // 3. Prepare scan (get types, create record)
     const typeScan =
       prefetchedTypeScan ?? (await this.getProjectScanTypes(projectId));
-    const scanId = uuidv6();
-    await this.createScanRecord(scanId, projectId, masterBranch, graphOnly);
+    // A caller-supplied id lets a retried start replay the same scan.
+    const scanId = options.scanId || uuidv6();
+    await this.createScanRecord(scanId, projectId, masterBranch, {
+      ...options,
+      graphOnly,
+    });
 
     // 4. Enqueue the download/zip/upload/startScan as a durable BullMQ job.
     //    A dedicated worker consumes it; if a worker dies mid-job BullMQ
@@ -1739,7 +1847,7 @@ export class GithubService implements OnModuleInit {
       targetBranch,
       ref,
       repoEntity.integration.organizationId,
-      { graphOnly },
+      { ...options, graphOnly },
     );
 
     return {
@@ -2144,12 +2252,12 @@ export class GithubService implements OnModuleInit {
    * repository missing from GitHub's list is never deleted nor unlinked from
    * its project by a read; removals stay driven by the webhook.
    *
-   * @returns whether a stored row changed
+   * @returns how many repositories GitHub listed (each stored or refreshed)
    */
   @Span()
   private async syncInstallationRepositories(
     installation: GithubIntegration,
-  ): Promise<boolean> {
+  ): Promise<number> {
     const startedAt = Date.now();
     const githubRepositories = await this.fetchInstallationRepositories(
       installation.installationId,
@@ -2192,7 +2300,7 @@ export class GithubService implements OnModuleInit {
     this.logger.log(
       `REPOSITORIES_SYNC installation=${installation.installationId} provider=github count=${githubRepositories.length} updated=${updated} inserted=${inserted} durationMs=${Date.now() - startedAt}`,
     );
-    return updated + inserted > 0;
+    return githubRepositories.length;
   }
 
   /**

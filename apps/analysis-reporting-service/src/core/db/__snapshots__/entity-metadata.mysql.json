@@ -9436,6 +9436,12 @@
     },
     {
       "table": "generated_reports",
+      "name": "IDX_generated_reports_org_created",
+      "columns": ["organizationId", "createdAt"],
+      "unique": false
+    },
+    {
+      "table": "generated_reports",
       "name": "IDX_generated_reports_org_status_expires",
       "columns": ["organizationId", "status", "expiresAt"],
       "unique": false

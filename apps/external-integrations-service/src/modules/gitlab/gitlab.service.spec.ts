@@ -25,6 +25,7 @@ import { generateWebhookToken, hashWebhookToken } from './gitlab-webhook-token';
 import { GitlabIntegration } from '../../entities/gitlab-integration.entity';
 import { GitlabRepository } from '../../entities/gitlab-repository.entity';
 import { GitlabBranch } from '../../entities/gitlab-branch.entity';
+import * as branchUpsertUtil from '../../core/utils/branch-upsert.util';
 import { createLoggerMock, createMockRepository } from '../../test-utils/mocks';
 import SecretsService from '../../core/secrets/secrets.service';
 import { Logger } from '@nestjs/common';
@@ -3043,9 +3044,10 @@ describe('GitlabService.syncRepositories (per-repository fault isolation)', () =
         }
       });
 
-    await expect(
-      (service as any).syncRepositories(integration),
-    ).resolves.toBeUndefined();
+    // The two projects that were stored are counted, the rejected one is not.
+    await expect((service as any).syncRepositories(integration)).resolves.toBe(
+      2,
+    );
 
     // The project AFTER the poison one still gets imported.
     expect(upsert).toHaveBeenCalledTimes(3);
@@ -4538,5 +4540,233 @@ describe('GitlabService on a self-managed GitLab', () => {
         headers: { Authorization: 'Bearer valid-access-token' },
       }),
     );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// A scan start may name its own scan id, initializer and source: a caller that
+// retries the start replays the same id, and the scan row records who asked.
+// ---------------------------------------------------------------------------
+
+describe('GitlabService.startScanForLastCommit — caller-supplied scan identity', () => {
+  let built: Awaited<ReturnType<typeof buildService>>;
+
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    built = await buildService();
+    (built.gitlabRepositoryRepo.findOne as jest.Mock).mockResolvedValue({
+      id: 'repo-1',
+      gitlabId: 4242,
+      projectId: 'p1',
+      name: 'widgets',
+      scanBranch: 'main',
+      defaultBranch: 'main',
+      integration: { id: 'int-1', organizationId: 'org-1' },
+    });
+    jest
+      .spyOn(built.service as any, 'getValidAccessToken')
+      .mockResolvedValue('token');
+    jest
+      .spyOn(built.service as any, 'readLatestCommitSha')
+      .mockResolvedValue('d'.repeat(40));
+  });
+
+  it('records the given scan id, initializer and source on the scan row', async () => {
+    const res = await built.service.startScanForLastCommit(
+      { projectId: 'p1', repositoryId: 'repo-1', branch: '' } as never,
+      {
+        scanId: 'scan-fixed',
+        initializerUserId: 'user-1',
+        sourceType: 'manual',
+      },
+    );
+
+    expect(res.scanId).toBe('scan-fixed');
+    expect(built.scanServiceClient.createScan).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scanId: 'scan-fixed',
+        projectId: 'p1',
+        branch: 'main',
+        initializerUserId: 'user-1',
+        sourceType: 'manual',
+        graphOnly: false,
+      }),
+    );
+    expect(built.repoScanQueue.enqueueRepoScan).toHaveBeenCalledWith(
+      expect.objectContaining({ scanId: 'scan-fixed' }),
+    );
+  });
+
+  it('keeps the integration identity and a fresh scan id without options', async () => {
+    const res = await built.service.startScanForLastCommit({
+      projectId: 'p1',
+      repositoryId: 'repo-1',
+      branch: '',
+    } as never);
+
+    const createScanArg = built.scanServiceClient.createScan.mock.calls[0][0];
+    expect(createScanArg).toMatchObject({
+      initializerUserId: 'gitlab-integration',
+      sourceType: 'gitlab',
+    });
+    expect(res.scanId).toBe(createScanArg.scanId);
+    expect(res.scanId).not.toBe('scan-fixed');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// reconcileIntegration: upsert-only re-sync of one integration's repositories
+// and branches. It never deletes a branch and never marks a repository's
+// branches as synced, so a partial provider answer cannot drop real rows.
+// ---------------------------------------------------------------------------
+
+describe('GitlabService.reconcileIntegration', () => {
+  let built: Awaited<ReturnType<typeof buildService>>;
+  let integration: {
+    id: string;
+    organizationId: string;
+    reconnectRequiredAt: Date | null;
+  };
+  const repo = (id: string, gitlabId: number, defaultBranch = 'main') => ({
+    id,
+    gitlabId,
+    defaultBranch,
+    branchesSyncedAt: null as Date | null,
+    integrationId: 'int-1',
+    integration,
+  });
+
+  /** The RpcException a rejected call threw, as its { code, message }. */
+  const rpcError = async (call: Promise<unknown>) => {
+    const error = await call.then(
+      () => undefined,
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(RpcException);
+    return (error as RpcException).getError() as {
+      code: number;
+      message: string;
+    };
+  };
+
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    jest.restoreAllMocks();
+    built = await buildService();
+    integration = {
+      id: 'int-1',
+      organizationId: 'org-1',
+      reconnectRequiredAt: null,
+    };
+    (built.gitlabIntegrationRepo.findOne as jest.Mock).mockImplementation(
+      async ({ where }: { where: { id: string; organizationId: string } }) =>
+        where.id === 'int-1' && where.organizationId === 'org-1'
+          ? integration
+          : null,
+    );
+    // callGitlabApi runs the request with a dummy access token.
+    jest
+      .spyOn(built.service as any, 'callGitlabApi')
+      .mockImplementation(
+        async (_i: unknown, run: (token: string) => Promise<unknown>) =>
+          run('access'),
+      );
+    mockedAxios.get.mockImplementation(async (url: string) => {
+      if (url.includes('/projects/666/')) throw new Error('502 Bad Gateway');
+      return {
+        data: [
+          { name: 'main', default: true, protected: true },
+          { name: 'dev', default: false, protected: false },
+        ],
+        headers: {},
+      };
+    });
+  });
+
+  it('upserts repositories and branches without deleting or stamping anything', async () => {
+    const deleteStale = jest.spyOn(branchUpsertUtil, 'deleteStaleBranches');
+    const sync = jest
+      .spyOn(built.service as any, 'syncRepositories')
+      .mockResolvedValue(2);
+    const a = repo('repo-a', 1, 'old-default');
+    const b = repo('repo-b', 2);
+    (built.gitlabRepositoryRepo.find as jest.Mock).mockResolvedValue([a, b]);
+
+    const res = await built.service.reconcileIntegration('org-1', 'int-1');
+
+    expect(res).toEqual({ reposUpserted: 2, branchesUpserted: 4 });
+    expect(sync).toHaveBeenCalledWith(integration);
+    expect(built.gitlabRepositoryRepo.find).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { integrationId: 'int-1' } }),
+    );
+    expect(deleteStale).not.toHaveBeenCalled();
+    expect(built.gitlabBranchRepo.createQueryBuilder).not.toHaveBeenCalled();
+    expect(a.branchesSyncedAt).toBeNull();
+    expect(b.branchesSyncedAt).toBeNull();
+    // The default-branch drift is still fixed.
+    expect(a.defaultBranch).toBe('main');
+    expect(built.branchInserts.flatMap((insert) => insert.rows)).toHaveLength(
+      4,
+    );
+  });
+
+  it('refuses an integration of another organisation, before any provider call', async () => {
+    const sync = jest.spyOn(built.service as any, 'syncRepositories');
+
+    const error = await rpcError(
+      built.service.reconcileIntegration('org-2', 'int-1'),
+    );
+
+    expect(error.code).toBe(GrpcStatus.NOT_FOUND);
+    expect(sync).not.toHaveBeenCalled();
+    expect(mockedAxios.get).not.toHaveBeenCalled();
+  });
+
+  it('refuses when the organisation no longer exists', async () => {
+    built.projectGet.mockReturnValue(
+      throwError(() => ({ code: GrpcStatus.NOT_FOUND, details: 'gone' })),
+    );
+    const sync = jest.spyOn(built.service as any, 'syncRepositories');
+
+    const error = await rpcError(
+      built.service.reconcileIntegration('org-1', 'int-1'),
+    );
+
+    expect(error.code).toBe(GrpcStatus.NOT_FOUND);
+    expect(built.projectGet).toHaveBeenCalledWith({ organizationId: 'org-1' });
+    expect(sync).not.toHaveBeenCalled();
+  });
+
+  it('refuses an integration that must be reconnected first', async () => {
+    integration.reconnectRequiredAt = new Date('2026-11-01T00:00:00Z');
+    const sync = jest.spyOn(built.service as any, 'syncRepositories');
+
+    const error = await rpcError(
+      built.service.reconcileIntegration('org-1', 'int-1'),
+    );
+
+    expect(error.code).toBe(GrpcStatus.FAILED_PRECONDITION);
+    expect(sync).not.toHaveBeenCalled();
+    expect(mockedAxios.get).not.toHaveBeenCalled();
+  });
+
+  it('goes on with the other repositories when one fails, and logs it', async () => {
+    jest.spyOn(built.service as any, 'syncRepositories').mockResolvedValue(3);
+    (built.gitlabRepositoryRepo.find as jest.Mock).mockResolvedValue([
+      repo('repo-a', 1),
+      repo('repo-x', 666),
+      repo('repo-c', 3),
+    ]);
+
+    const res = await built.service.reconcileIntegration('org-1', 'int-1');
+
+    expect(res).toEqual({ reposUpserted: 3, branchesUpserted: 4 });
+    const logged = [
+      ...(built.loggerMock.error as jest.Mock).mock.calls,
+      ...(built.loggerMock.warn as jest.Mock).mock.calls,
+    ]
+      .map((c) => String(c[0]))
+      .join('\n');
+    expect(logged).toContain('repo-x');
   });
 });

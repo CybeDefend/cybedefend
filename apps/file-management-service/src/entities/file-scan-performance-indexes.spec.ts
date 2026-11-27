@@ -50,4 +50,10 @@ describe('FileScan — performance indexes', () => {
   it('declares a single-column index on (projectId) for the data purge', () => {
     expect(hasCompositeIndex(FileScan, ['projectId'])).toBe(true);
   });
+
+  // A listing by projectId ordered by createdAt: one ordered range scan per
+  // project instead of a sort over every row of those projects.
+  it('declares a composite index on (projectId, createdAt)', () => {
+    expect(hasCompositeIndex(FileScan, ['projectId', 'createdAt'])).toBe(true);
+  });
 });

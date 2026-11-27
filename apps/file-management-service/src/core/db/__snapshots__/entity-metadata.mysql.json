@@ -180,6 +180,15 @@
   "indexes": [
     {
       "table": "file_scan",
+      "name": "IDX_file_scan_project_created",
+      "columns": [
+        "projectId",
+        "createdAt"
+      ],
+      "unique": false
+    },
+    {
+      "table": "file_scan",
       "name": "IDX_file_scan_projectId",
       "columns": [
         "projectId"

@@ -41,6 +41,7 @@ import { GithubService } from './github.service';
 import { GithubIntegration } from '../../entities/github-integration.entity';
 import { GithubRepository } from '../../entities/github-repository.entity';
 import { GithubBranch } from '../../entities/github-branch.entity';
+import * as branchUpsertUtil from '../../core/utils/branch-upsert.util';
 import { createLoggerMock, createMockRepository } from '../../test-utils/mocks';
 import { ConfigService } from '@nestjs/config';
 import SecretsService from '../../core/secrets/secrets.service';
@@ -5120,5 +5121,222 @@ describe('GithubService.deleteProject', () => {
       expect.objectContaining({ id: '', projectId: '' }),
     );
     expect(repoRepo.save).not.toHaveBeenCalled();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// A scan start may name its own scan id, initializer and source: a caller that
+// retries the start replays the same id, and the scan row records who asked.
+// ---------------------------------------------------------------------------
+
+describe('GithubService.startScanForLastCommitAndProject — caller-supplied scan identity', () => {
+  let built: Awaited<ReturnType<typeof buildService>>;
+
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    built = await buildService();
+    (built.repoRepo.findOne as jest.Mock).mockResolvedValue({
+      id: 'repo-1',
+      githubId: 12345,
+      projectId: 'p1',
+      fullName: 'acme/widgets',
+      integration: { installationId: 7, organizationId: 'org-1' },
+    });
+    jest
+      .spyOn(built.service as any, 'createInstallationOctokit')
+      .mockReturnValue({
+        request: jest
+          .fn()
+          .mockResolvedValueOnce({ data: { default_branch: 'main' } })
+          .mockResolvedValueOnce({ data: [{ sha: 'sha-1' }] }),
+      });
+  });
+
+  it('records the given scan id, initializer and source on the scan row', async () => {
+    const res = await built.service.startScanForLastCommitAndProject(
+      { projectId: 'p1', repositoryId: 'repo-1' } as never,
+      {
+        scanId: 'scan-fixed',
+        initializerUserId: 'user-1',
+        sourceType: 'manual',
+      },
+    );
+
+    expect(res.scanId).toBe('scan-fixed');
+    expect(built.scanServiceClient.createScan).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scanId: 'scan-fixed',
+        projectId: 'p1',
+        branch: 'main',
+        initializerUserId: 'user-1',
+        sourceType: 'manual',
+        graphOnly: false,
+      }),
+    );
+    expect(built.repoScanQueue.enqueueRepoScan).toHaveBeenCalledWith(
+      expect.objectContaining({ scanId: 'scan-fixed' }),
+    );
+  });
+
+  it('keeps the integration identity and a fresh scan id without options', async () => {
+    const res = await built.service.startScanForLastCommitAndProject({
+      projectId: 'p1',
+      repositoryId: 'repo-1',
+    } as never);
+
+    const createScanArg = built.scanServiceClient.createScan.mock.calls[0][0];
+    expect(createScanArg).toMatchObject({
+      initializerUserId: 'github-integration',
+      sourceType: 'github',
+    });
+    expect(res.scanId).toBe(createScanArg.scanId);
+    expect(res.scanId).not.toBe('scan-fixed');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// reconcileIntegration: upsert-only re-sync of one installation's repositories
+// and branches. It never deletes a branch and never marks a repository's
+// branches as synced, so a partial provider answer cannot drop real rows.
+// ---------------------------------------------------------------------------
+
+describe('GithubService.reconcileIntegration', () => {
+  let built: Awaited<ReturnType<typeof buildService>>;
+  let request: jest.Mock;
+  const integration = {
+    id: 'int-1',
+    organizationId: 'org-1',
+    installationId: 7,
+    repositories: [],
+  };
+  const repo = (id: string, fullName: string, defaultBranch = 'main') => ({
+    id,
+    fullName,
+    defaultBranch,
+    branchesSyncedAt: null as Date | null,
+    integrationId: 'int-1',
+    integration,
+  });
+
+  /** The RpcException a rejected call threw, as its { code, message }. */
+  const rpcError = async (call: Promise<unknown>) => {
+    const error = await call.then(
+      () => undefined,
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(RpcException);
+    return (error as RpcException).getError() as {
+      code: number;
+      message: string;
+    };
+  };
+
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    jest.restoreAllMocks();
+    built = await buildService();
+    (built.repoIntegration.findOne as jest.Mock).mockImplementation(
+      async ({ where }: { where: { id: string; organizationId: string } }) =>
+        where.id === 'int-1' && where.organizationId === 'org-1'
+          ? integration
+          : null,
+    );
+    request = jest.fn(async (route: string, params: { repo: string }) => {
+      if (route === 'GET /repos/{owner}/{repo}') {
+        return { data: { default_branch: 'main' } };
+      }
+      if (params.repo === 'broken') throw new Error('502 Bad Gateway');
+      return {
+        data: [
+          { name: 'main', protected: true },
+          { name: 'dev', protected: false },
+        ],
+      };
+    });
+    jest
+      .spyOn(built.service as any, 'createInstallationOctokit')
+      .mockReturnValue({ request });
+  });
+
+  it('upserts repositories and branches without deleting or stamping anything', async () => {
+    const deleteStale = jest.spyOn(branchUpsertUtil, 'deleteStaleBranches');
+    const sync = jest
+      .spyOn(built.service as any, 'syncInstallationRepositories')
+      .mockResolvedValue(2);
+    const a = repo('repo-a', 'acme/a', 'old-default');
+    const b = repo('repo-b', 'acme/b');
+    (built.repoRepo.find as jest.Mock).mockResolvedValue([a, b]);
+
+    const res = await built.service.reconcileIntegration('org-1', 'int-1');
+
+    expect(res).toEqual({ reposUpserted: 2, branchesUpserted: 4 });
+    expect(sync).toHaveBeenCalledWith(integration);
+    expect(built.repoRepo.find).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { integrationId: 'int-1' } }),
+    );
+    expect(deleteStale).not.toHaveBeenCalled();
+    expect(built.branchRepo.createQueryBuilder).not.toHaveBeenCalled();
+    expect(a.branchesSyncedAt).toBeNull();
+    expect(b.branchesSyncedAt).toBeNull();
+    // The default-branch drift is still fixed.
+    expect(a.defaultBranch).toBe('main');
+    expect(built.branchInserts.flatMap((insert) => insert.rows)).toHaveLength(
+      4,
+    );
+  });
+
+  it('refuses an integration of another organisation, before any provider call', async () => {
+    const sync = jest.spyOn(
+      built.service as any,
+      'syncInstallationRepositories',
+    );
+
+    const error = await rpcError(
+      built.service.reconcileIntegration('org-2', 'int-1'),
+    );
+
+    expect(error.code).toBe(GrpcStatus.NOT_FOUND);
+    expect(sync).not.toHaveBeenCalled();
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it('refuses when the organisation no longer exists', async () => {
+    built.projectGet.mockReturnValue(
+      throwError(() => ({ code: GrpcStatus.NOT_FOUND, details: 'gone' })),
+    );
+    const sync = jest.spyOn(
+      built.service as any,
+      'syncInstallationRepositories',
+    );
+
+    const error = await rpcError(
+      built.service.reconcileIntegration('org-1', 'int-1'),
+    );
+
+    expect(error.code).toBe(GrpcStatus.NOT_FOUND);
+    expect(built.projectGet).toHaveBeenCalledWith({ organizationId: 'org-1' });
+    expect(sync).not.toHaveBeenCalled();
+  });
+
+  it('goes on with the other repositories when one fails, and logs it', async () => {
+    jest
+      .spyOn(built.service as any, 'syncInstallationRepositories')
+      .mockResolvedValue(3);
+    (built.repoRepo.find as jest.Mock).mockResolvedValue([
+      repo('repo-a', 'acme/a'),
+      repo('repo-x', 'acme/broken'),
+      repo('repo-c', 'acme/c'),
+    ]);
+
+    const res = await built.service.reconcileIntegration('org-1', 'int-1');
+
+    expect(res).toEqual({ reposUpserted: 3, branchesUpserted: 4 });
+    const logged = [
+      ...(built.loggerMock.error as jest.Mock).mock.calls,
+      ...(built.loggerMock.warn as jest.Mock).mock.calls,
+    ]
+      .map((c) => String(c[0]))
+      .join('\n');
+    expect(logged).toContain('repo-x');
   });
 });

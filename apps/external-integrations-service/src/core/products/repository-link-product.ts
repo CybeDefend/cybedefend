@@ -6,6 +6,24 @@
  */
 export interface RepositoryScanOptions {
   graphOnly?: boolean;
+  /**
+   * The scan id to record instead of a fresh one, so a caller that retries a
+   * start replays the same id and security-scanning refuses the duplicate.
+   * Set only by in-process callers: no gRPC handler forwards it.
+   */
+  scanId?: string;
+  /**
+   * Who started the scan, recorded on the scan row; the provider integration
+   * (`github-integration`, `gitlab-integration`) when absent. Set only by
+   * in-process callers: no gRPC handler forwards it.
+   */
+  initializerUserId?: string;
+  /**
+   * Where the scan came from, recorded on the scan row; the provider
+   * (`github`, `gitlab`) when absent. Set only by in-process callers: no
+   * gRPC handler forwards it.
+   */
+  sourceType?: string;
 }
 
 /**

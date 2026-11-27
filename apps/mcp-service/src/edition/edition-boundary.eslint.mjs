@@ -14,6 +14,7 @@ const CLOSED_GRPC_DOMAINS = [
   'ai',
   'security-champion',
   'crm-sync',
+  'admin',
 ];
 
 const CLOSED_GRPC_FILES = [
@@ -21,6 +22,9 @@ const CLOSED_GRPC_FILES = [
   'analysis-reporting/mcp_verify',
   'global-management/logto_webhook',
   'global-management/marketing_lead',
+  // Operator console contracts (closed): never imported by the core.
+  'global-management/admin',
+  'external-integrations/admin_integrations',
   // Container registry integrations (closed extension): the generated
   // clients are closed, so no core ever imports one back.
   'external-integrations/gitlab_container_registry',

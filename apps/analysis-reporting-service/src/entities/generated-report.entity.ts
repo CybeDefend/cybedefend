@@ -36,6 +36,10 @@ export type GeneratedReportStatus = 'queued' | 'ready' | 'failed';
   'expiresAt',
 ])
 @Index('IDX_generated_reports_expires_at', ['expiresAt'])
+// Org-wide listing ordered by createdAt DESC, a sort the index above on
+// (organizationId, status, expiresAt) cannot serve (common migration
+// 1846400000000-AddGeneratedReportsOrgCreatedIndex).
+@Index('IDX_generated_reports_org_created', ['organizationId', 'createdAt'])
 export class GeneratedReport extends BaseEntity {
   // ULID minted by the gRPC handler (not auto-generated) so the same id is
   // returned to the caller and carried through the queue + realtime event.

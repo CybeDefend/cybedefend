@@ -2,7 +2,11 @@ import { ConfigModule } from '@nestjs/config';
 import { ClientProxy, ClientProxyFactory } from '@nestjs/microservices';
 import { Test } from '@nestjs/testing';
 
-import { GRPC_KEEPALIVE_CHANNEL_OPTIONS, GrpcModule } from './grpc.module';
+import {
+  GRPC_KEEPALIVE_CHANNEL_OPTIONS,
+  GrpcModule,
+  registerGrpcClient,
+} from './grpc.module';
 
 interface CreatedClient {
   options: {
@@ -63,5 +67,37 @@ describe('the gRPC client channels', () => {
     expect(
       GRPC_KEEPALIVE_CHANNEL_OPTIONS['grpc.client_idle_timeout_ms'],
     ).toBeLessThanOrEqual(2 ** 31 - 1);
+  });
+});
+
+describe('registerGrpcClient', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('builds a client with the same channel policy as GrpcModule', async () => {
+    const create = jest
+      .spyOn(ClientProxyFactory, 'create')
+      .mockImplementation(
+        () => ({ close: jest.fn() }) as unknown as ClientProxy,
+      );
+    const moduleRef = await Test.createTestingModule({
+      imports: [
+        ConfigModule.forRoot({ ignoreEnvFile: true }),
+        registerGrpcClient({
+          name: 'EXAMPLE_SERVICE',
+          protoPackage: 'cybedefend.security_scanning',
+          protoPath: 'security-scanning/security_scanning.proto',
+          envUrl: 'GRPC_URL_EXAMPLE_SERVICE',
+          defaultUrl: 'localhost:1',
+        }),
+      ],
+    }).compile();
+    await moduleRef.close();
+    const [options] = create.mock.calls[0] as unknown as [CreatedClient];
+    expect(options.options.package).toBe('cybedefend.security_scanning');
+    expect(options.options.channelOptions).toMatchObject({
+      ...GRPC_KEEPALIVE_CHANNEL_OPTIONS,
+      'grpc.max_send_message_length': 50 * 1024 * 1024,
+      'grpc.max_receive_message_length': 50 * 1024 * 1024,
+    });
   });
 });

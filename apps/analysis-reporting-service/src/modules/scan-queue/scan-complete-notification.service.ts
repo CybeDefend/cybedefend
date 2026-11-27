@@ -56,6 +56,10 @@ import {
   SCAN_COMPLETED_LISTENERS,
   type ScanCompletedListener,
 } from '../../edition/ports/scan-completed-listeners.port';
+import {
+  SCAN_CLIENT_EFFECTS,
+  type ScanClientEffects,
+} from '../../edition/ports/scan-client-effects.port';
 
 /**
  * Default lifetime of a deferred scan-complete notification: 6 h.
@@ -192,7 +196,12 @@ export type ScanEndOutcome =
   /** No scanner finalized any result (every one failed): nothing to notify. */
   | 'nothing_finalized'
   /** A diff scan whose scanners are finalized: isolated, never notified. */
-  | 'diff_scan';
+  | 'diff_scan'
+  /**
+   * The edition withholds this scan's client effects: no notification, no
+   * issue, no scan-completed listener; the cyber-risk recompute was enqueued.
+   */
+  | 'client_effects_suppressed';
 
 /**
  * Service responsible for dispatching scan completion notifications (email + Slack).
@@ -240,6 +249,12 @@ export class ScanCompleteNotificationService implements OnModuleInit {
     @Optional()
     @Inject(SCAN_COMPLETED_LISTENERS)
     private readonly scanCompletedListeners: ScanCompletedListener[] = [],
+    // Whether a scan's client effects are withheld (edition binding; never
+    // in the Community Edition). Absent from a module that binds no edition
+    // layer: every scan notifies then.
+    @Optional()
+    @Inject(SCAN_CLIENT_EFFECTS)
+    private readonly scanClientEffects: ScanClientEffects | null = null,
   ) {}
 
   onModuleInit() {
@@ -865,6 +880,21 @@ export class ScanCompleteNotificationService implements OnModuleInit {
       return 'diff_scan';
     }
 
+    if (this.clientEffectsSuppressed(scan)) {
+      this.logger.log(
+        `[ScanCompleteNotification] Scan ${scanId}: client effects withheld by the edition; skipping notifications, issue creation and scan-completed listeners, enqueuing the cyber-risk recompute.`,
+      );
+      try {
+        await this.cyberiskEnqueuer.enqueue(projectId, 'scan_complete');
+      } catch (error) {
+        this.logger.error(
+          `[ScanCompleteNotification] Error enqueuing the cyber-risk recompute for scan ${scanId}: ${(error as Error).message}`,
+          (error as Error).stack,
+        );
+      }
+      return 'client_effects_suppressed';
+    }
+
     // If fetchScanForFinalization failed (getScan threw), `scan` is undefined
     // and the check above is false, so we fall through and treat it as a
     // normal scan. That fallback is intentional and conservative: a transient
@@ -1377,6 +1407,16 @@ export class ScanCompleteNotificationService implements OnModuleInit {
   }
 
   /**
+   * Whether the edition withholds this scan's client effects. A scan that
+   * could not be read is treated as an ordinary one: a transient gRPC error
+   * must never silence a real scan's notifications.
+   */
+  private clientEffectsSuppressed(scan: ScanResponse | undefined): boolean {
+    if (!scan || !this.scanClientEffects) return false;
+    return this.scanClientEffects.suppressClientEffects(scan) === true;
+  }
+
+  /**
    * Dispatch a deferred scan completion notification.
    * Called by security-scanning-service when the agent container completes.
    *
@@ -1417,6 +1457,22 @@ export class ScanCompleteNotificationService implements OnModuleInit {
         this.logger.log(
           `[ScanCompleteNotification] Deferred path for diff scan ${scanId} — isolated: skipping notifications, issues and cyber-risk recompute.`,
         );
+        await redis.del(deferredKey);
+        return;
+      }
+
+      if (this.clientEffectsSuppressed(scan)) {
+        this.logger.log(
+          `[ScanCompleteNotification] Deferred path for scan ${scanId}: client effects withheld by the edition; skipping notifications, issue creation and scan-completed listeners, enqueuing the cyber-risk recompute.`,
+        );
+        try {
+          await this.cyberiskEnqueuer.enqueue(storedProjectId, 'scan_complete');
+        } catch (error) {
+          this.logger.error(
+            `[ScanCompleteNotification] Error enqueuing the cyber-risk recompute for scan ${scanId}: ${(error as Error).message}`,
+            (error as Error).stack,
+          );
+        }
         await redis.del(deferredKey);
         return;
       }
