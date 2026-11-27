@@ -475,7 +475,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@types/node-fetch` | 2.6.13 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | security-scanning |
 | `@types/node` | 24.12.2 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | analysis-reporting |
 | `@types/node` | 24.12.4 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard, gateway, mcp, security-scanning |
-| `@types/node` | 24.19.2 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | external-integrations, file-management, global-management, policy-management |
+| `@types/node` | 24.19.4 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | external-integrations, file-management, global-management, policy-management |
 | `@types/pako` | 2.0.4 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/pg-pool` | 2.0.7 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@types/pg` | 8.15.6 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -781,7 +781,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `http-errors` | 2.0.1 | MIT | Copyright (c) 2014 Jonathan Ong me@jongleberry.com<br>Copyright (c) 2016 Douglas Christopher Wilson doug@somethingdoug.com | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `https-proxy-agent` | 5.0.1 | MIT | (author) Nathan Rajlich |  | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `https-proxy-agent` | 7.0.6 | MIT | Copyright (c) 2013 Nathan Rajlich &lt;nathan@tootallnate.net&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `i18next` | 26.3.4 | MIT | Copyright (c) 2011-present i18next | [T5](#t5) | dashboard |
+| `i18next` | 26.3.6 | MIT | Copyright (c) 2011-present i18next | [T5](#t5) | dashboard |
 | `iconv-lite` | 0.7.3 | MIT | Copyright (c) 2011 Alexander Shtuchkin | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `ieee754` | 1.2.1 | BSD-3-Clause | Copyright 2008 Fair Oaks Labs, Inc. | [T57](#t57) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `immer` | 11.1.4 | MIT | Copyright (c) 2017 Michel Weststrate | [T1](#t1) | dashboard |
