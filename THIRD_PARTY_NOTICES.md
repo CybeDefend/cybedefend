@@ -143,7 +143,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@nestjs/platform-express` | 12.5.1 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `@nestjs/platform-fastify` | 12.5.1 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | gateway, mcp |
 | `@nestjs/schedule` | 12.0.4 | MIT | Copyright (c) Kamil Mysliwiec | [T18](#t18) | analysis-reporting, file-management, security-scanning |
-| `@nestjs/swagger` | 12.1.2 | MIT | Copyright (c) 2020-2022 Kamil Mysliwiec | [T1](#t1) | gateway |
+| `@nestjs/swagger` | 12.1.3 | MIT | Copyright (c) 2020-2022 Kamil Mysliwiec | [T1](#t1) | gateway |
 | `@nestjs/typeorm` | 12.0.3 | MIT | Copyright (c) 2017-2022 Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `@node-rs/argon2-android-arm-eabi` | 2.0.2 | MIT |  |  | global-management |
 | `@node-rs/argon2-android-arm64` | 2.0.2 | MIT |  |  | global-management |
@@ -690,6 +690,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `es-object-atoms` | 1.1.2 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `es-set-tostringtag` | 2.1.0 | MIT | Copyright (c) 2022 ECMAScript Shims | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `es-toolkit` | 1.53.1 | MIT | Copyright (c) 2024 Viva Republica, Inc. | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `es-toolkit` | 1.53.2 | MIT | Copyright (c) 2024 Viva Republica, Inc. | [T1](#t1) | gateway |
 | `escalade` | 3.2.0 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com&gt; (lukeed.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `escape-html` | 1.0.3 | MIT | Copyright (c) 2012-2013 TJ Holowaychuk<br>Copyright (c) 2015 Andreas Lubbe<br>Copyright (c) 2015 Tiancheng "Timothy" Gu | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `escape-string-regexp` | 2.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
@@ -1179,7 +1180,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `supports-color` | 7.2.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
 | `supports-preserve-symlinks-flag` | 1.0.0 | MIT | Copyright (c) 2022 Inspect JS | [T1](#t1) | dashboard |
 | `svg-pathdata` | 6.0.3 | MIT | Copyright © 2017 Nicolas Froidure | [T38](#t38) | dashboard |
-| `swagger-ui-dist` | 5.34.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | gateway |
+| `swagger-ui-dist` | 5.35.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | gateway |
 | `systeminformation` | 5.33.16 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | security-scanning |
 | `systeminformation` | 5.33.18 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | analysis-reporting, gateway, mcp |
 | `systeminformation` | 5.33.22 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | external-integrations, file-management, global-management, policy-management |
@@ -1404,6 +1405,50 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+### es-toolkit@1.53.2
+
+```text
+es-toolkit
+
+Parts of the test suite and compatibility layer in es-toolkit/compat are
+derived from Lodash (https://github.com/lodash/lodash).
+
+Lodash copyright notice and MIT permission notice:
+
+Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
+
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
+
+The following license applies to all parts of this software except as
+documented below:
+
+====
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ### import-in-the-middle@3.0.1
 
 ```text
@@ -1502,7 +1547,7 @@ This software contains code derived from the Puppeteer project (https://github.c
 available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).
 ```
 
-### swagger-ui-dist@5.34.1
+### swagger-ui-dist@5.35.0
 
 ```text
 swagger-ui
@@ -1848,7 +1893,7 @@ Each image also contains the Alpine packages listed below, under their own licen
 Each text below is reproduced from the packages that ship it, with their copyright lines set apart in section 1.
 A package with no text here ships no licence file; its licence is the SPDX identifier in section 1 (https://spdx.org/licenses/).
 
-### <a id="t1"></a>T1: MIT (305 packages)
+### <a id="t1"></a>T1: MIT (306 packages)
 
 ```text
 MIT License
