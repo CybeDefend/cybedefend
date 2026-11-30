@@ -211,9 +211,43 @@ function gitFiles(repo) {
   return [...new Set(listed.toString('utf8').split('\0').filter(Boolean))];
 }
 
-/** The copy the tools read: each file git sees, as it is in the working tree. */
+/**
+ * Files a scanner of scanners.lock reads as its own configuration when it finds
+ * them in the tree it scans. Whoever can commit a file to the repository could
+ * use one to switch detection off (load no rule, skip files, ignore an
+ * advisory, point a tool to another database), and the scan would then say
+ * there is nothing. So the copy the tools read never holds one, wherever it is,
+ * as the instance drops them from every archive it scans. Matched on the file
+ * name alone, exactly.
+ */
+export const SCANNER_CONFIGURATION_FILES = Object.freeze([
+  '.gitleaks.toml', 'gitleaks.toml', '.gitleaksignore',
+  'trivy.yaml', 'trivy.yml', '.trivyignore', '.trivyignore.yaml',
+  'zizmor.yml', 'zizmor.yaml',
+  '.checkov.yaml', '.checkov.yml',
+  '.semgrepignore', '.opengrepignore',
+  '.bandit',
+  'brakeman.yml', 'brakeman.ignore',
+  '.poutine.yml', '.poutine.yaml',
+]);
+const CONFIGURATION = new Set(SCANNER_CONFIGURATION_FILES);
+
+/** Whether a path of the repository is a scanner's configuration file (left out of the copy). */
+export function isScannerConfiguration(rel) {
+  return CONFIGURATION.has(rel.split(/[\\/]/).pop());
+}
+
+/**
+ * The copy the tools read: each file git sees, as it is in the working tree,
+ * but the scanners' configuration files. Returns how many of those were left out.
+ */
 export function stageFiles(repo, files, stage) {
+  let configurations = 0;
   for (const rel of files) {
+    if (isScannerConfiguration(rel)) {
+      configurations += 1;
+      continue;
+    }
     const from = join(repo, rel);
     const to = join(stage, rel);
     let st;
@@ -234,7 +268,7 @@ export function stageFiles(repo, files, stage) {
           if (statSync(from).isFile()) copyFileSync(from, to);
         }
       } else if (st.isDirectory()) {
-        cpSync(from, to, { recursive: true, filter: (p) => !p.split(/[\\/]/).includes('.git') });
+        cpSync(from, to, { recursive: true, filter: (p) => !p.split(/[\\/]/).includes('.git') && !isScannerConfiguration(p) });
       } else if (st.isFile()) {
         copyFileSync(from, to);
       }
@@ -242,6 +276,7 @@ export function stageFiles(repo, files, stage) {
       /* a file that cannot be read is left out, as tar would */
     }
   }
+  return configurations;
 }
 
 /** A source for docker --mount: quoted when the path holds a comma or a quote (the option is CSV). */
@@ -415,7 +450,8 @@ async function main(argv) {
   try {
     const stage = join(tmp, 'src');
     mkdirSync(stage, { recursive: true });
-    stageFiles(repo, files, stage);
+    const configurations = stageFiles(repo, files, stage);
+    if (configurations > 0) process.stdout.write(`${configurations} scanner configuration ${configurations === 1 ? 'file' : 'files'} of the repository not used: a file of the repository cannot change what the scanners detect.\n`);
 
     const out = opts.out ? resolve(opts.out) : join(repo, '.cybedefend', 'out');
     const cacheRoot = env.XDG_CACHE_HOME || (WIN ? envValue(env, 'LOCALAPPDATA') || join(homedir(), 'AppData', 'Local') : join(homedir(), '.cache'));
@@ -646,8 +682,21 @@ async function main(argv) {
 
     // Secrets stay in their file: the values Gitleaks located are masked in every
     // tool's results before anything is sent or shown, and their places are said.
+    // When that step fails, any result may still quote a secret: none is kept,
+    // so the send has nothing of this run to import and the agent nothing to print.
     if (node([join(here, 'cybedefend.mjs'), 'redact', '--src', stage, '--out', out], { stdio: ['ignore', 'ignore', 'inherit'] }).status !== 0) {
-      warn('scan.mjs: the secrets could not be masked in the results (cybedefend.mjs redact failed): do not print a result file.');
+      const said = 'did not finish: the secrets could not be masked in its results, so none is kept for the send. Run /cybedefend again.';
+      const [header, ...rows] = readFileSync(manifest, 'utf8').trim().split('\n');
+      const kept = rows.map((line) => {
+        const c = line.split('\t');
+        if (c[4] !== 'ok' || !c[3].endsWith('.sarif')) return line;
+        rmSync(c[3], { force: true });
+        watchTool(c[0], 'fail', said, '--type', c[1]);
+        return [c[0], c[1], c[2], '', 'failed', c[5], said, ''].join('\t');
+      });
+      writeFileSync(manifest, `${[header, ...kept].join('\n')}\n`);
+      warn('scan.mjs: the secrets could not be masked in the results (cybedefend.mjs redact failed): no result of this run is kept for the send. Run /cybedefend again.');
+      failed = true;
     }
 
     say(`manifest: ${manifest}`);

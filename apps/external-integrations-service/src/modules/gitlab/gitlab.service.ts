@@ -1118,6 +1118,17 @@ export class GitlabService {
         });
       }
 
+      // The caller's rights were checked on the project it links to, not on
+      // the project the repository is linked to now, which may be another
+      // team's: a link never moves a repository away from another project.
+      // Unlinking it from there first takes the rights on that project.
+      if (repository.projectId && repository.projectId !== request.projectId) {
+        throw new RpcException({
+          message: 'Repository is already linked to another project',
+          code: status.ALREADY_EXISTS,
+        });
+      }
+
       // Validate branch exists if provided
       if (request.scanBranch) {
         const branches = await this.getBranches({

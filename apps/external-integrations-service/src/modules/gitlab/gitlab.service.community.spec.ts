@@ -413,6 +413,66 @@ describe('GitlabService in the Community Edition', () => {
     expect(initialScan).not.toHaveBeenCalled();
   });
 
+  // The route checks the caller's rights on the project it links to, not on
+  // the project the repository is linked to now (another team's, maybe): a
+  // link never moves a repository away from another project. Unlinking it
+  // first takes the rights on that project.
+  it('a repository linked to another project is refused, and stays where it is', async () => {
+    (built.gitlabRepositoryRepo.findOne as any).mockResolvedValue({
+      ...linkedRepository,
+      projectId: 'p-other-team',
+      createdAt: new Date('2026-01-01'),
+      updatedAt: new Date('2026-01-01'),
+      integration: { id: 'int-1', organizationId: 'o1', accessToken: 'enc' },
+    });
+    const webhook = jest
+      .spyOn(service as any, 'createProjectWebhook')
+      .mockResolvedValue(undefined);
+
+    await expect(
+      service.linkProjectToRepository({
+        repositoryId: 'repo-1',
+        projectId: 'p1',
+        organizationId: 'o1',
+        scanBranch: '',
+      } as any),
+    ).rejects.toMatchObject({
+      error: expect.objectContaining({ code: GrpcStatus.ALREADY_EXISTS }),
+    });
+    await flush();
+
+    expect(built.gitlabRepositoryRepo.save).not.toHaveBeenCalled();
+    expect(webhook).not.toHaveBeenCalled();
+  });
+
+  it('linking a repository again to its own project still saves the link', async () => {
+    (built.gitlabRepositoryRepo.findOne as any).mockResolvedValue({
+      ...linkedRepository,
+      projectId: 'p1',
+      createdAt: new Date('2026-01-01'),
+      updatedAt: new Date('2026-01-01'),
+      integration: { id: 'int-1', organizationId: 'o1', accessToken: 'enc' },
+    });
+    (built.gitlabRepositoryRepo.save as any).mockImplementation(
+      async (r: unknown) => r,
+    );
+    jest
+      .spyOn(service as any, 'createProjectWebhook')
+      .mockResolvedValue(undefined);
+
+    await service.linkProjectToRepository({
+      repositoryId: 'repo-1',
+      projectId: 'p1',
+      organizationId: 'o1',
+      scanBranch: '',
+    } as any);
+    await flush();
+
+    expect(built.gitlabRepositoryRepo.save).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: 'p1' }),
+    );
+  });
+
   it('a deferred rescan is dropped', async () => {
     const entry = {
       provider: 'gitlab' as const,
