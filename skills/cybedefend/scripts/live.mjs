@@ -43,6 +43,7 @@ import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launcher } from './os.mjs';
 import { readNote, runGit, trustedRoot, TreeRefused, writeNote } from './trust.mjs';
+import { noteRunScript } from './usage.mjs';
 import { updateWatch, addFeed, openWatch } from './watch.mjs';
 
 const say = (line) => process.stderr.write(`${line}\n`);
@@ -537,6 +538,8 @@ async function main(argv) {
     case 'probe':
       return probe(root, flags, rest);
     case 'begin': {
+      // A live replay is a run of its own: its first step opens its window for the tokens finish counts (usage.mjs).
+      noteRunScript(join(root, '.cybedefend', 'out'));
       // Before anything is started: what git sees as changed and what Docker holds, so that the end can say what this step added.
       const state = readState(root);
       state.before = { at: new Date().toISOString(), ...surroundings(root) };

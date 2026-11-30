@@ -43,6 +43,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SCANNED, openCommand } from './os.mjs';
 import { insideRoot, readNote, realOr, remember, remembered, runGit, sha256, trustedRoot, TreeRefused, within } from './trust.mjs';
 import { writeReport, printPdf, shownUpgrade, fromFilesNote } from './report.mjs';
+import { noteCounted, noteRunScript, runStart, runUsage, usageLine } from './usage.mjs';
 import { startWatch, updateWatch, readWatch, setTool, setStep, addFeed, setFindings, sayFinding, counterLine, openWatch, pageFile, toolLabel, toolArea, whyNot, replayTimeline, replayWatch, replayFile, replaySource, keepReplay } from './watch.mjs';
 
 export const IMPORT_TYPES = ['sast', 'iac', 'secret', 'cicd', 'sca', 'container'];
@@ -3709,6 +3710,9 @@ export function scanBoard({ out }) {
 /** The commands, as the head of this file lists them. */
 const usage = () => `${readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 26).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')}\n`;
 
+/** The commands a run is made of; viewing a result (open, board, show, a replay) opens no run. */
+const RUN_STEPS = new Set(['check', 'finish', 'prove', 'merge', 'watch-tool', 'progress', 'assess', 'ignore', 'write-audit', 'keep', 'blocks', 'import', 'send', 'verdict']);
+
 async function main(argv) {
   const [command, ...rest] = argv;
   // Asking for help never runs the command it follows.
@@ -3719,6 +3723,14 @@ async function main(argv) {
   const { positional, flags } = parseArgs(rest);
   const inst = instance();
   const print = (doc) => process.stdout.write(`${JSON.stringify(doc, null, 2)}\n`);
+  // A step of a run notes it, for the tokens finish counts: the first one after a count opens this run's window (usage.mjs).
+  if (RUN_STEPS.has(command)) {
+    try {
+      noteRunScript(join(repoRoot(), '.cybedefend', 'out'));
+    } catch {
+      /* not in a repository */
+    }
+  }
 
   switch (command) {
     case 'check': {
@@ -3952,6 +3964,18 @@ async function main(argv) {
       const fresh = probes.filter((p) => !p.stale);
       const staleProbes = probes.length - fresh.length;
       if (staleProbes) say(`  ! ${staleProbes} live request(s) are older than the last change to the code: not shown as current. "/cybedefend live" replays the findings on the code as it is now.`);
+      // What the run cost the coding agent, in tokens, from its harness's own session log; null when no reader knows the harness.
+      // The window opens at this run's first script, not at the first run's start: triage and live run finish again without start.mjs.
+      let runAt = null;
+      try {
+        runAt = JSON.parse(readFileSync(runFile, 'utf8')).at;
+      } catch {
+        /* no scan of this run on record */
+      }
+      const countedAt = new Date();
+      const usage = runUsage({ since: runStart(out) ?? readWatch(out)?.startedAt ?? runAt, until: countedAt });
+      noteCounted(out, countedAt);
+      if (usage) say(`  tokens: ${usageLine(usage)}`);
       let reportFile = null;
       let pdfFile = null;
       try {
@@ -3961,7 +3985,7 @@ async function main(argv) {
         } catch {
           /* a repository without a commit yet */
         }
-        reportFile = writeReport({ root, out, merged, v, blocks, coverage, secrets: located.places, link, branch, commit, probes: fresh, staleProbes, fromFiles: assessments.fromFiles, mask: (t) => located.values.reduce((x, val) => x.split(val).join('REDACTED'), String(t ?? '')) });
+        reportFile = writeReport({ root, out, merged, v, blocks, coverage, secrets: located.places, link, branch, commit, probes: fresh, staleProbes, fromFiles: assessments.fromFiles, usage, mask: (t) => located.values.reduce((x, val) => x.split(val).join('REDACTED'), String(t ?? '')) });
         say(`  ✓ the audit as one page: ${reportFile}`);
         // The same page as a PDF, when a browser of the machine can print it without a window.
         pdfFile = flags.pdf === false ? null : printPdf(reportFile);
@@ -4058,6 +4082,8 @@ async function main(argv) {
         signin,
         // Verdicts this machine did not write: how many were applied (--accept-verdicts), and which files were left out.
         verdictsFromFiles: assessments.fromFiles.applied || assessments.fromFiles.held.length ? { applied: assessments.fromFiles.applied, notApplied: assessments.fromFiles.held.map((h) => ({ file: h.file, verdicts: h.verdicts })) } : undefined,
+        // The tokens of the run, read from the agent's session log up to this verdict: the report gives them as they are.
+        usage: usage ? { total: usage.total, said: usageLine(usage) } : undefined,
         files: { page: reportFile, pdf: pdfFile ?? undefined, triage: join(out, 'triage.md'), verdict: join(out, 'verdict.json'), sarif: join(out, 'cybedefend-full.sarif') },
         links: { project: link, compliance: `${link}/compliance` },
       };
@@ -4172,6 +4198,8 @@ async function main(argv) {
             /* no branch yet */
           }
           const started = startWatch({ out, repo: basename(root), branch });
+          // A new run: its window for the tokens starts here, whatever an earlier run noted.
+          noteRunScript(out, { restart: true });
           const opened = started && !quiet ? openWatch(out) : false;
           if (started) say(`  live view: ${pageFile(out)}${opened ? ' (opened in the browser: the run shows there as it happens)' : ''}`);
         }
