@@ -168,6 +168,7 @@ import {
   Calculator as LucideCalculator,
   CheckCircle2 as LucideCheckCircle2,
   ChevronsUpDown as LucideChevronsUpDown,
+  Cloud as LucideCloud,
   Code2 as LucideCode2,
   Container as LucideContainer,
   Cpu as LucideCpu,
@@ -197,6 +198,7 @@ import {
   Info as LucideInfo,
   Keyboard as LucideKeyboard,
   KeyRound as LucideKeyRound,
+  Laptop as LucideLaptop,
   Layers as LucideLayers,
   Library as LucideLibrary,
   Link2 as LucideLink2,
@@ -413,6 +415,7 @@ export const Building2 = createLucideIcon('Building2', LucideBuilding2);
 export const Calculator = createLucideIcon('Calculator', LucideCalculator);
 export const CheckCircle2 = createLucideIcon('CheckCircle2', LucideCheckCircle2);
 export const ChevronsUpDown = createLucideIcon('ChevronsUpDown', LucideChevronsUpDown);
+export const Cloud = createLucideIcon('Cloud', LucideCloud);
 export const Code2 = createLucideIcon('Code2', LucideCode2);
 export const Container = createLucideIcon('Container', LucideContainer);
 export const Cpu = createLucideIcon('Cpu', LucideCpu);
@@ -443,6 +446,7 @@ export const Inbox = createLucideIcon('Inbox', LucideInbox);
 export const Info = createLucideIcon('Info', LucideInfo);
 export const KeyRound = createLucideIcon('KeyRound', LucideKeyRound);
 export const Keyboard = createLucideIcon('Keyboard', LucideKeyboard);
+export const Laptop = createLucideIcon('Laptop', LucideLaptop);
 export const Layers = createLucideIcon('Layers', LucideLayers);
 export const Library = createLucideIcon('Library', LucideLibrary);
 export const Link2 = createLucideIcon('Link2', LucideLink2);

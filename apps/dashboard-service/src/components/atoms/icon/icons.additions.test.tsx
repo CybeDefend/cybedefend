@@ -9,11 +9,12 @@ import * as icons from './icons';
 /**
  * The glyphs the zinc kit draws with (galaxy orbit,
  * radar sweep, keyboard shortcuts, the highlights reel's play/pause, the
- * satellites of a project, the refused guard). They come from lucide through
+ * satellites of a project, the refused guard, the access map's cloud and
+ * workstation). They come from lucide through
  * the registry like every other one, so every glyph of the kit is stroked;
  * `icons.test.tsx` still guards the registry as a whole.
  */
-const ADDED = ['Keyboard', 'Orbit', 'Pause', 'Play', 'Radar', 'Satellite', 'ShieldX'] as const;
+const ADDED = ['Cloud', 'Keyboard', 'Laptop', 'Orbit', 'Pause', 'Play', 'Radar', 'Satellite', 'ShieldX'] as const;
 
 /** The registry's selector for a name: `ShieldX` → `cybe-icon-shield-x`. */
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
