@@ -55,7 +55,7 @@
     "fastify": "^5.12.8",
     "ioredis": "^5.11.1",
     "joi": "^18.3.2",
-    "jose": "^6.2.18",
+    "jose": "^6.2.19",
     "jsonwebtoken": "^9.0.3",
     "nestjs-otel": "^8.1.1",
     "nestjs-pino": "^5.3.2",
@@ -147,6 +147,7 @@
       "@scarf/scarf"
     ],
     "overrides": {
+      "cross-spawn": "^7.1.0",
       "fastify": "$fastify",
       "@babel/core@7": "^7.29.7",
       "@opentelemetry/core@2": "^2.8.0",

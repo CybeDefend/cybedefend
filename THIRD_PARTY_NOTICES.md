@@ -626,7 +626,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `create-require` | 1.1.1 | MIT | Copyright (c) 2020 | [T43](#t43) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `cron-parser` | 4.9.0 | MIT | Copyright (c) 2014-2016 Harri Siirak | [T5](#t5) | analysis-reporting, external-integrations, policy-management |
 | `cron` | 4.4.0 | MIT | Copyright © 2017 Nicholas Campbell &lt;nicholas.j.campbell@gmail.com&gt; | [T38](#t38) | analysis-reporting, file-management, security-scanning |
-| `cross-spawn` | 7.0.6 | MIT | Copyright (c) 2018 Made With MOXY Lda &lt;hello@moxy.studio&gt; | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
+| `cross-spawn` | 7.1.2 | MIT | Copyright (c) 2018 Made With MOXY Lda &lt;hello@moxy.studio&gt; | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
 | `css-line-break` | 2.1.0 | MIT | Copyright (c) 2017 Niklas von Hertzen | [T15](#t15) | dashboard |
 | `cssesc` | 3.0.0 | MIT | Copyright Mathias Bynens &lt;https://mathiasbynens.be/&gt; | [T15](#t15) | dashboard |
 | `csstype` | 3.2.3 | MIT | Copyright (c) 2017-2018 Fredrik Nicol | [T15](#t15) | dashboard |
@@ -831,7 +831,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `jiti` | 1.21.7 | MIT | Copyright (c) Pooya Parsa &lt;pooya@pi0.io&gt; | [T1](#t1) | dashboard |
 | `joi` | 18.3.1 | BSD-3-Clause | Copyright (c) 2012-2022, Project contributors.<br>Copyright (c) 2012-2022, Sideway. Inc.<br>Copyright (c) 2012-2014, Walmart. | [T11](#t11) | analysis-reporting |
 | `joi` | 18.3.2 | BSD-3-Clause | Copyright (c) 2012-2022, Project contributors.<br>Copyright (c) 2012-2022, Sideway. Inc.<br>Copyright (c) 2012-2014, Walmart. | [T11](#t11) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `jose` | 6.2.18 | MIT | Copyright (c) 2018 Filip Skokan | [T5](#t5) | gateway, mcp |
+| `jose` | 6.2.19 | MIT | Copyright (c) 2018 Filip Skokan | [T5](#t5) | gateway, mcp |
 | `jose` | 6.2.3 | MIT | Copyright (c) 2018 Filip Skokan | [T5](#t5) | security-scanning |
 | `joycon` | 3.1.1 | MIT | Copyright (c) egoist &lt;0x142857@gmail.com&gt; (https://github.com/egoist) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `js-tokens` | 4.0.0 | MIT | Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell | [T5](#t5) | dashboard |
@@ -1030,7 +1030,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `postcss-nested` | 6.2.0 | MIT | Copyright 2014 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `postcss-selector-parser` | 6.1.5 | MIT | Copyright (c) Ben Briggs &lt;beneb.info@gmail.com&gt; (http://beneb.info) | [T15](#t15) | dashboard |
 | `postcss-value-parser` | 4.2.0 | MIT | Copyright (c) Bogdan Chadkin &lt;trysound@yandex.ru&gt; | [T15](#t15) | dashboard |
-| `postcss` | 8.5.33 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
+| `postcss` | 8.5.34 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `postgres-array` | 2.0.0 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `postgres-bytea` | 1.0.1 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `postgres-date` | 1.0.7 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -1146,7 +1146,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `socks` | 2.8.9 | MIT | Copyright (c) 2013 Josh Glazebrook<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | security-scanning |
 | `sonic-boom` | 4.2.1 | MIT | Copyright (c) 2017 Matteo Collina | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `sonic-boom` | 5.0.2 | MIT | Copyright (c) 2017 Matteo Collina | [T1](#t1) | external-integrations, file-management, global-management, policy-management |
-| `source-map-js` | 1.2.2 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T83](#t83) | dashboard |
+| `source-map-js` | 1.3.0 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T83](#t83) | dashboard |
 | `source-map` | 0.6.1 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T83](#t83) | global-management |
 | `space-separated-tokens` | 2.0.2 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `split2` | 4.2.0 | ISC | Copyright (c) 2014-2018, Matteo Collina &lt;hello@matteocollina.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T53](#t53) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
