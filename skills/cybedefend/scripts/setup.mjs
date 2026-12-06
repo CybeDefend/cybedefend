@@ -36,7 +36,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { chmodSync, closeSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:net';
+import { createServer, isIP } from 'node:net';
 import { homedir, hostname } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -234,6 +234,36 @@ function usedSubnets() {
   }
 }
 
+function ipv4Range(cidr) {
+  const [address, prefix, ...extra] = cidr.split('/');
+  // IPv6 networks cannot overlap the IPv4 network Compose needs here.
+  if (isIP(address) === 6) return null;
+  if (isIP(address) !== 4 || extra.length || !/^\d{1,2}$/.test(prefix ?? '') || Number(prefix) > 32) {
+    throw new Exit(3, `Docker reported an invalid IPv4 subnet: ${cidr}.`);
+  }
+  const ip = address.split('.').reduce((value, octet) => value * 256 + Number(octet), 0);
+  const size = 2 ** (32 - Number(prefix));
+  const start = Math.floor(ip / size) * size;
+  return [start, start + size - 1];
+}
+
+/** Keep the usual /24 when possible, but never put it inside another network. */
+export function selectSubnet(used) {
+  const ranges = [...used].map(ipv4Range).filter(Boolean);
+  // Try the existing defaults first, then other private 172.16-31 and 10.x
+  // ranges: an occupied 172.30.0.0/16 rules out every old candidate.
+  const pools = ['172.30', ...Array.from({ length: 16 }, (_, i) => `172.${i + 16}`).filter((p) => p !== '172.30'),
+    ...Array.from({ length: 256 }, (_, i) => `10.${i}`)];
+  for (const pool of pools) {
+    for (let n = 240; n < 255; n += 1) {
+      const subnet = `${pool}.${n}.0/24`;
+      const [start, end] = ipv4Range(subnet);
+      if (ranges.every(([lo, hi]) => start > hi || lo > end)) return subnet;
+    }
+  }
+  throw new Exit(3, `No free Docker subnet among the private 172.16-31.x and 10.x candidates. Existing Docker subnets: ${[...used].join(', ')}. A non-overlapping range is needed before setup can continue.`);
+}
+
 function readEnv(file) {
   const env = {};
   if (!existsSync(file)) return env;
@@ -254,7 +284,7 @@ function writeEnv(file, values) {
   chmodSync(file, 0o600);
 }
 
-async function settings(flags) {
+export async function settings(flags) {
   const envFile = join(PLATFORM, '.env');
   const env = readEnv(envFile);
   if (env.CYBEDEFEND_SETUP_TOKEN && env.CYBEDEFEND_PUBLIC_URL) {
@@ -271,10 +301,7 @@ async function settings(flags) {
   const mcp = flags['mcp-port'] ? Number(flags['mcp-port']) : await firstFreePort(3010, taken);
   taken.add(mcp);
   const storage = flags['storage-port'] ? Number(flags['storage-port']) : await firstFreePort(9000, taken);
-  const used = usedSubnets();
-  let subnet = '172.30.240.0/24';
-  for (let n = 240; used.has(subnet) && n < 255; n += 1) subnet = `172.30.${n}.0/24`;
-  if (used.has(subnet)) throw new Exit(3, 'No free Docker subnet in 172.30.240.0 to 172.30.254.0.');
+  const subnet = selectSubnet(usedSubnets());
 
   const keyFile = join(PLATFORM, 'secret-key');
   if (!existsSync(keyFile)) writeFileSync(keyFile, `${randomBytes(32).toString('base64')}\n`, { mode: 0o600 });
