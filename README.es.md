@@ -273,7 +273,7 @@ Necesitas una instancia a la que tus runners puedan llegar, un proyecto y un tok
 <br>
 
 ```yaml
-- uses: CybeDefend/cybedefend-scanners@v1.0.0
+- uses: CybeDefend/cybedefend-scanners@v1.1.0
   with:
     scanner: opengrep
     api-url: ${{ vars.CYBEDEFEND_API_URL }}
@@ -290,7 +290,7 @@ Necesitas una instancia a la que tus runners puedan llegar, un proyecto y un tok
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.0.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
+  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.1.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
 
 sast:
   extends: .cybedefend-sast

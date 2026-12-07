@@ -273,7 +273,7 @@ runner가 접근할 수 있는 인스턴스, 프로젝트, 그리고 그 프로�
 <br>
 
 ```yaml
-- uses: CybeDefend/cybedefend-scanners@v1.0.0
+- uses: CybeDefend/cybedefend-scanners@v1.1.0
   with:
     scanner: opengrep
     api-url: ${{ vars.CYBEDEFEND_API_URL }}
@@ -290,7 +290,7 @@ runner가 접근할 수 있는 인스턴스, 프로젝트, 그리고 그 프로�
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.0.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
+  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.1.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
 
 sast:
   extends: .cybedefend-sast

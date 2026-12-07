@@ -114,7 +114,7 @@ const USAGE = `usage: node deploy/community/smoke/run.mjs [options]
 The cluster variant needs a host that can reach container IP addresses: Linux or OrbStack, not Docker Desktop
 (the runner uploads the archive to the storage's address on the kind network, as the pods do).
 It tags the scanner images with $CYBEDEFEND_SCANNER_IMAGE_TAG
-(default: 0.0.0-smoke with --build, 1.0.0 without).
+(default: 0.0.0-smoke with --build, 1.1.0 without).
 
 Exit 0: passed. Exit 1: a step failed. Exit 2: usage error, or a tool the variant needs is missing.`;
 
@@ -172,7 +172,7 @@ export function parseArgs(argv) {
     if (!options.scannersRepo) throw new UsageError('--build --variant cluster needs --scanners-repo <dir> (or CYBEDEFEND_SCANNERS_REPO)');
     if (!existsSync(join(options.scannersRepo, 'images'))) throw new UsageError(`--scanners-repo ${options.scannersRepo} has no images/ folder`);
   }
-  options.scannerTag = process.env.CYBEDEFEND_SCANNER_IMAGE_TAG || (options.build ? '0.0.0-smoke' : '1.0.0');
+  options.scannerTag = process.env.CYBEDEFEND_SCANNER_IMAGE_TAG || (options.build ? '0.0.0-smoke' : '1.1.0');
   return options;
 }
 

@@ -73,27 +73,27 @@ describeLive('Community scanner seed on a real database', () => {
     expect(seeded.map((s) => [s.name, s.imageName, s.scannerType])).toEqual([
       [
         'cybedefend-scanners/opengrep',
-        'cybedefend-scanners/opengrep:1.0.0',
+        'cybedefend-scanners/opengrep:1.1.0',
         'sast',
       ],
       [
         'cybedefend-scanners/zizmor',
-        'cybedefend-scanners/zizmor:1.0.0',
+        'cybedefend-scanners/zizmor:1.1.0',
         'sast',
       ],
       [
         'cybedefend-scanners/gitleaks',
-        'cybedefend-scanners/gitleaks:1.0.0',
+        'cybedefend-scanners/gitleaks:1.1.0',
         'secret',
       ],
       [
         'cybedefend-scanners/trivy-config',
-        'cybedefend-scanners/trivy-config:1.0.0',
+        'cybedefend-scanners/trivy-config:1.1.0',
         'iac',
       ],
       [
         'cybedefend-scanners/trivy-fs',
-        'cybedefend-scanners/trivy-fs:1.0.0',
+        'cybedefend-scanners/trivy-fs:1.1.0',
         'sca',
       ],
     ]);

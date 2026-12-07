@@ -17,7 +17,7 @@ import { FactoryProvider } from '@nestjs/common';
  */
 
 /** The cybedefend-scanners image tag this platform release is compatible with. */
-export const DEFAULT_SCANNER_IMAGE_TAG = '1.0.0';
+export const DEFAULT_SCANNER_IMAGE_TAG = '1.1.0';
 export const DEFAULT_SCANNER_IMAGE_REGISTRY = 'ghcr.io/cybedefend';
 export const DEFAULT_SCANNER_MAX_CONCURRENT = 2;
 

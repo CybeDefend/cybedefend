@@ -191,7 +191,7 @@ describe('ClusterPodLauncher', () => {
     expect(h.inserted).toHaveLength(5);
     for (const row of h.inserted) {
       expect(ids.has(row.scanner.id)).toBe(true);
-      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:1\.0\.0$/);
+      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:1\.1\.0$/);
     }
   });
 
@@ -220,12 +220,12 @@ describe('ClusterPodLauncher', () => {
     const opengrep = h.inserted.find((r) =>
       r.podName.startsWith('cd-scan-opengrep-'),
     );
-    expect(opengrep.image).toBe('cybedefend-scanners/opengrep:1.0.0');
+    expect(opengrep.image).toBe('cybedefend-scanners/opengrep:1.1.0');
     const pod = pods(h).find(
       (p) => p.metadata.labels['cybedefend.io/adapter'] === 'opengrep',
     );
     expect(pod.spec.containers[0].image).toBe(
-      'registry.container-hub.example/acme/cybedefend-scanners/opengrep:1.0.0',
+      'registry.container-hub.example/acme/cybedefend-scanners/opengrep:1.1.0',
     );
   });
 

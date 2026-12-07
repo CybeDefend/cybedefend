@@ -78,7 +78,7 @@ describe('readClusterScanningConfig', () => {
         kubeconfigFile: '/run/k',
         namespace: 'scans',
         imageRegistry: 'ghcr.io/cybedefend',
-        imageTag: '1.0.0',
+        imageTag: '1.1.0',
         maxConcurrent: 2,
         maxConcurrentPerOrganization: 2,
         keepPods: false,
@@ -97,7 +97,7 @@ describe('readClusterScanningConfig', () => {
         }),
       }),
     );
-    expect(DEFAULT_SCANNER_IMAGE_TAG).toBe('1.0.0');
+    expect(DEFAULT_SCANNER_IMAGE_TAG).toBe('1.1.0');
     expect(CLUSTER_SCANNING_CONFIG).toBe('CLUSTER_SCANNING_CONFIG');
   });
 
@@ -516,7 +516,7 @@ describe('CYBEDEFEND_SCANNER_* in the configuration schema', () => {
     ['CYBEDEFEND_SCANNER_NAMESPACE', 'cybedefend-scans'],
     ['CYBEDEFEND_SCANNER_IMAGE_REGISTRY', 'ghcr.io/cybedefend'],
     ['CYBEDEFEND_SCANNER_IMAGE_REGISTRY', 'registry.example:5000/sec/tools'],
-    ['CYBEDEFEND_SCANNER_IMAGE_TAG', '1.0.0'],
+    ['CYBEDEFEND_SCANNER_IMAGE_TAG', '1.1.0'],
     ['CYBEDEFEND_SCANNER_IMAGE_PULL_SECRET', 'regcred'],
     ['CYBEDEFEND_SCANNER_MAX_CONCURRENT', '1'],
     ['CYBEDEFEND_SCANNER_MAX_CONCURRENT', '50'],
@@ -546,7 +546,7 @@ describe('CYBEDEFEND_SCANNER_* in the configuration schema', () => {
   it.each([
     ['CYBEDEFEND_SCANNER_NAMESPACE', 'Scans'],
     ['CYBEDEFEND_SCANNER_IMAGE_REGISTRY', 'https://ghcr.io/cybedefend'],
-    ['CYBEDEFEND_SCANNER_IMAGE_TAG', '-1.0.0'],
+    ['CYBEDEFEND_SCANNER_IMAGE_TAG', '-1.1.0'],
     ['CYBEDEFEND_SCANNER_IMAGE_PULL_SECRET', 'Reg_Cred'],
     ['CYBEDEFEND_SCANNER_MAX_CONCURRENT', '0'],
     ['CYBEDEFEND_SCANNER_MAX_CONCURRENT', '51'],

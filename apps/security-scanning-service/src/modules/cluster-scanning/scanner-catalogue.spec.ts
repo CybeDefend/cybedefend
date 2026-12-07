@@ -52,7 +52,7 @@ describe('COMMUNITY_SCANNER_CATALOGUE', () => {
   it('no stored image or name holds container, agent or aibom', () => {
     expect(COMMUNITY_SCANNER_CATALOGUE).toHaveLength(5);
     for (const e of COMMUNITY_SCANNER_CATALOGUE) {
-      expect(storedImage(e.adapter, '1.0.0')).not.toMatch(
+      expect(storedImage(e.adapter, '1.1.0')).not.toMatch(
         /container|agent|aibom/,
       );
       expect(`cybedefend-scanners/${e.adapter}`).not.toMatch(
@@ -68,14 +68,14 @@ describe('COMMUNITY_SCANNER_CATALOGUE', () => {
 
 describe('storedImage and pullReference', () => {
   it('stores the image without the registry', () => {
-    expect(storedImage('trivy-fs', '1.0.0')).toBe(
-      'cybedefend-scanners/trivy-fs:1.0.0',
+    expect(storedImage('trivy-fs', '1.1.0')).toBe(
+      'cybedefend-scanners/trivy-fs:1.1.0',
     );
   });
 
   it('pulls from the configured registry and tag', () => {
     expect(pullReference(config(), 'opengrep')).toBe(
-      'ghcr.io/cybedefend/cybedefend-scanners/opengrep:1.0.0',
+      'ghcr.io/cybedefend/cybedefend-scanners/opengrep:1.1.0',
     );
     expect(
       pullReference(
@@ -114,7 +114,7 @@ describe('entriesFor', () => {
 
 describe('entryForImage', () => {
   it('finds the entry of a stored image', () => {
-    expect(entryForImage('cybedefend-scanners/zizmor:1.0.0')?.adapter).toBe(
+    expect(entryForImage('cybedefend-scanners/zizmor:1.1.0')?.adapter).toBe(
       'zizmor',
     );
     expect(
@@ -124,7 +124,7 @@ describe('entryForImage', () => {
 
   it('finds the entry of a pull reference, a port registry or a digest', () => {
     expect(
-      entryForImage('registry.local:5000/x/cybedefend-scanners/gitleaks:1.0.0')
+      entryForImage('registry.local:5000/x/cybedefend-scanners/gitleaks:1.1.0')
         ?.adapter,
     ).toBe('gitleaks');
     expect(
@@ -135,14 +135,14 @@ describe('entryForImage', () => {
 
   it('a cloud scanner image or an unknown adapter is null', () => {
     expect(entryForImage('scanlink-sast-iac')).toBeNull();
-    expect(entryForImage('cybedefend-scanners/semgrep:1.0.0')).toBeNull();
-    expect(entryForImage('cybedefend-scanners/trivy:1.0.0')).toBeNull();
+    expect(entryForImage('cybedefend-scanners/semgrep:1.1.0')).toBeNull();
+    expect(entryForImage('cybedefend-scanners/trivy:1.1.0')).toBeNull();
     expect(entryForImage('')).toBeNull();
   });
 
   it('an adapter name outside the cybedefend-scanners repository is null', () => {
-    expect(entryForImage('opengrep:1.0.0')).toBeNull();
-    expect(entryForImage('ghcr.io/someone/opengrep:1.0.0')).toBeNull();
+    expect(entryForImage('opengrep:1.1.0')).toBeNull();
+    expect(entryForImage('ghcr.io/someone/opengrep:1.1.0')).toBeNull();
     expect(entryForImage('ghcr.io/x/other-scanners/gitleaks')).toBeNull();
   });
 });
@@ -173,7 +173,7 @@ describe('CommunityScannerCatalogue.seed', () => {
     expect(rows[0]).toEqual({
       id: '00000000-0000-4000-8000-0000000000c1',
       name: 'cybedefend-scanners/opengrep',
-      imageName: 'cybedefend-scanners/opengrep:1.0.0',
+      imageName: 'cybedefend-scanners/opengrep:1.1.0',
       enabled: true,
       scannerType: 'sast',
       cpuRequest: '500m',
@@ -185,7 +185,7 @@ describe('CommunityScannerCatalogue.seed', () => {
     });
     expect(rows[1]).toMatchObject({
       name: 'cybedefend-scanners/zizmor',
-      imageName: 'cybedefend-scanners/zizmor:1.0.0',
+      imageName: 'cybedefend-scanners/zizmor:1.1.0',
       scannerType: 'sast',
       cpuRequest: '100m',
       memoryLimit: '512Mi',

@@ -143,7 +143,7 @@ describeLive('Community pod launcher on a real database', () => {
     expect(rows).toHaveLength(5);
     for (const row of rows) {
       expect(catalogueIds).toContain(row.scanner.id);
-      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:1\.0\.0$/);
+      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:1\.1\.0$/);
       expect(row.podName).toBe(
         `cd-scan-${row.image.split(':')[0].replace('cybedefend-scanners/', '')}-${row.id}`,
       );
