@@ -18,7 +18,7 @@
 <p align="center"><a href="README.md">English</a> &bull; <a href="README.fr.md">Français</a> &bull; <a href="README.zh-CN.md">中文</a> &bull; <a href="README.ja.md">日本語</a> &bull; <a href="README.ko.md">한국어</a> &bull; <a href="README.es.md">Español</a> &bull; <a href="README.pt-BR.md">Português</a></p>
 
 > [!NOTE]
-> 点个 Star，能让更多开发者发现这个仓库。我们将于 2026 年 12 月 4 日在 Product Hunt 上发布。欢迎来 [Discord](https://discord.gg/UPzm4n6SAJ) 和我们聊聊。
+> 点个 Star，能让更多开发者发现这个仓库。我们将于 2026 年 12 月 5 日在 Product Hunt 上发布。欢迎来 [Discord](https://discord.gg/UPzm4n6SAJ) 和我们聊聊。
 
 **① 一条命令，一次完整审计。**
 在编码智能体里输入 `/cybedefend`。开源扫描器先跑，AI 扫描器去找它们看不到的问题，你的智能体再对照你的代码逐条判断每个发现项。它的回答是 **SHIP**，或者 **NOT YET**，并附上阻断项和每一项的修复方法。

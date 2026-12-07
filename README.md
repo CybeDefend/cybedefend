@@ -18,7 +18,7 @@ The open source Snyk alternative: self-hosted agentic AppSec, with an AI scanner
 <p align="center"><a href="README.md">English</a> &bull; <a href="README.fr.md">Français</a> &bull; <a href="README.zh-CN.md">中文</a> &bull; <a href="README.ja.md">日本語</a> &bull; <a href="README.ko.md">한국어</a> &bull; <a href="README.es.md">Español</a> &bull; <a href="README.pt-BR.md">Português</a></p>
 
 > [!NOTE]
-> A star is how other developers find this repository. We launch on Product Hunt on December 4, 2026. Come and talk with us on [Discord](https://discord.gg/UPzm4n6SAJ).
+> A star is how other developers find this repository. We launch on Product Hunt on December 5, 2026. Come and talk with us on [Discord](https://discord.gg/UPzm4n6SAJ).
 
 **① A full audit in one command.**
 Type `/cybedefend` in your coding agent. Open source scanners run, the AI scanner hunts what they cannot see, and your agent judges every finding against your code. It answers **SHIP**, or **NOT YET** with what blocks and the fix for each.

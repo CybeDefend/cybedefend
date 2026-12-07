@@ -18,7 +18,7 @@
 <p align="center"><a href="README.md">English</a> &bull; <a href="README.fr.md">Français</a> &bull; <a href="README.zh-CN.md">中文</a> &bull; <a href="README.ja.md">日本語</a> &bull; <a href="README.ko.md">한국어</a> &bull; <a href="README.es.md">Español</a> &bull; <a href="README.pt-BR.md">Português</a></p>
 
 > [!NOTE]
-> スターが、ほかの開発者がこのリポジトリを見つけるきっかけになります。2026 年 12 月 4 日に Product Hunt でローンチします。[Discord](https://discord.gg/UPzm4n6SAJ) でぜひ話しましょう。
+> スターが、ほかの開発者がこのリポジトリを見つけるきっかけになります。2026 年 12 月 5 日に Product Hunt でローンチします。[Discord](https://discord.gg/UPzm4n6SAJ) でぜひ話しましょう。
 
 **① コマンドひとつで完全な監査。**
 コーディングエージェントで `/cybedefend` と入力します。オープンソースのスキャナーが走り、AI スキャナーがそれらには見えないものを探し、エージェントがすべての検出結果をあなたのコードに照らして判定します。答えは **SHIP**、または **NOT YET** と、ブロックしている項目およびそれぞれの修正です。
