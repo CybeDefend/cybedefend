@@ -492,12 +492,14 @@ describe('ProjectService', () => {
       updatedAt: new Date(),
       vibedefendEnabled: false,
       securityChampionEnabled: true,
+      dependencyCheckBlockSeverity: 'medium',
     });
     branchIngestionRepo.find!.mockResolvedValue([]);
     securityContextRepo.findOne!.mockResolvedValue(null);
     const res = await service.getProject({ projectId: 'p1' } as any);
     expect(res).not.toHaveProperty('vibedefendEnabled');
     expect(res).not.toHaveProperty('securityChampionEnabled');
+    expect(res).not.toHaveProperty('dependencyCheckBlockSeverity');
   });
 
   it('getProject returns the persisted scanOnCommitEnabled value (false)', async () => {

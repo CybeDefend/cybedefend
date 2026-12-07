@@ -115,6 +115,18 @@ export class Project {
   @Column({ default: 'medium' })
   diffScanMinSeverity: string;
 
+  // Dependency check thresholds: lowest severity that blocks
+  // (critical/high/medium/low), days a package counts as brand new (0 = off,
+  // max 365) and hours a version counts as recent (0 = off, max 720).
+  @Column({ length: 16, default: 'high' })
+  dependencyCheckBlockSeverity: string;
+
+  @Column({ type: 'int', default: 30 })
+  dependencyCheckNewPackageDays: number;
+
+  @Column({ type: 'int', default: 48 })
+  dependencyCheckRecentVersionHours: number;
+
   @Column('simple-array', { nullable: true })
   sastSeverities: string[];
 

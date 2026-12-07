@@ -114,12 +114,8 @@ import {
   ACTIVE_VULN_STATES,
   DEFAULT_SCORING_BRANCHES,
 } from '../cyber-risk/cyber-risk.constants';
-import {
-  calculateCvssScoreFromSeverityArray,
-  calculateOsvCvssScore,
-  getMinFixedAbove,
-  capImportLocations,
-} from './sca.utils';
+import { scaBaseSeverity, scaCvss4Base } from './sca-advisory-severity';
+import { getMinFixedAbove, capImportLocations } from './sca.utils';
 import {
   mapScaPackageEntityToInterface,
   mapScaDetectionEntityToInterface,
@@ -3796,80 +3792,46 @@ export class ScaService implements OnModuleInit {
 
   // --- Private Helper Methods ---
 
-  /**
-   * Compute CVSS 4.0 base score from an OSV affected entry.
-   * Checks package-specific severity first, then global OSV severities as fallback.
-   */
+  /** CVSS 4.0 base of an OSV affected entry (see `scaCvss4Base`). */
   private computeCvss4FromAffected(
     affected: VulnerabilityOsvAffected,
     severity: string,
   ): Cvss4BaseResult | null {
-    const cvss4Sev = affected.severity?.find((s) => s.type === 'CVSS_V4');
-    const cvss3Sev = affected.severity?.find((s) => s.type === 'CVSS_V3');
-
-    // Fall back to global OSV severity if package-specific is missing
-    const osv = affected.vulnerability;
-    const globalCvss4 = osv?.severities?.find((s) => s.type === 'CVSS_V4');
-    const globalCvss3 = osv?.severities?.find((s) => s.type === 'CVSS_V3');
-
-    return this.cvssCalculator.computeCvss4Base({
-      cvss4Vector: cvss4Sev?.score ?? globalCvss4?.score ?? null,
-      cvss3Vector: cvss3Sev?.score ?? globalCvss3?.score ?? null,
-      severity,
-    });
+    return scaCvss4Base(affected, severity, this.cvssCalculator);
   }
 
   /**
-   * Determines the highest severity for a match using a definitive fallback strategy.
-   * @param affected The vulnerability context for a specific package.
-   * @returns An object with severity string and CVSS score.
+   * Determines the highest severity for a match (see `scaBaseSeverity`) and
+   * logs which rule decided it.
    */
   private getSeverityAndCvss(affected: VulnerabilityOsvAffected): {
     severity: string;
     cvssScore: number;
   } {
-    const osv = affected.vulnerability;
-    let score = 0; // Priority 1: Use the CVSS score SPECIFIC to the affected package, if it exists.
-
-    // This is the most precise information.
-    score = calculateCvssScoreFromSeverityArray(affected.severity);
-    if (score > 0) {
-      this.logger.debug(
-        `Using package-specific CVSS score for ${osv.id}: ${score}`,
-      );
-    }
-
-    // Priority 2: If no specific score, use the GLOBAL CVSS score.
-    if (score === 0) {
-      score = calculateOsvCvssScore(osv);
-      if (score > 0) {
-        this.logger.debug(`Using global CVSS score for ${osv.id}: ${score}`);
-      }
-    }
-
-    // Convert calculated score to a severity string
-    if (score >= 9.0) return { severity: 'CRITICAL', cvssScore: score };
-    if (score >= 7.0) return { severity: 'HIGH', cvssScore: score };
-    if (score >= 4.0) return { severity: 'MEDIUM', cvssScore: score };
-    if (score > 0) return { severity: 'LOW', cvssScore: score }; // Priority 3 (Fallback): Use the generic text-based severity from the global level.
-
-    const specificSeverity = osv.severities?.find(
-      (s) => s.type === 'DATABASE_SPECIFIC',
-    );
-    if (specificSeverity?.score) {
-      const severityString = specificSeverity.score.toUpperCase();
-      if (['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].includes(severityString)) {
+    const osvId = affected.vulnerability.id;
+    const result = scaBaseSeverity(affected);
+    switch (result.source) {
+      case 'package':
         this.logger.debug(
-          `Using fallback text-based severity for ${osv.id}: ${severityString}`,
+          `Using package-specific CVSS score for ${osvId}: ${result.cvssScore}`,
         );
-        return { severity: severityString, cvssScore: 0 };
-      }
-    } // Priority 4 (Default): Default to MEDIUM if no other info is found.
-
-    this.logger.warn(
-      `No parsable severity found for ${osv.id}. Defaulting to MEDIUM.`,
-    );
-    return { severity: 'MEDIUM', cvssScore: 0 };
+        break;
+      case 'global':
+        this.logger.debug(
+          `Using global CVSS score for ${osvId}: ${result.cvssScore}`,
+        );
+        break;
+      case 'database_specific':
+        this.logger.debug(
+          `Using fallback text-based severity for ${osvId}: ${result.severity}`,
+        );
+        break;
+      default:
+        this.logger.warn(
+          `No parsable severity found for ${osvId}. Defaulting to MEDIUM.`,
+        );
+    }
+    return { severity: result.severity, cvssScore: result.cvssScore };
   }
 
   private mapSeverityToPriority(severity: string): string {

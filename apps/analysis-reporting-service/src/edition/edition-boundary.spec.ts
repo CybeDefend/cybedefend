@@ -75,6 +75,7 @@ describe('findBoundaryViolations', () => {
     '@grpc/vibedefend/agent_sessions',
     '@grpc/security-champion/security_champion',
     '@grpc/analysis-reporting/mcp_inventory',
+    '@grpc/analysis-reporting/dependency_check',
     '@grpc/analysis-reporting/mcp_verify',
     '@grpc/global-management/logto_webhook',
     '@grpc/global-management/marketing_lead',

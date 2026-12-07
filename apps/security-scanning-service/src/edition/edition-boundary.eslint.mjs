@@ -19,6 +19,7 @@ const CLOSED_GRPC_DOMAINS = [
 
 const CLOSED_GRPC_FILES = [
   'analysis-reporting/mcp_inventory',
+  'analysis-reporting/dependency_check',
   'analysis-reporting/mcp_verify',
   'global-management/logto_webhook',
   'global-management/marketing_lead',

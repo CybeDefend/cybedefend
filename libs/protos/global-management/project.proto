@@ -273,8 +273,8 @@ message ProjectInformationsResponse {
   // True when the organization has a Linear installation (org-scoped,
   // same value for every project under the same org, like isJiraLinked).
   bool isLinearLinked = 71;
-  reserved 24, 25, 26, 31, 61, 67, 70;
-  reserved "aiMergeRequestEnabled", "improvingResultsEnabled", "sortsVulnerabilitiesEnabled", "securityChampionEnabled", "aibomEnabled", "vibedefend_enabled", "appsecEnabled";
+  reserved 24, 25, 26, 31, 61, 67, 70, 72, 73, 74;
+  reserved "aiMergeRequestEnabled", "improvingResultsEnabled", "sortsVulnerabilitiesEnabled", "securityChampionEnabled", "aibomEnabled", "vibedefend_enabled", "appsecEnabled", "dependencyCheckBlockSeverity", "dependencyCheckNewPackageDays", "dependencyCheckRecentVersionHours";
 }
 
 message ProjectLinkedRepository {
@@ -484,8 +484,8 @@ message ProjectUpdateRequest {
   // allowed to change the project's settings sets it; agentCategoriesCicd is
   // ignored when it is true.
   bool clearAgentCategoriesCicd = 54;
-  reserved 21, 22, 23, 26, 49, 51;
-  reserved "aiMergeRequestEnabled", "improvingResultsEnabled", "sortsVulnerabilitiesEnabled", "securityChampionEnabled", "aibomEnabled", "vibedefend_enabled";
+  reserved 21, 22, 23, 26, 49, 51, 55, 56, 57;
+  reserved "aiMergeRequestEnabled", "improvingResultsEnabled", "sortsVulnerabilitiesEnabled", "securityChampionEnabled", "aibomEnabled", "vibedefend_enabled", "dependencyCheckBlockSeverity", "dependencyCheckNewPackageDays", "dependencyCheckRecentVersionHours";
 }
 
 message ProjectUpdateResponse {

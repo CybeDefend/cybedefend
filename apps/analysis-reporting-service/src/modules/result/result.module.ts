@@ -58,7 +58,7 @@ import { PriorityCalculatorService } from './priority-calculator.service';
 import { CvssModule } from '../cvss/cvss.module';
 import { CryptoModule } from 'src/core/crypto/crypto.module';
 import { SecretModule } from 'src/modules/secret/secret.module';
-import { SecurityContextCacheService } from '../security-context/security-context-cache.service';
+import { SecurityContextModule } from '../security-context/security-context.module';
 // ReanalyzeService is closed and provided by AgentReanalysisModule, imported by the ee context modules.
 import { CyberRiskModule } from '../cyber-risk/cyber-risk.module';
 import { OrganizationStatisticsModule } from '../organization-statistics/organization-statistics.module';
@@ -124,6 +124,9 @@ import { DataPurgeModule } from '../data-purge/data-purge.module';
     OrganizationStatisticsModule, // org-wide KPI cards persistence + dirty trigger
     AsyncTaskStoreModule, // async task gRPC handlers (Task 1.5)
     DataPurgeModule, // the legacy project delete runs the complete purge
+    // The context's one security context cache, emptied by
+    // notifySecurityContextUpdated for every module that scores with it.
+    SecurityContextModule,
   ],
   providers: [
     SastIacService,
@@ -143,7 +146,6 @@ import { DataPurgeModule } from '../data-purge/data-purge.module';
     ScanCompleteNotificationService,
     PolicyVulnerabilityService,
     PriorityCalculatorService,
-    SecurityContextCacheService,
     OverviewCacheService,
     ProjectOrgResolver, // Resolve projectId→orgId for report retention
     ReportRetentionService, // Plan-derived report expiry
@@ -160,7 +162,7 @@ import { DataPurgeModule } from '../data-purge/data-purge.module';
     ScaService,
     ContainerService,
     PriorityCalculatorService,
-    SecurityContextCacheService,
+    SecurityContextModule,
     OverviewCacheService,
     ProjectReportEnqueuer,
   ],
