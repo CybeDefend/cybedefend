@@ -542,12 +542,15 @@ curl -H "Authorization: Bearer cdp_…" \
   are one picture of the branch, and the next `sca` import replaces both. An
   `sca` import without an SBOM keeps only its vulnerable packages.
 - A component is a package when it is a `library` or a `framework` with a
-  `purl`; the others are counted and skipped. A package is a development
-  dependency only when the SBOM says so (`scope: excluded`, or cdxgen's
+  `purl`; the others are counted and skipped. A package whose name or version
+  holds a character no registry uses is counted and skipped too, and the rest
+  of the SBOM is imported (a Go module path may hold `~` past its host, as in
+  `git.sr.ht/~user/repo`). A package is a development dependency only when
+  the SBOM says so (`scope: excluded`, or cdxgen's
   `cdx:npm:package:development`).
-- An SBOM that cannot be read (not CycloneDX, another version, a package name
-  or version no registry uses) fails the scan with `IMPORT_INVALID_SBOM`, and
-  nothing of the scan is imported.
+- An SBOM that cannot be read (not CycloneDX, another version, not valid
+  JSON) fails the scan with `IMPORT_INVALID_SBOM`, and nothing of the scan is
+  imported.
 - The instance downloads **no advisory feed** (no OSV, EPSS or malware data):
   everything shown comes from the file you imported.
 

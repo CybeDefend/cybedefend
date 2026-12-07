@@ -385,6 +385,98 @@ describe('readCycloneDx', () => {
     expect(library.licenseExpression).toBeUndefined();
   });
 
+  // A package name or version ends up where a package manager reads it: a
+  // component whose coordinates hold a character no registry uses is skipped
+  // and counted, never held, and the rest of the SBOM is read.
+  describe('package coordinates', () => {
+    const inventoryOf = (...components: Record<string, unknown>[]) =>
+      readCycloneDx(sourceOf(bomOf({ components })));
+
+    it('skips a name or version no registry uses, keeps the rest, and never holds it', async () => {
+      const inventory = await readCycloneDx(
+        sourceOf(fixture('bad-coordinates.cdx.json')),
+      );
+      expect(inventory.packages.map((p) => `${p.name}@${p.version}`)).toEqual([
+        'lodash@4.17.20',
+      ]);
+      expect(Object.fromEntries(inventory.skipped)).toEqual({
+        unsafe_coordinates: 1,
+      });
+      const held = JSON.stringify(inventory.packages);
+      expect(held).not.toContain('evil');
+      expect(held).not.toContain('rm -rf');
+    });
+
+    it('accepts an epoch or a tilde in a distribution version only', async () => {
+      const distribution = await inventoryOf({
+        type: 'library',
+        name: 'curl',
+        purl: 'pkg:deb/debian/curl@1:7.88.1~deb12u1',
+      });
+      expect(distribution.packages[0].version).toBe('1:7.88.1~deb12u1');
+      const npm = await inventoryOf({
+        type: 'library',
+        name: 'x',
+        purl: 'pkg:npm/x@1:2.0.0',
+      });
+      expect(npm.packages).toEqual([]);
+      expect(Object.fromEntries(npm.skipped)).toEqual({
+        unsafe_coordinates: 1,
+      });
+    });
+
+    // A Go module path may hold a tilde in any element but its host
+    // (golang.org/x/mod/module.CheckPath): sourcehut modules are all
+    // `git.sr.ht/~user/repo`, and Trivy names them so in the purl.
+    it('accepts a tilde in a Go module path, past its host', async () => {
+      const inventory = await readCycloneDx(
+        sourceOf(
+          bomOf({
+            specVersion: '1.7',
+            components: [
+              {
+                type: 'library',
+                name: 'git.sr.ht/~jackmordaunt/go-toast',
+                version: 'v1.1.2',
+                purl: 'pkg:golang/git.sr.ht/~jackmordaunt/go-toast@v1.1.2',
+              },
+              {
+                type: 'library',
+                name: 'golang.org/x/sys',
+                version: 'v0.15.0',
+                purl: 'pkg:golang/golang.org/x/sys@v0.15.0',
+              },
+            ],
+          }),
+        ),
+      );
+      expect(inventory.packages).toEqual([
+        expect.objectContaining({
+          name: 'git.sr.ht/~jackmordaunt/go-toast',
+          version: 'v1.1.2',
+          ecosystem: 'Go',
+        }),
+        expect.objectContaining({ name: 'golang.org/x/sys' }),
+      ]);
+    });
+
+    it.each([
+      ['in the host of a Go module', 'pkg:golang/git.sr~ht/user/repo@v1.0.0'],
+      ['at the start of a Go module', 'pkg:golang/~user/repo@v1.0.0'],
+      [
+        'in a Go module that climbs out of its path',
+        'pkg:golang/example.com/~user/../../etc@v1.0.0',
+      ],
+      ['in a name outside Go', 'pkg:npm/left~pad@1.0.0'],
+    ])('skips a tilde %s', async (_where, purl) => {
+      const inventory = await inventoryOf({ type: 'library', name: 'x', purl });
+      expect(inventory.packages).toEqual([]);
+      expect(Object.fromEntries(inventory.skipped)).toEqual({
+        unsafe_coordinates: 1,
+      });
+    });
+  });
+
   describe('refusals, before anything is returned', () => {
     it('refuses a document that is not CycloneDX', async () => {
       const error = await failureOf(sourceOf(fixture('spdx.json')));
@@ -448,42 +540,6 @@ describe('readCycloneDx', () => {
 
     it('refuses a root that is not an object', async () => {
       const error = await failureOf(sourceOf(Buffer.from('[]')));
-      expect(error.code).toBe('IMPORT_INVALID_SBOM');
-    });
-
-    it('refuses a name or version no registry uses, and never quotes it', async () => {
-      const error = await failureOf(
-        sourceOf(fixture('bad-coordinates.cdx.json')),
-      );
-      expect(error.code).toBe('IMPORT_INVALID_SBOM');
-      expect(error.message).not.toContain('evil');
-      expect(error.message).not.toContain('rm -rf');
-    });
-
-    it('accepts an epoch or a tilde in a distribution version only', async () => {
-      const inventory = await readCycloneDx(
-        sourceOf(
-          bomOf({
-            components: [
-              {
-                type: 'library',
-                name: 'curl',
-                purl: 'pkg:deb/debian/curl@1:7.88.1~deb12u1',
-              },
-            ],
-          }),
-        ),
-      );
-      expect(inventory.packages[0].version).toBe('1:7.88.1~deb12u1');
-      const error = await failureOf(
-        sourceOf(
-          bomOf({
-            components: [
-              { type: 'library', name: 'x', purl: 'pkg:npm/x@1:2.0.0' },
-            ],
-          }),
-        ),
-      );
       expect(error.code).toBe('IMPORT_INVALID_SBOM');
     });
 

@@ -39,12 +39,17 @@ export const SUPPORTED_SPEC_VERSIONS: readonly string[] = [
   '1.7',
 ];
 
-/** Why a component is not a package of the inventory (counted, never logged with it). */
+/**
+ * Why a component is not a package of the inventory (counted, never logged
+ * with it). `unsafe_coordinates`: its name or version holds a character no
+ * registry uses; one such component never costs the rest of the SBOM.
+ */
 export type SbomSkip =
   | 'not_a_package'
   | 'no_purl'
   | 'invalid_purl'
-  | 'no_version';
+  | 'no_version'
+  | 'unsafe_coordinates';
 
 export interface SbomInventory {
   /** One library per (lower-cased name, version), in the order first seen. */
@@ -87,6 +92,13 @@ const DISTRIBUTION_TYPES: ReadonlySet<string> = new Set([
   'alpm',
 ]);
 const DISTRIBUTION_VERSION = /^[A-Za-z0-9][A-Za-z0-9._\-+:~]{0,127}$/;
+
+/**
+ * A Go module path may hold a tilde in any element but the first, its host
+ * (golang.org/x/mod/module.CheckPath): every sourcehut module is
+ * `git.sr.ht/~user/repo`. The rest of the path keeps the registry characters.
+ */
+const GO_MODULE_PATH = /^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9._~-]+)+$/;
 
 /** U+0000 to U+001F and U+007F: never in a stored value. */
 const CONTROL = /[\u0000-\u001f\u007f]/;
@@ -533,6 +545,11 @@ const isSafeVersion = (version: string, purlType: string): boolean =>
     ? DISTRIBUTION_VERSION.test(version) && !version.includes('..')
     : isSafePackageVersion(version);
 
+const isSafeName = (name: string, purlType: string): boolean =>
+  purlType === 'golang' && GO_MODULE_PATH.test(name)
+    ? !name.includes('..')
+    : isSafePackageName(name);
+
 /** A package component, read: what the graph and the merge need. */
 interface Candidate {
   record: ComponentRecord;
@@ -544,7 +561,7 @@ interface Candidate {
   isDev: boolean;
 }
 
-/** The candidate of a package component, a skip reason, or a refusal. */
+/** The candidate of a package component, or why it is skipped. */
 function candidateOf(record: ComponentRecord): Candidate | SbomSkip {
   if (!record.type || !PACKAGE_TYPES.has(record.type)) return 'not_a_package';
   if (!record.purl) return 'no_purl';
@@ -564,11 +581,11 @@ function candidateOf(record: ComponentRecord): Candidate | SbomSkip {
       : fromPurl.name;
   if (
     name.length > MAX_NAME ||
-    !isSafePackageName(name) ||
+    !isSafeName(name, purl.type) ||
     !isSafeVersion(version, purl.type)
   ) {
-    // Never quoted: the value is whatever the file holds.
-    throw invalid('a component names a package no registry could hold');
+    // Neither kept nor quoted: the value is whatever the file holds.
+    return 'unsafe_coordinates';
   }
 
   const { licenses, expression } = licensesOf(record.licenses);
@@ -771,10 +788,10 @@ function inventoryOf(doc: SbomDocument): SbomInventory {
 /**
  * Reads the CycloneDX JSON SBOM of an `sca` import (1.4 to 1.7, gzip or
  * not), within its limits, into one library per package. A document that is
- * not CycloneDX, of another version, malformed, over a limit, or naming a
- * package with characters no registry uses is refused with
- * IMPORT_INVALID_SBOM (IMPORT_TOO_LARGE over a size limit); its messages
- * never quote the document.
+ * not CycloneDX, of another version, malformed or over a limit is refused
+ * with IMPORT_INVALID_SBOM (IMPORT_TOO_LARGE over a size limit); its messages
+ * never quote the document. A component naming a package with characters no
+ * registry uses is skipped and counted (`unsafe_coordinates`).
  */
 export async function readCycloneDx(
   source: SarifSource,

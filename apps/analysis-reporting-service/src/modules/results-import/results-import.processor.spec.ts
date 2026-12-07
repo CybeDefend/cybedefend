@@ -1466,9 +1466,30 @@ describe('ResultsImportProcessor', () => {
         expect(scaCalls().map(({ items }) => items.length)).toEqual([5]);
       });
 
+      it('skips an SBOM component no registry could hold, imports the rest, and counts it', async () => {
+        const log = jest.spyOn(Logger.prototype, 'log');
+        withFiles(
+          [fixture('trivy-fs-sca.sarif')],
+          [sbomFixture('bad-coordinates.cdx.json')],
+        );
+        await processor.process(
+          jobOf({ category: 'sca', sbomFileKey: SBOM_KEY }),
+        );
+        expect(libraries().get('lodash')).toBeDefined();
+        expect(libraries().has('evil')).toBe(false);
+        expect(scaFinalizeScan).toHaveBeenCalledTimes(1);
+        expect(completion()).toMatchObject({
+          status: 'completed',
+          errorCode: '',
+          findingsCount: 5,
+        });
+        const lines = log.mock.calls.map(([line]) => String(line)).join('\n');
+        expect(lines).toContain('sbom_skipped_unsafe_coordinates=1');
+        expect(lines).not.toMatch(/evil|rm -rf/);
+      });
+
       for (const [name, code] of [
         ['spdx.json', 'IMPORT_INVALID_SBOM'],
-        ['bad-coordinates.cdx.json', 'IMPORT_INVALID_SBOM'],
         ['malformed.cdx.json', 'IMPORT_INVALID_SBOM'],
       ] as const) {
         it(`fails with ${code} on ${name} before anything is written`, async () => {
