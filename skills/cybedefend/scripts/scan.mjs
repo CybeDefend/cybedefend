@@ -30,9 +30,9 @@ scanner can run here), 64 usage error.
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, closeSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, readlinkSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SCANNED, envValue, launcher, runFile, which } from './os.mjs';
 import { insideRoot, runGit, trustedRoot, TreeRefused } from './trust.mjs';
 import { toolArea } from './watch.mjs';
@@ -307,6 +307,102 @@ function slashUris(file) {
     /* not JSON: left as the tool wrote it */
   }
 }
+
+/** A path of a tool's report as its SARIF names it: forward slashes, no leading "./", each part %-encoded. */
+function reportUri(path) {
+  const posix = String(path).split('\\').join('/');
+  if (/^([a-z]:)?\//i.test(posix)) return pathToFileURL(path).href;
+  return posix
+    .split('/')
+    .filter((part) => part !== '.' && part !== '')
+    .map(encodeURIComponent)
+    .join('/');
+}
+
+/**
+ * Bandit's code snippet ("<line> <text>" per line): its numbered lines, each
+ * with its own end of line. A snippet with one line in another shape is left
+ * out whole: a region without line numbers is worse than no snippet.
+ */
+function banditSnippet(code) {
+  const lines = code.split('\n');
+  const endsInNewline = lines[lines.length - 1] === '';
+  if (endsInNewline) lines.pop();
+  if (!lines.every((l) => /^\d+ /.test(l))) return [];
+  const numbered = lines.map((l) => {
+    const space = l.indexOf(' ');
+    return { number: Number(l.slice(0, space)), text: `${l.slice(space + 1)}\n` };
+  });
+  if (!endsInNewline && numbered.length) numbered[numbered.length - 1].text = numbered[numbered.length - 1].text.slice(0, -1);
+  return numbered;
+}
+
+const BANDIT_LEVEL = { HIGH: 'error', LOW: 'note' };
+
+/**
+ * Bandit's JSON report as the SARIF its own formatter writes, rule for rule.
+ * Bandit runs with -f json: its SARIF formatter drops the whole report on one
+ * finding whose line lies past its code snippet (the trojan-source test counts
+ * lines with str.splitlines, which also splits on a form feed, and the snippet
+ * reader does not). Here such a finding keeps its location and loses only the
+ * snippet line it does not have.
+ */
+export function banditJsonToSarif(report) {
+  const rules = [];
+  const ruleIndex = new Map();
+  const results = [];
+  let version = '';
+  for (const issue of report.results ?? []) {
+    const id = issue.test_id;
+    if (!ruleIndex.has(id)) {
+      ruleIndex.set(id, rules.length);
+      const rule = { id, name: issue.test_name };
+      if (issue.more_info) rule.helpUri = issue.more_info;
+      rule.properties = { tags: ['security', `external/cwe/cwe-${issue.issue_cwe?.id}`], precision: String(issue.issue_confidence).toLowerCase() };
+      rules.push(rule);
+    }
+    version ||= /\/en\/([^/]+)\//.exec(issue.more_info ?? '')?.[1] ?? '';
+    const range = Array.isArray(issue.line_range) && issue.line_range.length ? issue.line_range : [issue.line_number];
+    const region = {
+      startLine: range[0],
+      endLine: range[range.length - 1],
+      startColumn: (issue.col_offset ?? 0) + 1,
+      endColumn: (issue.end_col_offset ?? 0) + 1,
+    };
+    const physicalLocation = { artifactLocation: { uri: reportUri(issue.filename) }, region };
+    const snippet = issue.code ? banditSnippet(issue.code) : [];
+    if (snippet.length) {
+      const line = snippet.find((l) => l.number === range[0]);
+      if (line) region.snippet = { text: line.text };
+      physicalLocation.contextRegion = {
+        startLine: snippet[0].number,
+        endLine: snippet[snippet.length - 1].number,
+        snippet: { text: snippet.map((l) => l.text).join('') },
+      };
+    }
+    const result = { ruleId: id, ruleIndex: ruleIndex.get(id), message: { text: issue.issue_text } };
+    // "warning" is SARIF's default level: Bandit's formatter leaves it out.
+    const level = BANDIT_LEVEL[issue.issue_severity];
+    if (level) result.level = level;
+    result.locations = [{ physicalLocation }];
+    result.properties = { issue_confidence: issue.issue_confidence, issue_severity: issue.issue_severity };
+    results.push(result);
+  }
+  const driver = { name: 'Bandit', organization: 'PyCQA', rules };
+  if (version) Object.assign(driver, { version, semanticVersion: version });
+  const invocation = { executionSuccessful: true };
+  // The files Bandit could not read, as its SARIF formatter lists them.
+  const skipped = (report.errors ?? []).map((e) => ({ level: 'error', message: { text: e.reason }, locations: [{ physicalLocation: { artifactLocation: { uri: reportUri(e.filename) } } }] }));
+  if (skipped.length) invocation.toolConfigurationNotifications = skipped;
+  return {
+    version: '2.1.0',
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    runs: [{ tool: { driver }, invocations: [invocation], results, properties: { metrics: report.metrics ?? {} } }],
+  };
+}
+
+/** Tools whose own report the scan turns into SARIF, by their name in scanners.lock. */
+const JSON_TO_SARIF = { bandit: banditJsonToSarif };
 
 function resultCount(file) {
   try {
@@ -649,6 +745,28 @@ async function main(argv) {
         rmSync(file, { force: true });
         failed = true;
         continue;
+      }
+      // A tool that writes its own JSON (Bandit): its findings become <name>.sarif.
+      const toSarif = JSON_TO_SARIF[name];
+      if (toSarif && file.endsWith('.json')) {
+        const report = file;
+        file = join(out, `${name}.sarif`);
+        try {
+          writeFileSync(file, JSON.stringify(toSarif(JSON.parse(readFileSync(report, 'utf8')))));
+        } catch (e) {
+          // The log the warning points to keeps the cause.
+          appendFileSync(log, `\n${basename(report)} could not be read: ${e?.name ?? 'Error'}: ${e?.message ?? e}\n`);
+          const why = 'its report could not be read';
+          const next = tier === 'core' ? `${UNREAD[toolArea(name, type)] ?? 'Its part of the scan is missing'} in this run.` : 'The core scanners read the same files: the audit goes on without it.';
+          record(name, type, tier, '', 'failed', how, `did not finish: ${why}. ${next}`);
+          watchTool(name, 'fail', `did not finish: ${why}. ${next}`, '--type', type);
+          warn(`${name}: did not finish. ${why[0].toUpperCase()}${why.slice(1)}. ${next} Its log: ${log}`);
+          rmSync(file, { force: true });
+          failed = true;
+          continue;
+        } finally {
+          rmSync(report, { force: true });
+        }
       }
       rmSync(log, { force: true });
       if (!docker && WIN && file.endsWith('.sarif')) slashUris(file);

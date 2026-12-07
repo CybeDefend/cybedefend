@@ -15,8 +15,10 @@ zizmor|cicd|core|dir:.github/workflows|none|ghcr.io/zizmorcore/zizmor:1.31.1|ziz
 trivy-image|container|core|image|bridge|ghcr.io/aquasecurity/trivy:0.76.1|trivy image --cache-dir {cache}/trivy --format sarif --quiet {image} -
 
 # ─── deep: by stack ──────────────────────────────────────────────────────────
-# Python. B101 (assert) is left out: it fires on every test file.
-bandit|sast|deep|ext:py|bridge|uvx:bandit[sarif]==1.9.4|bandit -r {src} -s B101 -f sarif -o {out}/bandit.sarif -q --exit-zero
+# Python. B101 (assert) is left out: it fires on every test file. Bandit writes
+# JSON, which scan.mjs turns into SARIF: its own SARIF formatter drops the
+# whole report on one finding whose line lies past its code snippet.
+bandit|sast|deep|ext:py|bridge|uvx:bandit==1.9.4|bandit -r {src} -s B101 -f json -o {out}/bandit.json -q --exit-zero
 # Go, with type information: it loads the packages, so it needs the modules.
 gosec|sast|deep|name:go.mod|bridge|securego/gosec:2.24.6|gosec -fmt sarif -out {out}/gosec.sarif -no-fail ./...
 # Ruby on Rails.
