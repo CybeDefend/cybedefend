@@ -22,13 +22,18 @@ const h = vi.hoisted(() => ({
   toastError: vi.fn(),
   githubAppUrl: '',
   githubLinked: true,
+  gitlabLinked: false,
+  gitlabRepositories: [] as Array<Record<string, unknown>>,
 }));
 vi.mock('@/server/hooks/useIntegrationsOverview', () => ({
   useCombinedIntegrations: () => ({
     isGithubLinked: h.githubLinked,
-    isGitlabLinked: false,
-    githubRepositories: [{ id: 'r-1', name: 'api', fullName: 'org/api', nameWithNamespace: 'org/api', projectId: null }],
-    gitlabRepositories: [],
+    isGitlabLinked: h.gitlabLinked,
+    githubRepositories: [
+      { id: 'r-1', name: 'api', fullName: 'org/api', nameWithNamespace: 'org/api', projectId: null },
+      { id: 'r-2', name: 'web', fullName: 'org/web', nameWithNamespace: 'org/web', projectId: null },
+    ],
+    gitlabRepositories: h.gitlabRepositories,
     isLoadingGithubRepos: false,
     isLoadingGitlabRepos: false,
     isLoadingOverview: false,
@@ -153,5 +158,73 @@ describe('CreateProjectModal, a source not configured on this instance', () => {
     } finally {
       h.githubLinked = true;
     }
+  });
+});
+
+// A caller that knows the repository (`host/path`) opens the wizard on it: the
+// provider's tab with the repository chosen, or the manual tab with its name.
+describe('CreateProjectModal, opened on a repository', () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.doMock('@/edition/active', () => ({ ACTIVE_EXTENSIONS: EMPTY_EXTENSIONS, ACTIVE_SLOTS: [] }));
+    h.gitlabLinked = false;
+    h.gitlabRepositories = [];
+  });
+  afterEach(() => {
+    vi.doUnmock('@/edition/active');
+  });
+
+  const searchField = () => screen.getByRole('textbox', { name: 'components.modal.createProject.step1.searchRepoLabel' });
+
+  it('a github.com repository opens the GitHub tab with that repository chosen', async () => {
+    await renderModal({ product: 'other', initialRepository: 'github.com/Org/API' });
+    expect(searchField()).toHaveValue('Org/API');
+    await waitFor(() => expect(screen.getByRole('option', { name: /org\/api/ })).toHaveAttribute('aria-selected', 'true'));
+    expect(screen.queryByRole('option', { name: /org\/web/ })).toBeNull();
+    // Chosen: Next leads to the basics, the name taken from the repository.
+    fireEvent.click(screen.getByRole('button', { name: /buttons\.next/ }));
+    expect(screen.getByPlaceholderText(/enterProjectName/)).toHaveValue('org/api');
+  });
+
+  it('a gitlab.com repository opens the GitLab tab and is found by its path', async () => {
+    h.gitlabLinked = true;
+    h.gitlabRepositories = [
+      { id: 'g-1', name: 'Infra', fullName: 'Acme / Platform / Infra', nameWithNamespace: 'Acme / Platform / Infra', pathWithNamespace: 'acme/platform/infra', projectId: null },
+    ];
+    await renderModal({ product: 'other', initialRepository: 'gitlab.com/acme/platform/infra' });
+    await waitFor(() => expect(screen.getByRole('option', { name: /Acme \/ Platform \/ Infra/ })).toHaveAttribute('aria-selected', 'true'));
+  });
+
+  it('another host opens the manual tab, the project named after the last segment', async () => {
+    await renderModal({ product: 'other', initialRepository: 'gitlab.example.com/acme/web' });
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(screen.getByPlaceholderText(/enterProjectName/)).toHaveValue('web');
+  });
+
+  it('a repository of another host is never chosen in a provider\'s list, whatever its path', async () => {
+    await renderModal({ product: 'other', initialRepository: 'gitlab.example.com/org/web' });
+    fireEvent.click(screen.getByRole('button', { name: /components\.modal\.createProject\.githubImport/ }));
+    expect(searchField()).toHaveValue('');
+    expect(screen.getByRole('option', { name: /org\/web/ })).toHaveAttribute('aria-selected', 'false');
+  });
+
+  it('opens the manual tab when asked to', async () => {
+    await renderModal({ product: 'other', initialSource: 'manual' });
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(screen.getByPlaceholderText(/enterProjectName/)).toHaveValue('');
+  });
+
+  it('keeps the chosen repository off the other provider\'s tab, and finds it again on its own', async () => {
+    h.gitlabLinked = true;
+    h.gitlabRepositories = [
+      { id: 'g-9', name: 'api', fullName: 'org / api', nameWithNamespace: 'org / api', pathWithNamespace: 'org/api', projectId: null },
+    ];
+    await renderModal({ product: 'other', initialRepository: 'github.com/org/api' });
+    await waitFor(() => expect(screen.getByRole('option', { name: /org\/api/ })).toHaveAttribute('aria-selected', 'true'));
+    fireEvent.click(screen.getByRole('button', { name: /components\.modal\.createProject\.gitlabImport/ }));
+    expect(searchField()).toHaveValue('');
+    expect(screen.getByRole('option', { name: /org \/ api/ })).toHaveAttribute('aria-selected', 'false');
+    fireEvent.click(screen.getByRole('button', { name: /components\.modal\.createProject\.githubImport/ }));
+    await waitFor(() => expect(screen.getByRole('option', { name: /org\/api/ })).toHaveAttribute('aria-selected', 'true'));
   });
 });

@@ -9,6 +9,8 @@ export interface Repository {
   name: string;
   fullName: string;
   nameWithNamespace: string;
+  /** GitLab only: the repository's path (`group/sub/repo`), where `nameWithNamespace` is its display name. */
+  pathWithNamespace?: string;
   projectId?: string | null;
 }
 

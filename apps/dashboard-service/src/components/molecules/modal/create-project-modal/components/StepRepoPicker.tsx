@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ExternalLink, GitBranch, Search } from '@/components/atoms/icon/icons';
 import Input from "../../../../atoms/input/Input";
@@ -17,6 +17,7 @@ import {
 } from "@/components/molecules/kit/ui";
 
 import { AS_FOCUS_INSET } from '@/components/atoms/appsec/styles';
+import { repositoriesAt } from "../repositoryReference";
 export type RepoSource = "github" | "gitlab";
 
 interface StepRepoPickerProps {
@@ -34,6 +35,13 @@ interface StepRepoPickerProps {
    * tint. Omitted: today's step.
    */
   zinc?: boolean;
+  /**
+   * The path of a repository the caller names (`owner/repo`, `group/sub/repo`):
+   * the search starts on it, and the repository is chosen when it is the only
+   * one left to link whose path it is (GitHub's full name, GitLab's path with
+   * namespace, without case). A repository already chosen is never replaced.
+   */
+  initialSearch?: string;
 }
 
 const StepRepoPicker: React.FC<StepRepoPickerProps> = ({
@@ -46,9 +54,10 @@ const StepRepoPicker: React.FC<StepRepoPickerProps> = ({
   onConnect,
   error,
   zinc = false,
+  initialSearch,
 }) => {
   const { t } = useTranslation();
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch ?? "");
 
   const unlinkedRepos = useMemo(
     () => repositories.filter((r) => !r.projectId),
@@ -58,12 +67,18 @@ const StepRepoPicker: React.FC<StepRepoPickerProps> = ({
   const filteredRepos = useMemo(() => {
     const term = search.trim().toLowerCase();
     if (!term) return unlinkedRepos;
+    // GitLab's display name is not its path: a path searched finds it too.
     return unlinkedRepos.filter((repo) =>
-      (repo.nameWithNamespace || repo.fullName || repo.name)
-        .toLowerCase()
-        .includes(term),
+      [repo.nameWithNamespace || repo.fullName || repo.name, repo.pathWithNamespace]
+        .some((name) => typeof name === "string" && name.toLowerCase().includes(term)),
     );
   }, [unlinkedRepos, search]);
+
+  useEffect(() => {
+    if (!initialSearch || selectedRepo) return;
+    const named = repositoriesAt(unlinkedRepos, source, initialSearch);
+    if (named.length === 1) onRepoChange(named[0]);
+  }, [initialSearch, selectedRepo, unlinkedRepos, source, onRepoChange]);
 
   const notConnectedKey =
     source === "github"

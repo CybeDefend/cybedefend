@@ -258,6 +258,9 @@ export const projectPath = (product: Product, projectId: string, segment?: strin
   return segment ? `${base}/${segment}` : base;
 };
 
+/** The project list of a product: `projectsPath('appsec')` is `APPSEC_PROJECTS_PATH`. */
+export const projectsPath = (product: Product): string => `${productHome(product)}/projects`;
+
 /** `/project/integration/...` are onboarding routes, not a project page. */
 const NOT_A_PROJECT_ID = 'integration';
 /** The project pages every space has, at the same segment: switching product keeps them. */

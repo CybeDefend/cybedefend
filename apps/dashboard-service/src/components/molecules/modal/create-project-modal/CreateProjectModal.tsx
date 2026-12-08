@@ -12,7 +12,7 @@ import {
 import { linkGithubRepository } from "@/server/services/integrations/githubIntegrationsService";
 import { createProjectAndLinkRepository } from "@/server/services/projectService";
 import type { Project } from "@/server/interfaces/Project";
-import type { IntegrationProvider, Repository } from "@/server/interfaces/IntegrationProvider";
+import type { Repository } from "@/server/interfaces/IntegrationProvider";
 import { rememberIntegrationReturn } from "@/pages/integrations-page/shared/integrationReturn";
 import { openGithubAppInstall } from "@/pages/integrations-page/shared/githubAppInstall";
 import { RootState } from "@/server/store";
@@ -29,6 +29,7 @@ import StepSecurityContext, {
   SecurityContextState,
 } from "./components/StepSecurityContext";
 import { coreStepsFor, stepsAfterCreation, type CreateProjectSource } from "./createProjectSteps";
+import { parseRepositoryReference } from "./repositoryReference";
 import CreationCoach from "./components/CreationCoach";
 import { getGithubAppUrl } from "@/config/runtimeConfig";
 import { integrationNotConfiguredOf } from "@/server/services/integrations/integrationNotConfigured";
@@ -100,7 +101,16 @@ interface CreateProjectModalProps {
    * The source the wizard opens on: GitHub unless the page was asked for
    * another one, as when the provider's callback brings the account back.
    */
-  initialSource?: IntegrationProvider;
+  initialSource?: CreateProjectSource;
+  /**
+   * A repository the caller knows, `host/path` (lower-case host, no scheme,
+   * no `.git`): the wizard opens on it, over `initialSource`. On `github.com`
+   * or `gitlab.com` it opens that provider's tab, searching for the path and
+   * choosing the repository when it is the only one left to link there; on
+   * any other host, the manual tab with the project named after the last
+   * segment of the path.
+   */
+  initialRepository?: string;
 }
 
 type CreateMode = CreateProjectSource;
@@ -123,6 +133,7 @@ const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
   guided = false,
   product = "appsec",
   initialSource = "github",
+  initialRepository,
 }) => {
   const { t } = useTranslation();
   const space = spaceOf(product);
@@ -131,14 +142,16 @@ const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
   const asksSecurityContext = space.findingSettings !== false;
   const afterSteps = useMemo(() => stepsAfterCreation(space.createProjectSteps), [space]);
   const ImportNotice = space.CreateProjectImportNotice;
+  // The repository the caller named, read once: the wizard opens on it.
+  const [named] = useState(() => parseRepositoryReference(initialRepository));
   // Both spaces open on GitHub; the « no repository » source is one click away.
-  const [createMode, setCreateMode] = useState<CreateMode>(initialSource);
+  const [createMode, setCreateMode] = useState<CreateMode>(named?.source ?? initialSource);
   // The coach can be dismissed for the rest of this modal session (local only —
   // resets when the modal unmounts). Only meaningful when `guided` is true.
   const [coachDismissed, setCoachDismissed] = useState(false);
   const [step, setStep] = useState<Step>(1);
   const [selectedRepo, setSelectedRepo] = useState<Repository | null>(null);
-  const [projectName, setProjectName] = useState("");
+  const [projectName, setProjectName] = useState(named?.source === "manual" ? named.name : "");
   const [projectNameTouched, setProjectNameTouched] = useState(false);
   const [selectedTeamId, setSelectedTeamId] = useState("");
   const [securityContext, setSecurityContext] = useState<SecurityContextState>(
@@ -194,12 +207,15 @@ const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
   // Reset the wizard whenever the user switches tab — the step model
   // differs between manual (2 steps, 1 without the security context) and
   // github/gitlab (3 steps, 2 without it), so the current step index is not
-  // portable across modes.
-  useEffect(() => {
+  // portable across modes. Done on the switch itself: an effect would also
+  // run at mount and drop the repository the picker chose for the caller.
+  const changeMode = (mode: CreateMode) => {
+    if (mode === createMode) return;
+    setCreateMode(mode);
     setStep(1);
     setSelectedRepo(null);
     setErrors({});
-  }, [createMode]);
+  };
 
   // Auto-prefill the project name from the selected repository unless the
   // user has manually edited it. We track an explicit "touched" flag so
@@ -436,6 +452,11 @@ const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
       const isGithub = createMode === "github";
       return (
         <StepRepoPicker
+          // One picker per provider: its search never carries over to the other list.
+          key={createMode}
+          // The named repository, searched in its own provider's list only, and only
+          // until one is chosen: back on this step the search is empty again.
+          initialSearch={named?.source === createMode && !selectedRepo ? named.path : undefined}
           source={isGithub ? "github" : "gitlab"}
           selectedRepo={selectedRepo}
           onRepoChange={setSelectedRepo}
@@ -736,7 +757,7 @@ const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
               variant="underline"
               ariaLabel={t("components.modal.createProject.title")}
               value={createMode}
-              onChange={setCreateMode}
+              onChange={changeMode}
               className="min-w-max"
               options={[
                 { value: "github", label: t("components.modal.createProject.githubImport") },
@@ -750,19 +771,19 @@ const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
           {/* Scrolls sideways rather than out of the dialog: the three French labels are wider than 320 px. */}
           <nav className="-mb-px flex gap-4 overflow-x-auto overflow-y-hidden scrollbar-hide sm:gap-6" aria-label={t('common.tabs')}>
             <button
-              onClick={() => setCreateMode("github")}
+              onClick={() => changeMode("github")}
               className={sourceTabClass("github")}
             >
               {t("components.modal.createProject.githubImport")}
             </button>
             <button
-              onClick={() => setCreateMode("gitlab")}
+              onClick={() => changeMode("gitlab")}
               className={sourceTabClass("gitlab")}
             >
               {t("components.modal.createProject.gitlabImport")}
             </button>
             <button
-              onClick={() => setCreateMode("manual")}
+              onClick={() => changeMode("manual")}
               className={sourceTabClass("manual")}
             >
               {t("components.modal.createProject.manualCreation")}

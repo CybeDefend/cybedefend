@@ -358,6 +358,8 @@ export const useCombinedIntegrations = (
         name: repo.name,
         fullName: repo.nameWithNamespace,
         nameWithNamespace: repo.nameWithNamespace,
+        // The path a git origin carries; the two names above are for display.
+        pathWithNamespace: repo.pathWithNamespace,
         projectId: repo.projectId,
       }));
 
