@@ -148,12 +148,6 @@ export interface Project {
   sastFastScanEnabled?: boolean;
   /** Default minimum severity for diff scans (info/low/medium/high/critical). */
   diffScanMinSeverity?: string;
-  /** Dependency check: lowest vulnerability severity that blocks (critical/high/medium/low). */
-  dependencyCheckBlockSeverity?: string;
-  /** Dependency check: a package first published less than this many days ago is flagged (0 = off). */
-  dependencyCheckNewPackageDays?: number;
-  /** Dependency check: a version published less than this many hours ago is flagged (0 = off). */
-  dependencyCheckRecentVersionHours?: number;
   sastSeverities?: string[];
   iacSeverities?: string[];
   scaSeverities?: string[];
