@@ -19,12 +19,12 @@
 # Version-stripped deps manifest: strip the volatile `version` so a release bump
 # does not bust the pnpm install layers below.
 # cybedefend-ignore[CD-IAC-0210]: KICS <= 2.1 attaches to this first FROM the HEALTHCHECK missing from the final stage (same image); the Community compose file watches the container with its own healthcheck
-FROM node:26.13.1-alpine3.24 AS deps-manifest
+FROM node:26.15.0-alpine3.24 AS deps-manifest
 WORKDIR /m
 COPY apps/analysis-reporting-service/package.json apps/analysis-reporting-service/pnpm-lock.yaml ./
 RUN node -e "const p=JSON.parse(require('fs').readFileSync('package.json'));p.version='0.0.0';require('fs').writeFileSync('package.json',JSON.stringify(p))"
 
-FROM node:26.13.1-alpine3.24 AS builder
+FROM node:26.15.0-alpine3.24 AS builder
 WORKDIR /app
 
 # Puppeteer's postinstall would download its own browsers into /root/.cache:
@@ -62,7 +62,7 @@ RUN pnpm run build
 
 # Production dependencies only, in a stage of their own: the running image takes
 # node_modules from here, without pnpm, its store or the dev dependencies.
-FROM node:26.13.1-alpine3.24 AS prod-deps
+FROM node:26.15.0-alpine3.24 AS prod-deps
 WORKDIR /app
 
 RUN npm install -g pnpm@10.34.9
@@ -82,7 +82,7 @@ WORKDIR /app/analysis-reporting-service
 RUN pnpm install --prod --frozen-lockfile --store-dir /tmp/pnpm-store
 
 # cybedefend-ignore[CD-IAC-0210]: the Community compose file watches the container with its own healthcheck; a Docker HEALTHCHECK would duplicate it
-FROM node:26.13.1-alpine3.24
+FROM node:26.15.0-alpine3.24
 WORKDIR /app
 
 RUN addgroup -S -g 10001 appgroup && adduser -S -u 10001 -G appgroup appuser
