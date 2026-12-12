@@ -70,6 +70,7 @@ import {
   loginPath,
 } from "./routes/communityAuthRoutes";
 import { isInvitationPagePath } from "@/lib/invite-token";
+import { safeReturnTo } from "@/pages/community-auth/returnTo";
 
 /**
  * The application's route table, the closed routes of the active edition
@@ -456,10 +457,14 @@ function App() {
       if (!isLoginPath && !isCallbackPath && !isInvitePath && !isSsoPath) {
         // Keep the legacy generic redirect flag for non-invite entry points
         // (e.g. deep link to /project/X when not authenticated).
-        localStorage.setItem(
-          "pendingRedirectUrl",
-          location.pathname + location.search
-        );
+        // Only a path of this app is kept: `//host/` reaches the router as a
+        // pathname and must never become a post-sign-in destination.
+        const pendingRedirectUrl = safeReturnTo(location.pathname + location.search);
+        if (pendingRedirectUrl) {
+          localStorage.setItem("pendingRedirectUrl", pendingRedirectUrl);
+        } else {
+          localStorage.removeItem("pendingRedirectUrl");
+        }
         navigate(loginPath());
       }
     }
