@@ -108,8 +108,8 @@ importers:
         specifier: ^18.3.2
         version: 18.3.2
       nestjs-otel:
-        specifier: ^8.1.1
-        version: 8.1.1(@nestjs/common@12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.5.1)(rxjs@7.8.2)
+        specifier: ^8.1.2
+        version: 8.1.2(@nestjs/common@12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.5.1)(rxjs@7.8.2)
       nestjs-pino:
         specifier: ^5.3.2
         version: 5.3.2(@nestjs/common@12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.5.1)(pino-http@11.0.0)(pino@10.4.0)(rxjs@7.8.2)
@@ -3589,8 +3589,8 @@ packages:
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
-  nestjs-otel@8.1.1:
-    resolution: {integrity: sha512-7JJuMCJcamiNC0xgDh745PZt8LQDaF6WmK+FaTEu74G1BM9Sbo4rTw4CHVKkHbxKynIUqzeaYN5m+rRdGsoRSg==}
+  nestjs-otel@8.1.2:
+    resolution: {integrity: sha512-aBQyUFwJQkbrKJI04swBG6pHF3DEc6gRPYOPfP5n2+/tncEJ/32ivySDpwcp2IHrYeHL13irU80oBuPBFFYs3A==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@nestjs/common': '>= 11 < 13'
@@ -8655,7 +8655,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  nestjs-otel@8.1.1(@nestjs/common@12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.5.1)(rxjs@7.8.2):
+  nestjs-otel@8.1.2(@nestjs/common@12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.5.1)(rxjs@7.8.2):
     dependencies:
       '@nestjs/common': 12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core': 12.5.1(@nestjs/common@12.5.1(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/microservices@12.5.1)(@nestjs/platform-express@12.5.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
