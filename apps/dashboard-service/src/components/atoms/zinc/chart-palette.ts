@@ -4,6 +4,8 @@
  *
  * - `scans` mint (the brand green): an agent checking its own changes, the
  *   good routine;
+ * - `packages` sky: a package install an agent asked for, checked before it
+ *   ran (a different act from a code scan, so a different hue);
  * - `guards` amber-500: a guard that warned;
  * - `denied` red-500: a guard that blocked;
  * - `rulesServed` iris (the brand violet): the Brain's light, the series the
@@ -18,7 +20,7 @@
  * isDark)`); `dot`, `stroke`, `fill` and `text` are Tailwind classes carrying
  * their dark twin, for markup.
  */
-export type ChartSeries = 'scans' | 'guards' | 'denied' | 'rulesServed' | 'live';
+export type ChartSeries = 'scans' | 'packages' | 'guards' | 'denied' | 'rulesServed' | 'live';
 
 export interface ChartSeriesColour {
   /** On the light panel (`#ffffff`). */
@@ -40,6 +42,14 @@ export const CHART_PALETTE: Readonly<Record<ChartSeries, ChartSeriesColour>> = O
     stroke: 'stroke-mint',
     fill: 'fill-mint',
     text: 'text-mint',
+  },
+  packages: {
+    light: '#0284c7',
+    dark: '#38bdf8',
+    dot: 'bg-sky-500',
+    stroke: 'stroke-sky-500',
+    fill: 'fill-sky-500',
+    text: 'text-sky-700 dark:text-sky-400',
   },
   guards: {
     light: '#f59e0b',
@@ -76,7 +86,7 @@ export const CHART_PALETTE: Readonly<Record<ChartSeries, ChartSeriesColour>> = O
 });
 
 /** The order series are drawn and listed in a legend: the baseline first, the Brain's light last (on top). */
-export const CHART_SERIES_ORDER: readonly ChartSeries[] = ['scans', 'guards', 'denied', 'live', 'rulesServed'];
+export const CHART_SERIES_ORDER: readonly ChartSeries[] = ['scans', 'packages', 'guards', 'denied', 'live', 'rulesServed'];
 
 /** Everything around the data: hairline grid, 12 px zinc axis labels, the hover cursor. */
 export const CHART_CHROME = Object.freeze({
