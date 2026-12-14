@@ -33,6 +33,7 @@ import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isEntryPoint } from './entry.mjs';
 import { SCANNED, envValue, launcher, runFile, which } from './os.mjs';
 import { insideRoot, runGit, trustedRoot, TreeRefused } from './trust.mjs';
 import { toolArea } from './watch.mjs';
@@ -825,7 +826,7 @@ async function main(argv) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isEntryPoint(import.meta.url)) {
   main(process.argv.slice(2)).then(
     (code) => {
       process.exitCode = code;

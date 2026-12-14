@@ -40,6 +40,7 @@ import { createServer, isIP } from 'node:net';
 import { homedir, hostname } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isEntryPoint } from './entry.mjs';
 import { clipboardTools, launcher, openCommand, which } from './os.mjs';
 import { guardTree, readNote, runGit, trustedRoot, TreeRefused, writeNote } from './trust.mjs';
 
@@ -902,7 +903,7 @@ async function main(argv) {
   }
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = isEntryPoint(import.meta.url);
 if (isMain) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
