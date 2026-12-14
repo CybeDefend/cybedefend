@@ -30,7 +30,7 @@ RUN VITE_EDITION=$VITE_EDITION VITE_GATEWAY_URL=$VITE_GATEWAY_URL pnpm run build
 # -----------------------------------
 # Stage 2: nginx
 # -----------------------------------
-FROM nginx:1.31.9-alpine3.24@sha256:0713660ff64e819a478be0d69ae314e52d21623c93672edd9f381a6e66fd95ff
+FROM nginx:1.31.10-alpine3.24@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 
 # jq JSON-escapes the values the config entrypoint writes.
 # cybedefend-ignore[CD-IAC-1967]: packages from the base image's own Alpine repository, which keeps one version of each; the base image pins the Alpine minor, and an exact version would break the build at its next security fix
