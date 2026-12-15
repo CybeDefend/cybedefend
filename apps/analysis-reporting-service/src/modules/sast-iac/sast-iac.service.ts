@@ -189,7 +189,7 @@ export class SastIacService implements OnModuleInit {
     @InjectRepository(AutoFixRecord)
     private readonly autoFixRepo?: Repository<AutoFixRecord>,
     // When set and the scan is a diff scan,
-    // findings are routed to the DIFF_SCAN_SINK (isolated ephemeral store,
+    // findings are routed to the DIFF_SCAN_SINK (isolated store,
     // closed code) instead of the real detection tables.
     // Absent in the Community Edition: a diff scan then fails loud with
     // INTERNAL rather than ingest into the real tables.
@@ -540,11 +540,11 @@ export class SastIacService implements OnModuleInit {
         );
 
       // A diff scan's findings are fully isolated — route them
-      // to the ephemeral diff_scan_finding store and SKIP the normal ingestion
+      // to the isolated diff_scan_finding store and SKIP the normal ingestion
       // entirely (no dedup/insert into the real detection tables, no finalize).
       // This keeps diff findings out of every posture/stats/cyber-risk query by
-      // construction; the agent reads them by scanId (ST-5) and a TTL cron purges
-      // them (ST-10).
+      // construction; the agent reads them by scanId (ST-5), and they stay
+      // until their project is deleted.
       if (isDiffScan) {
         // The dependency is @Optional() only for legacy unit-test modules; in
         // every real (worker) module it is provided (by the ee
@@ -769,8 +769,8 @@ export class SastIacService implements OnModuleInit {
     // diff did not re-detect — and close its Jira/GitHub issues. New findings were
     // already ingested/deduped per-batch upstream, so skip finalization entirely.
     if (isDiffScan) {
-      // Persist a durable per-scan summary (counts survive the 48h finding TTL)
-      // that powers the diff-scan history tab. Recomputed from the
+      // Persist a durable per-scan summary that powers the diff-scan
+      // history tab. Recomputed from the
       // findings on every scanner finalization → converges; posture stays
       // isolated (no posture/stats/cyber-risk query reads diff_scan_summary).
       await this.diffScanSink?.upsertSummary(

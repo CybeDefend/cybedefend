@@ -871,7 +871,7 @@ export class ScanCompleteNotificationService implements OnModuleInit {
     // isolated. They must NOT send scan-complete notifications, auto-create
     // Jira/GitHub issues, NOR trigger a cyber-risk recompute — their findings
     // never reach the project's posture/stats/cyber-risk (they live in the
-    // ephemeral diff_scan_finding store). Skipping the recompute also avoids
+    // isolated diff_scan_finding store). Skipping the recompute also avoids
     // saturating the shared DB on every pre-commit run.
     if (scan?.isDiffScan === true) {
       this.logger.log(
