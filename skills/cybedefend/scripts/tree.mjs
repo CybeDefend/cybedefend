@@ -52,6 +52,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isEntryPoint } from './entry.mjs';
 import { which } from './os.mjs';
 import { runGit, trustedRoot, TreeRefused } from './trust.mjs';
 
@@ -1144,7 +1145,7 @@ async function main(argv) {
   return merge(repo, opts);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isEntryPoint(import.meta.url)) {
   // A reader that stops early (a pager, a pipe that closes) is no error.
   process.stdout.on('error', (e) => {
     if (e.code !== 'EPIPE') throw e;

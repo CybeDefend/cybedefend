@@ -41,6 +41,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, writeFileSync, closeSync
 import { connect } from 'node:net';
 import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isEntryPoint } from './entry.mjs';
 import { launcher } from './os.mjs';
 import { readNote, runGit, trustedRoot, TreeRefused, writeNote } from './trust.mjs';
 import { noteRunScript } from './usage.mjs';
@@ -598,7 +599,7 @@ async function main(argv) {
   }
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = isEntryPoint(import.meta.url);
 if (isMain) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),

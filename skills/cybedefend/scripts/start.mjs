@@ -8,10 +8,12 @@
 // and WSL.
 
 const USAGE = `Usage, from anywhere inside the repository:
-  node start.mjs [--depth quick|deep] [--image <image>] [--no-open]
+  node start.mjs [--depth quick|deep] [--image <image>] [--branch <name>] [--no-open]
 
   --depth quick  the core scanners only
   --image <ref>  also scan the container image the user named
+  --branch <name> the branch to send the run to, when HEAD is detached and
+                 several branches point at it (otherwise found by itself)
   --no-open      do not open the live page of the run in the browser (an
                  unattended run, CI; CYBEDEFEND_NO_OPEN=1 does the same)
 
@@ -27,9 +29,10 @@ project that is not this repository's: the user chooses (SKILL.md, step 1).
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { isEntryPoint } from './entry.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const say = (s = '') => process.stdout.write(`${s}\n`);
@@ -55,13 +58,14 @@ function stream(args, line) {
 }
 
 function parseArgs(argv) {
-  const o = { image: '', watch: ['--start'], scan: [], help: false };
+  const o = { image: '', branch: [], watch: ['--start'], scan: [], help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--image') {
       o.image = argv[++i] ?? '';
       o.scan.push('--image', o.image);
     } else if (a === '--depth') o.scan.push('--depth', argv[++i] ?? '');
+    else if (a === '--branch') o.branch = ['--branch', argv[++i] ?? ''];
     else if (a === '--no-open') o.watch.push('--no-open');
     else if (a === '-h' || a === '--help') o.help = true;
     else throw new Stop(64, `start.mjs: unknown argument ${a}`);
@@ -238,7 +242,7 @@ async function main(argv) {
     // 4. Every result, to the dashboard.
     say();
     say('▸ Sending the results to the dashboard');
-    const send = node([join(here, 'cybedefend.mjs'), 'send', ...(opts.image ? ['--image', opts.image] : [])]);
+    const send = node([join(here, 'cybedefend.mjs'), 'send', ...opts.branch, ...(opts.image ? ['--image', opts.image] : [])]);
     const rcSend = send.status ?? 1;
     try {
       const r = JSON.parse(send.stdout);
@@ -258,7 +262,7 @@ async function main(argv) {
     // 5. What they found, for the AI scanner.
     say();
     say('▸ What the scanners found');
-    const digest = node([join(here, 'cybedefend.mjs'), 'digest']);
+    const digest = node([join(here, 'cybedefend.mjs'), 'digest', ...opts.branch]);
     process.stdout.write(`${digest.stdout ?? ''}${digest.stderr ?? ''}`);
 
     watch('--step', '1', '--state', 'done');
@@ -266,7 +270,7 @@ async function main(argv) {
 
     // 6. The triage of the last run: its verdicts stand while the code they were given on has not changed.
     let triage = null;
-    const check = node([join(here, 'cybedefend.mjs'), 'assess', '--check', '--fresh']);
+    const check = node([join(here, 'cybedefend.mjs'), 'assess', '--check', '--fresh', ...opts.branch]);
     try {
       const d = JSON.parse(check.stdout);
       const held = (d.fromFiles?.held ?? []).reduce((count, h) => count + Number(h.verdicts || 0), 0);
@@ -289,7 +293,7 @@ async function main(argv) {
     const rc = rcScan !== 0 || rcSend !== 0 ? 2 : 0;
     let board = { text: '', said: '' };
     try {
-      board = JSON.parse(node([join(here, 'cybedefend.mjs'), 'board', '--json']).stdout);
+      board = JSON.parse(node([join(here, 'cybedefend.mjs'), 'board', '--json', ...opts.branch]).stdout);
     } catch {
       /* no board: the closing line still says what follows */
     }
@@ -301,7 +305,7 @@ async function main(argv) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isEntryPoint(import.meta.url)) {
   main(process.argv.slice(2)).then(
     (code) => {
       process.exitCode = code;

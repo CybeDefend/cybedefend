@@ -36,6 +36,9 @@ jobs:
           CYBEDEFEND_TEST_DOCKER: '1'
         run: node --test skills/cybedefend/scripts/setup.test.mjs
 
+      - name: Test the branch and entry-point resolution of the skill scripts
+        run: node --test skills/cybedefend/scripts/branch.test.mjs skills/cybedefend/scripts/entry.test.mjs
+
   libs:
     name: ${{ matrix.lib }}
     runs-on: ubuntu-latest

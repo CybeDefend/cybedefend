@@ -40,6 +40,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve, isAbsolute, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isEntryPoint } from './entry.mjs';
 import { SCANNED, openCommand } from './os.mjs';
 import { insideRoot, readNote, realOr, remember, remembered, runGit, sha256, trustedRoot, TreeRefused, within } from './trust.mjs';
 import { writeReport, printPdf, shownUpgrade, fromFilesNote } from './report.mjs';
@@ -103,7 +104,13 @@ export function repoRoot(cwd = process.cwd()) {
   }
 }
 
-export function currentBranch(root, given) {
+/**
+ * The branch the run belongs to: the one given, else the one checked out. On a
+ * detached HEAD (a git worktree, a CI checkout), the branch the CI names, else
+ * the only branch whose tip is HEAD: a local one first, then a remote-tracking
+ * one without its remote. Several, or none: the caller passes --branch.
+ */
+export function currentBranch(root, given, env = process.env) {
   if (typeof given === 'string' && given !== '') return given;
   let branch = '';
   try {
@@ -111,8 +118,43 @@ export function currentBranch(root, given) {
   } catch {
     /* no commit yet */
   }
-  if (!branch || branch === 'HEAD') throw new Exit(64, 'No branch checked out (detached HEAD): pass --branch <name>.');
-  return branch;
+  if (branch && branch !== 'HEAD') return branch;
+  const named = ciBranch(env);
+  if (named) return named;
+  const candidates = branchesAtHead(root);
+  if (candidates.length === 1) return candidates[0];
+  throw new Exit(
+    64,
+    candidates.length > 1
+      ? `No branch checked out (detached HEAD), and ${candidates.length} branches point at it (${candidates.join(', ')}): pass --branch <name>.`
+      : 'No branch checked out (detached HEAD): pass --branch <name>.',
+  );
+}
+
+/** The branch a CI names for a detached checkout: GitHub Actions, then GitLab CI. A tag is no branch. */
+function ciBranch(env) {
+  if (env.GITHUB_HEAD_REF) return env.GITHUB_HEAD_REF;
+  if (env.GITHUB_REF_TYPE === 'branch' && env.GITHUB_REF_NAME) return env.GITHUB_REF_NAME;
+  if (env.CI_MERGE_REQUEST_SOURCE_BRANCH_NAME) return env.CI_MERGE_REQUEST_SOURCE_BRANCH_NAME;
+  if (env.CI_COMMIT_BRANCH) return env.CI_COMMIT_BRANCH;
+  return '';
+}
+
+/** The branches whose tip is HEAD: the local ones, or else the remote-tracking ones, named without their remote. */
+function branchesAtHead(root) {
+  const at = (refs) => {
+    try {
+      return git(['for-each-ref', '--points-at', 'HEAD', '--format=%(refname)', refs], root).split('\n').filter(Boolean);
+    } catch {
+      return [];
+    }
+  };
+  const local = at('refs/heads').map((ref) => ref.slice('refs/heads/'.length));
+  if (local.length) return local;
+  const remote = at('refs/remotes')
+    .map((ref) => ref.split('/').slice(3).join('/'))
+    .filter((name) => name !== '' && name !== 'HEAD');
+  return [...new Set(remote)];
 }
 
 /**
@@ -4696,7 +4738,7 @@ async function main(argv) {
   }
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = isEntryPoint(import.meta.url);
 if (isMain) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
