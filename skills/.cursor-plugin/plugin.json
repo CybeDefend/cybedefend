@@ -1,0 +1,40 @@
+{
+  "name": "cybedefend",
+  "displayName": "CybeDefend",
+  "version": "1.0.4",
+  "description": "Full security audit of your repository in one command, before each deploy. Open source scanners run first, then an AI scanner run by your own coding agent reviews every entry point and proves each flaw with an exploit written as a test. Everything lands in a self-hosted dashboard on your machine.",
+  "author": {
+    "name": "CybeDefend",
+    "url": "https://cybedefend.com"
+  },
+  "homepage": "https://github.com/CybeDefend/cybedefend",
+  "repository": "https://github.com/CybeDefend/cybedefend",
+  "license": "AGPL-3.0-only",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "security",
+    "appsec",
+    "security-audit",
+    "vulnerability-scanner",
+    "sast",
+    "sca",
+    "secrets",
+    "iac",
+    "devsecops",
+    "code-review",
+    "exploit",
+    "opengrep",
+    "trivy",
+    "gitleaks",
+    "self-hosted",
+    "open-source"
+  ],
+  "category": "security",
+  "tags": [
+    "security",
+    "appsec",
+    "audit",
+    "devsecops"
+  ],
+  "skills": "./"
+}

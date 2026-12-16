@@ -50,6 +50,13 @@ npx skills add CybeDefend/cybedefend -g
 
 설치는 이것이 전부입니다. 복사할 토큰도, 수정할 파일도, 띄울 서버도 없습니다.
 
+코딩 에이전트의 플러그인 관리자에서 플러그인으로 설치할 수도 있습니다(예시는 Claude Code이며, GitHub Copilot CLI도 `copilot plugin marketplace add`로 같은 마켓플레이스를 읽습니다):
+
+```text
+/plugin marketplace add CybeDefend/cybedefend
+/plugin install cybedefend@cybedefend
+```
+
 - **지원 환경**: Claude Code, Codex, Cursor, 그리고 skill을 읽는 모든 코딩 에이전트.
 - **요구 사항**: 실행 중인 Docker와 Docker Compose 2.24.4 이상, 약 4 GB의 메모리, git, Node.js.
 - **결과**: **SHIP**, 또는 **NOT YET**과 함께 무엇이 막고 있는지와 각각의 수정 방법.

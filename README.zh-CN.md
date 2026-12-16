@@ -51,6 +51,13 @@ npx skills add CybeDefend/cybedefend -g
 
 安装到此结束。不用复制 token，不用改文件，不用启动服务器。
 
+也可以在编码智能体自带的插件管理器里以插件方式安装（示例为 Claude Code；GitHub Copilot CLI 用 `copilot plugin marketplace add` 读取同一个插件市场）：
+
+```text
+/plugin marketplace add CybeDefend/cybedefend
+/plugin install cybedefend@cybedefend
+```
+
 - **适用于** Claude Code、Codex、Cursor，以及所有能读取 skills 的编码智能体。
 - **需要** Docker 处于运行状态，Docker Compose 2.24.4 或更高版本，约 4 GB 内存，以及 git 和 Node.js。
 - **回答** **SHIP**，或者 **NOT YET**，并附上阻断项和每一项的修复方法。

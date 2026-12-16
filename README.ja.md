@@ -50,6 +50,13 @@ npx skills add CybeDefend/cybedefend -g
 
 インストールはこれですべてです。コピーするトークンも、編集するファイルも、起動するサーバーもありません。
 
+コーディングエージェントのプラグインマネージャーから、プラグインとしてインストールすることもできます（例は Claude Code。GitHub Copilot CLI も `copilot plugin marketplace add` で同じマーケットプレイスを読み込みます）。
+
+```text
+/plugin marketplace add CybeDefend/cybedefend
+/plugin install cybedefend@cybedefend
+```
+
 - **対応エージェント**: Claude Code、Codex、Cursor、そして skills を読むすべてのコーディングエージェント。
 - **必要なもの**: 起動している Docker (Docker Compose 2.24.4 以降)、約 4 GB のメモリ、git、Node.js。
 - **答え**: **SHIP**、または **NOT YET** と、ブロックしている項目およびそれぞれの修正。

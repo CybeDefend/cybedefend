@@ -50,6 +50,13 @@ Abre tu agente de código en el repositorio que quieres auditar y escribe:
 
 Esa es toda la instalación. Ningún token que copiar, ningún archivo que editar, ningún servidor que arrancar.
 
+O instálalo como plugin, desde el gestor de plugins de tu agente de código (aquí Claude Code; GitHub Copilot CLI lee el mismo marketplace con `copilot plugin marketplace add`):
+
+```text
+/plugin marketplace add CybeDefend/cybedefend
+/plugin install cybedefend@cybedefend
+```
+
 - **Funciona con** Claude Code, Codex, Cursor y cualquier agente de código que lea skills.
 - **Necesita** Docker en marcha, con Docker Compose 2.24.4 o posterior, unos 4 GB de memoria, git y Node.js.
 - **Responde** **SHIP**, o **NOT YET** con lo que bloquea y la corrección de cada punto.

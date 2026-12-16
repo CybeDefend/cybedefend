@@ -40,7 +40,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve, isAbsolute, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SCANNED, openCommand } from './os.mjs';
+import { SCANNED, openCommand, isMainModule } from './os.mjs';
 import { insideRoot, readNote, realOr, remember, remembered, runGit, sha256, trustedRoot, TreeRefused, within } from './trust.mjs';
 import { writeReport, printPdf, shownUpgrade, fromFilesNote } from './report.mjs';
 import { noteCounted, noteRunScript, runStart, runUsage, usageLine } from './usage.mjs';
@@ -4696,7 +4696,7 @@ async function main(argv) {
   }
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = isMainModule(import.meta.url);
 if (isMain) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),

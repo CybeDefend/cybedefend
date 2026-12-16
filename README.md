@@ -49,6 +49,13 @@ Open your coding agent in the repository to audit, and type:
 
 That is the whole install. No token to copy, no file to edit, no server to start.
 
+Or install it as a plugin, from the coding agent's own plugin manager (Claude Code shown; GitHub Copilot CLI reads the same marketplace with `copilot plugin marketplace add`):
+
+```text
+/plugin marketplace add CybeDefend/cybedefend
+/plugin install cybedefend@cybedefend
+```
+
 - **Works with** Claude Code, Codex, Cursor and every coding agent that reads skills.
 - **Needs** Docker running, with Docker Compose 2.24.4 or later, about 4 GB of memory, git and Node.js.
 - **Answers** **SHIP**, or **NOT YET** with what blocks and the fix for each.

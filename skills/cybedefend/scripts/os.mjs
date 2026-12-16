@@ -4,8 +4,24 @@
 // agent runs each one with `node` whatever the shell it was given.
 
 import { spawnSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * Whether the script at metaUrl is the one node was asked to run. Both paths
+ * go through realpath: `npx skills add -g` links each agent's skills folder to
+ * one shared copy, node resolves that link in import.meta.url but not in
+ * process.argv[1], and a plain comparison then skipped the main block.
+ */
+export function isMainModule(metaUrl, argv1 = process.argv[1]) {
+  if (!argv1) return false;
+  try {
+    return realpathSync(argv1) === realpathSync(fileURLToPath(metaUrl));
+  } catch {
+    return false;
+  }
+}
 
 /**
  * What of a repository the scanners read, as a git pathspec: everything git
