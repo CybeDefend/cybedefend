@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,7 +15,7 @@ function installed(t) {
   const home = mkdtempSync(join(tmpdir(), 'cybedefend-entry-'));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const real = join(home, 'agents');
-  execFileSync(process.execPath, ['-e', `require('node:fs').mkdirSync(${JSON.stringify(real)})`]);
+  mkdirSync(real);
   writeFileSync(join(real, 'run.mjs'), `import { isEntryPoint } from ${JSON.stringify(entryUrl)};\nprocess.stdout.write(String(isEntryPoint(import.meta.url)));\n`);
   const link = join(home, 'claude');
   symlinkSync(real, link, 'dir');

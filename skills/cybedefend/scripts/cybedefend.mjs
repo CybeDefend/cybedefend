@@ -106,9 +106,10 @@ export function repoRoot(cwd = process.cwd()) {
 
 /**
  * The branch the run belongs to: the one given, else the one checked out. On a
- * detached HEAD (a git worktree, a CI checkout), the branch the CI names, else
- * the only branch whose tip is HEAD: a local one first, then a remote-tracking
- * one without its remote. Several, or none: the caller passes --branch.
+ * detached HEAD (a git worktree, a CI checkout), the branch the CI names when
+ * the commit the CI built is HEAD, else the only branch whose tip is HEAD: a
+ * local one first, then a remote-tracking one without its remote. Several, or
+ * none: the caller passes --branch.
  */
 export function currentBranch(root, given, env = process.env) {
   if (typeof given === 'string' && given !== '') return given;
@@ -119,7 +120,7 @@ export function currentBranch(root, given, env = process.env) {
     /* no commit yet */
   }
   if (branch && branch !== 'HEAD') return branch;
-  const named = ciBranch(env);
+  const named = ciBranch(env, headCommit(root));
   if (named) return named;
   const candidates = branchesAtHead(root);
   if (candidates.length === 1) return candidates[0];
@@ -131,13 +132,34 @@ export function currentBranch(root, given, env = process.env) {
   );
 }
 
-/** The branch a CI names for a detached checkout: GitHub Actions, then GitLab CI. A tag is no branch. */
-function ciBranch(env) {
-  if (env.GITHUB_HEAD_REF) return env.GITHUB_HEAD_REF;
-  if (env.GITHUB_REF_TYPE === 'branch' && env.GITHUB_REF_NAME) return env.GITHUB_REF_NAME;
-  if (env.CI_MERGE_REQUEST_SOURCE_BRANCH_NAME) return env.CI_MERGE_REQUEST_SOURCE_BRANCH_NAME;
-  if (env.CI_COMMIT_BRANCH) return env.CI_COMMIT_BRANCH;
+/**
+ * The branch a CI names for a detached checkout: GitHub Actions, then GitLab CI.
+ * Only when the commit that CI built is HEAD: a workflow may check out another
+ * repository into a subfolder and run the skill there, where the CI's branch is
+ * the workflow's own. A tag is no branch. A pull request job that checks out
+ * the head commit rather than the merge commit GitHub builds has another HEAD
+ * than GITHUB_SHA: the branches at HEAD decide, or the job passes --branch.
+ */
+function ciBranch(env, head) {
+  if (!head) return '';
+  if (env.GITHUB_SHA === head) {
+    if (env.GITHUB_HEAD_REF) return env.GITHUB_HEAD_REF;
+    if (env.GITHUB_REF_TYPE === 'branch' && env.GITHUB_REF_NAME) return env.GITHUB_REF_NAME;
+  }
+  if (env.CI_COMMIT_SHA === head) {
+    if (env.CI_MERGE_REQUEST_SOURCE_BRANCH_NAME) return env.CI_MERGE_REQUEST_SOURCE_BRANCH_NAME;
+    if (env.CI_COMMIT_BRANCH) return env.CI_COMMIT_BRANCH;
+  }
   return '';
+}
+
+/** The full commit id of HEAD, or '' when there is none. */
+function headCommit(root) {
+  try {
+    return git(['rev-parse', 'HEAD'], root);
+  } catch {
+    return '';
+  }
 }
 
 /** The branches whose tip is HEAD: the local ones, or else the remote-tracking ones, named without their remote. */

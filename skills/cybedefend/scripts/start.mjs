@@ -13,7 +13,9 @@ const USAGE = `Usage, from anywhere inside the repository:
   --depth quick  the core scanners only
   --image <ref>  also scan the container image the user named
   --branch <name> the branch to send the run to, when HEAD is detached and
-                 several branches point at it (otherwise found by itself)
+                 no single branch is found: several point at it, or a CI job
+                 checked out another commit than the one it built (a pull
+                 request's head instead of its merge commit)
   --no-open      do not open the live page of the run in the browser (an
                  unattended run, CI; CYBEDEFEND_NO_OPEN=1 does the same)
 
