@@ -20,30 +20,28 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | Package | Version | Licence | Copyright | Text | Used by |
 |---|---|---|---|---|---|
 | `@alloc/quick-lru` | 5.2.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
-| `@aws-sdk/checksums` | 3.1002.10 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/client-s3` | 3.1190.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/core` | 3.982.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T3](#t3) | file-management |
-| `@aws-sdk/credential-provider-env` | 3.972.89 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/credential-provider-http` | 3.973.0 | Apache-2.0 | (author) AWS SDK for JavaScript Team |  | file-management |
-| `@aws-sdk/credential-provider-ini` | 3.974.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/credential-provider-login` | 3.973.0 | Apache-2.0 | (author) AWS SDK for JavaScript Team |  | file-management |
-| `@aws-sdk/credential-provider-node` | 3.973.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/credential-provider-process` | 3.972.89 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/credential-provider-sso` | 3.974.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/credential-provider-web-identity` | 3.973.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/middleware-sdk-s3` | 3.972.96 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/nested-clients` | 3.998.8 | Apache-2.0 | (author) AWS SDK for JavaScript Team |  | file-management |
-| `@aws-sdk/s3-request-presigner` | 3.1190.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/checksums` | 3.1002.11 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/client-s3` | 3.1192.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/core` | 3.982.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T3](#t3) | file-management |
+| `@aws-sdk/credential-provider-env` | 3.972.90 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/credential-provider-http` | 3.973.1 | Apache-2.0 | (author) AWS SDK for JavaScript Team |  | file-management |
+| `@aws-sdk/credential-provider-ini` | 3.974.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/credential-provider-login` | 3.973.1 | Apache-2.0 | (author) AWS SDK for JavaScript Team |  | file-management |
+| `@aws-sdk/credential-provider-node` | 3.973.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/credential-provider-process` | 3.972.90 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/credential-provider-sso` | 3.974.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/credential-provider-web-identity` | 3.973.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/middleware-sdk-s3` | 3.972.97 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/nested-clients` | 3.998.9 | Apache-2.0 | (author) AWS SDK for JavaScript Team |  | file-management |
+| `@aws-sdk/s3-request-presigner` | 3.1192.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@aws-sdk/signature-v4-multi-region` | 3.996.53 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
-| `@aws-sdk/token-providers` | 3.1190.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@aws-sdk/token-providers` | 3.1192.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@aws-sdk/types` | 3.975.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@aws-sdk/xml-builder` | 3.972.45 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@aws/lambda-invoke-store` | 0.3.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T4](#t4) | file-management |
-| `@babel/code-frame` | 7.29.17 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
-| `@babel/code-frame` | 7.29.7 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
-| `@babel/helper-validator-identifier` | 7.29.17 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
-| `@babel/helper-validator-identifier` | 7.29.7 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
-| `@babel/runtime` | 7.29.19 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
+| `@babel/code-frame` | 7.29.20 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
+| `@babel/helper-validator-identifier` | 7.29.20 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
+| `@babel/runtime` | 7.29.20 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
 | `@babel/runtime` | 7.29.7 | MIT | Copyright (c) 2014-present Sebastian McKenzie and other contributors | [T1](#t1) | dashboard |
 | `@borewit/text-codec` | 0.2.2 | MIT | Copyright © 2025 Borewit | [T5](#t5) | analysis-reporting, gateway, mcp, security-scanning |
 | `@borewit/text-codec` | 0.2.3 | MIT | Copyright © 2025 Borewit | [T5](#t5) | external-integrations, file-management, global-management, policy-management |
@@ -61,12 +59,12 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@fastify/cors` | 11.4.3 | MIT | Copyright (c) 2018-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/deepmerge` | 3.2.4 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/error` | 4.2.1 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | mcp |
-| `@fastify/error` | 4.3.0 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway |
+| `@fastify/error` | 4.3.0 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/fast-json-stringify-compiler` | 5.1.0 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/formbody` | 9.0.2 | MIT | Copyright (c) 2018-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/forwarded` | 3.0.2 | MIT | Copyright (c) 2014-2017 Douglas Christopher Wilson<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/merge-json-schemas` | 0.2.1 | MIT | Copyright (c) 2024 Fastify | [T1](#t1) | gateway, mcp |
-| `@fastify/middie` | 9.3.9 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
+| `@fastify/middie` | 9.4.0 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `@fastify/multipart` | 10.1.10 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway |
 | `@fastify/proxy-addr` | 5.1.0 | MIT | Copyright (c) 2014-2016 Douglas Christopher Wilson<br>Copyright (c) 2021-present The Fastify team | [T7](#t7) | gateway, mcp |
 | `@fastify/send` | 4.2.1 | MIT | Copyright (c) 2012 TJ Holowaychuk<br>Copyright (c) 2014-2022 Douglas Christopher Wilson<br>Copyright (c) 2023-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway |
@@ -90,14 +88,11 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@hapi/tlds` | 1.1.6 | BSD-3-Clause | Copyright (c) 2019-2022, Sideway, Inc. and Project contributors | [T11](#t11) | analysis-reporting |
 | `@hapi/tlds` | 1.1.7 | BSD-3-Clause | Copyright (c) 2019-2022, Sideway, Inc. and Project contributors | [T11](#t11) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@hapi/topo` | 6.0.2 | BSD-3-Clause | Copyright (c) 2012-2022, Project contributors<br>Copyright (c) 2012-2020, Sideway Inc<br>Copyright (c) 2012-2014, Walmart. | [T12](#t12) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `@hono/node-server` | 2.1.11 | MIT | Copyright (c) 2022 - present, Yusuke Wada and Hono contributors | [T1](#t1) | mcp |
+| `@hono/node-server` | 2.1.13 | MIT | Copyright (c) 2022 - present, Yusuke Wada and Hono contributors | [T1](#t1) | mcp |
 | `@ioredis/commands` | 1.10.0 | MIT | Copyright (c) 2022 Zihua Li<br>Copyright (c) 2015 NodeRedis | [T5](#t5) | analysis-reporting, external-integrations, gateway, mcp, policy-management, security-scanning |
 | `@ioredis/commands` | 1.5.1 | MIT | Copyright (c) 2022 Zihua Li<br>Copyright (c) 2015 NodeRedis | [T5](#t5) | analysis-reporting, global-management |
 | `@isaacs/cliui` | 8.0.2 | ISC | Copyright (c) 2015, Contributors | [T13](#t13) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `@isaacs/nonrecursive-glob-match` | 1.1.0 | BlueOak-1.0.0 | copyright in it. | [T14](#t14) | gateway |
-| `@jest/expect-utils` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `@jest/schemas` | 29.6.3 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `@jest/types` | 29.6.3 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
 | `@jridgewell/gen-mapping` | 0.3.13 | MIT | Copyright 2024 Justin Ridgewell &lt;justin@ridgewell.name&gt; | [T15](#t15) | dashboard |
 | `@jridgewell/resolve-uri` | 3.1.2 | MIT | Copyright 2019 Justin Ridgewell &lt;jridgewell@google.com&gt; | [T15](#t15) | analysis-reporting, dashboard, security-scanning |
 | `@jridgewell/resolve-uri` | 3.1.3 | MIT | Copyright 2019 Justin Ridgewell &lt;jridgewell@google.com&gt; | [T15](#t15) | external-integrations, file-management, global-management, policy-management |
@@ -113,7 +108,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@lukeed/ms` | 2.0.2 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com&gt; (lukeed.com) | [T1](#t1) | gateway |
 | `@microsoft/fetch-event-source` | 2.0.1 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@microsoft/tsdoc` | 0.17.1 | MIT | Copyright (c) Microsoft Corporation. All rights reserved. | [T1](#t1) | gateway |
-| `@modelcontextprotocol/sdk` | 1.32.2 | MIT | Copyright (c) 2024 Anthropic, PBC | [T1](#t1) | mcp |
+| `@modelcontextprotocol/sdk` | 1.32.3 | MIT | Copyright (c) 2024 Anthropic, PBC | [T1](#t1) | mcp |
 | `@msgpackr-extract/msgpackr-extract-darwin-arm64` | 3.0.4 | MIT | (author) Kris Zyp |  | analysis-reporting |
 | `@msgpackr-extract/msgpackr-extract-darwin-arm64` | 3.0.7 | MIT | (author) Kris Zyp |  | external-integrations, policy-management |
 | `@msgpackr-extract/msgpackr-extract-darwin-x64` | 3.0.4 | MIT | (author) Kris Zyp |  | analysis-reporting |
@@ -131,17 +126,17 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@nestjs/bull-shared` | 12.0.2 | MIT | Copyright (c) Kamil Mysliwiec | [T1](#t1) | analysis-reporting, external-integrations, policy-management |
 | `@nestjs/bullmq` | 12.0.2 | MIT | Copyright (c) Kamil Mysliwiec | [T1](#t1) | analysis-reporting, external-integrations, policy-management |
 | `@nestjs/common` | 12.5.1 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | analysis-reporting |
-| `@nestjs/common` | 12.6.3 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@nestjs/common` | 12.7.2 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@nestjs/config` | 12.1.1 | MIT | Copyright (c) 2020-2022 Kamil Mysliwiec | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@nestjs/core` | 12.5.1 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | analysis-reporting |
-| `@nestjs/core` | 12.6.3 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@nestjs/core` | 12.7.2 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@nestjs/jwt` | 12.0.5 | MIT | Copyright (c) 2018-2022 Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T1](#t1) | gateway |
 | `@nestjs/mapped-types` | 12.0.1 | MIT | Copyright (c) 2020-2022 Kamil Mysliwiec | [T18](#t18) | gateway |
 | `@nestjs/microservices` | 12.5.1 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | analysis-reporting |
-| `@nestjs/microservices` | 12.6.3 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@nestjs/microservices` | 12.7.2 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@nestjs/platform-express` | 12.5.1 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | analysis-reporting |
-| `@nestjs/platform-express` | 12.6.3 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
-| `@nestjs/platform-fastify` | 12.6.3 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | gateway, mcp |
+| `@nestjs/platform-express` | 12.7.2 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
+| `@nestjs/platform-fastify` | 12.7.2 | MIT | Copyright (c) 2017-present Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T18](#t18) | gateway, mcp |
 | `@nestjs/schedule` | 12.0.4 | MIT | Copyright (c) Kamil Mysliwiec | [T18](#t18) | analysis-reporting, file-management, security-scanning |
 | `@nestjs/swagger` | 12.1.3 | MIT | Copyright (c) 2020-2022 Kamil Mysliwiec | [T1](#t1) | gateway |
 | `@nestjs/typeorm` | 12.0.3 | MIT | Copyright (c) 2017-2022 Kamil Mysliwiec &lt;https://kamilmysliwiec.com&gt; | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
@@ -192,60 +187,62 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@opentelemetry/api-logs` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/api-logs` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/api-logs` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp, security-scanning |
-| `@opentelemetry/api-logs` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `@opentelemetry/api` | 1.10.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/api-logs` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
+| `@opentelemetry/api-logs` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/api` | 1.10.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/api` | 1.9.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
 | `@opentelemetry/auto-instrumentations-node` | 0.81.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/configuration` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/configuration` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/configuration` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/configuration` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/context-async-hooks` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/context-async-hooks` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/context-async-hooks` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/context-async-hooks` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/core` | 2.10.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp, security-scanning |
-| `@opentelemetry/core` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management, security-scanning |
+| `@opentelemetry/core` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
+| `@opentelemetry/core` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/core` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp, security-scanning |
 | `@opentelemetry/exporter-logs-otlp-grpc` | 0.212.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/exporter-logs-otlp-grpc` | 0.217.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/exporter-logs-otlp-grpc` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/exporter-logs-otlp-grpc` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-logs-otlp-grpc` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-logs-otlp-grpc` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-logs-otlp-grpc` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-logs-otlp-http` | 0.212.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/exporter-logs-otlp-http` | 0.217.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/exporter-logs-otlp-http` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/exporter-logs-otlp-http` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-logs-otlp-http` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-logs-otlp-http` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-logs-otlp-http` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-logs-otlp-proto` | 0.212.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/exporter-logs-otlp-proto` | 0.217.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/exporter-logs-otlp-proto` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/exporter-logs-otlp-proto` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-logs-otlp-proto` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-logs-otlp-proto` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-logs-otlp-proto` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-metrics-otlp-grpc` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-metrics-otlp-grpc` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-metrics-otlp-grpc` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-metrics-otlp-grpc` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-metrics-otlp-http` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-metrics-otlp-http` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-metrics-otlp-http` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-metrics-otlp-http` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-metrics-otlp-proto` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-metrics-otlp-proto` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-metrics-otlp-proto` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-metrics-otlp-proto` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-prometheus` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-prometheus` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-prometheus` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-prometheus` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-trace-otlp-grpc` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-trace-otlp-grpc` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-trace-otlp-grpc` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-trace-otlp-grpc` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-trace-otlp-http` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-trace-otlp-http` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-trace-otlp-http` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-trace-otlp-http` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-trace-otlp-proto` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-trace-otlp-proto` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-trace-otlp-proto` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-trace-otlp-proto` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-zipkin` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/exporter-zipkin` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/exporter-zipkin` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/exporter-zipkin` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/host-metrics` | 0.38.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/instrumentation-amqplib` | 0.70.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -294,31 +291,32 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@opentelemetry/instrumentation-winston` | 0.68.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/instrumentation` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/instrumentation` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp, security-scanning |
-| `@opentelemetry/instrumentation` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/instrumentation` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
+| `@opentelemetry/instrumentation` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/otlp-exporter-base` | 0.212.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/otlp-exporter-base` | 0.217.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/otlp-exporter-base` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/otlp-exporter-base` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/otlp-exporter-base` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/otlp-exporter-base` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/otlp-exporter-base` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/otlp-grpc-exporter-base` | 0.212.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/otlp-grpc-exporter-base` | 0.217.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/otlp-grpc-exporter-base` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/otlp-grpc-exporter-base` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/otlp-grpc-exporter-base` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/otlp-grpc-exporter-base` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/otlp-grpc-exporter-base` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/otlp-transformer` | 0.212.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/otlp-transformer` | 0.217.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `@opentelemetry/otlp-transformer` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/otlp-transformer` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/otlp-transformer` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/otlp-transformer` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/otlp-transformer` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/propagator-aws-xray` | 2.2.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/propagator-b3` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/propagator-b3` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/propagator-b3` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/propagator-b3` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/propagator-jaeger` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/propagator-jaeger` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/propagator-jaeger` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/propagator-jaeger` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/redis-common` | 0.38.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/resource-detector-alibaba-cloud` | 0.38.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -327,7 +325,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@opentelemetry/resource-detector-container` | 0.8.14 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/resource-detector-gcp` | 0.58.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/resources` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/resources` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/resources` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/resources` | 2.5.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/resources` | 2.7.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management, security-scanning |
 | `@opentelemetry/resources` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -336,25 +334,25 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@opentelemetry/sdk-logs` | 0.218.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `@opentelemetry/sdk-logs` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-logs` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/sdk-logs` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/sdk-logs` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-metrics` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/sdk-metrics` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/sdk-metrics` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-metrics` | 2.5.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/sdk-metrics` | 2.7.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management, security-scanning |
 | `@opentelemetry/sdk-metrics` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-node` | 0.220.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-node` | 0.223.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/sdk-node` | 0.223.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/sdk-node` | 0.223.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace-base` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/sdk-trace-base` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/sdk-trace-base` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace-base` | 2.5.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp |
 | `@opentelemetry/sdk-trace-base` | 2.7.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace-base` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace-node` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/sdk-trace-node` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/sdk-trace-node` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace-node` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace` | 2.12.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `@opentelemetry/sdk-trace` | 2.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `@opentelemetry/sdk-trace` | 2.12.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/sdk-trace` | 2.9.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@opentelemetry/semantic-conventions` | 1.40.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
 | `@opentelemetry/semantic-conventions` | 1.43.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
@@ -364,7 +362,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@permify/permify-node` | 1.7.4 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | global-management |
 | `@pinojs/redact` | 0.4.0 | MIT | Copyright (c) 2025 pinojs contributors | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@pkgjs/parseargs` | 0.11.0 | MIT | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `@playwright/test` | 1.66.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T22](#t22) | dashboard |
+| `@playwright/test` | 1.66.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T22](#t22) | dashboard |
 | `@protobufjs/aspromise` | 1.1.2 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T23](#t23) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@protobufjs/base64` | 1.1.2 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T23](#t23) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@protobufjs/codegen` | 2.0.5 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T23](#t23) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -422,8 +420,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@radix-ui/rect` | 1.1.3 | MIT | Copyright (c) 2022 WorkOS | [T1](#t1) | dashboard |
 | `@reduxjs/toolkit` | 2.16.0 | MIT | Copyright (c) 2018 Mark Erikson | [T1](#t1) | dashboard |
 | `@scarf/scarf` | 1.4.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2020 Scarf Systems, Inc. | [T3](#t3) | gateway |
-| `@sinclair/typebox` | 0.27.10 | MIT | Copyright (c) 2017-2023 Haydn Paterson (sinclair) &lt;haydn.developer@gmail.com&gt; | [T24](#t24) | dashboard |
-| `@smithy/core` | 3.43.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
+| `@smithy/core` | 3.43.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@smithy/credential-provider-imds` | 4.6.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@smithy/fetch-http-handler` | 5.8.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
 | `@smithy/node-http-handler` | 4.14.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-2020 Amazon.com, Inc. or its affiliates. All Rights Reserved. | [T2](#t2) | file-management |
@@ -436,8 +433,8 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@tailwindcss/typography` | 0.5.20 | MIT | Copyright (c) Tailwind Labs, Inc. | [T1](#t1) | dashboard |
 | `@testing-library/dom` | 10.4.0 | MIT | Copyright (c) 2017 Kent C. Dodds | [T5](#t5) | dashboard |
 | `@testing-library/user-event` | 14.6.15 | MIT | Copyright (c) 2020 Giorgio Polvara | [T5](#t5) | dashboard |
-| `@tokenizer/inflate` | 0.6.0 | MIT | Copyright (c) 2024, Borewit<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR | [T25](#t25) | analysis-reporting, gateway, mcp, security-scanning |
-| `@tokenizer/inflate` | 0.6.1 | MIT | Copyright (c) 2024, Borewit<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR | [T25](#t25) | external-integrations, file-management, global-management, policy-management |
+| `@tokenizer/inflate` | 0.6.0 | MIT | Copyright (c) 2024, Borewit<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR | [T24](#t24) | analysis-reporting, gateway, mcp, security-scanning |
+| `@tokenizer/inflate` | 0.6.1 | MIT | Copyright (c) 2024, Borewit<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR | [T24](#t24) | external-integrations, file-management, global-management, policy-management |
 | `@tokenizer/token` | 0.3.0 | MIT | (author) Borewit |  | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `@tsconfig/node10` | 1.0.12 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | analysis-reporting, security-scanning |
 | `@tsconfig/node10` | 1.0.14 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | external-integrations, file-management, global-management, policy-management |
@@ -462,10 +459,6 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@types/estree-jsx` | 1.0.5 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/estree` | 1.0.9 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/hast` | 3.0.4 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@types/istanbul-lib-coverage` | 2.0.6 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@types/istanbul-lib-report` | 3.0.3 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@types/istanbul-reports` | 3.0.4 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@types/jest` | 29.5.14 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/js-yaml` | 4.0.9 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | security-scanning |
 | `@types/jsonwebtoken` | 9.0.10 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | gateway |
 | `@types/luxon` | 3.7.1 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | analysis-reporting, security-scanning |
@@ -484,7 +477,6 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@types/raf` | 3.4.3 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/react-dom` | 19.3.0 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/react` | 19.3.4 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@types/stack-utils` | 2.0.3 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/stream-buffers` | 3.0.8 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | security-scanning |
 | `@types/trusted-types` | 2.0.7 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/unist` | 2.0.11 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
@@ -492,9 +484,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `@types/use-sync-external-store` | 0.0.6 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
 | `@types/validator` | 13.15.10 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | analysis-reporting, gateway, mcp, security-scanning |
 | `@types/validator` | 13.15.11 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | external-integrations, file-management, global-management, policy-management |
-| `@types/yargs-parser` | 21.0.3 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@types/yargs` | 17.0.35 | MIT | Copyright (c) Microsoft Corporation. | [T16](#t16) | dashboard |
-| `@ungap/structured-clone` | 1.3.0 | ISC | Copyright (c) 2021, Andrea Giammarchi, @WebReflection<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | dashboard |
+| `@ungap/structured-clone` | 1.3.0 | ISC | Copyright (c) 2021, Andrea Giammarchi, @WebReflection<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | dashboard |
 | `abort-controller-x` | 0.5.0 | MIT | Copyright (c) 2020 Deeplay | [T5](#t5) | gateway, global-management |
 | `abort-controller` | 3.0.0 | MIT | Copyright (c) 2017 Toru Nagashima | [T1](#t1) | external-integrations, file-management, gateway |
 | `abstract-logging` | 2.0.1 | MIT | (author) James Sumners |  | gateway, mcp |
@@ -505,7 +495,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `acorn` | 8.18.0 | MIT | Copyright (C) 2012-2022 by various contributors (see AUTHORS) | [T1](#t1) | gateway |
 | `acorn` | 8.19.0 | MIT | Copyright (C) 2012-2022 by various contributors (see AUTHORS) | [T1](#t1) | external-integrations, file-management, global-management, policy-management |
 | `adm-zip` | 0.6.1 | MIT | Copyright (c) 2012 Another-D-Mention Software and other contributors | [T1](#t1) | external-integrations |
-| `ae-cvss-calculator` | 1.0.13 | Apache-2.0 | Copyright 2024 the original author or authors. | [T27](#t27) | analysis-reporting |
+| `ae-cvss-calculator` | 1.0.13 | Apache-2.0 | Copyright 2024 the original author or authors. | [T26](#t26) | analysis-reporting |
 | `agent-base` | 6.0.2 | MIT | (author) Nathan Rajlich |  | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `agent-base` | 7.1.4 | MIT | Copyright (c) 2013 Nathan Rajlich &lt;nathan@tootallnate.net&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `ajv-formats` | 3.0.1 | MIT | Copyright (c) 2020 Evgeny Poberezkin | [T1](#t1) | gateway, mcp |
@@ -517,19 +507,19 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `ansi-styles` | 4.3.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `ansi-styles` | 5.2.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
 | `ansi-styles` | 6.2.3 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `ansis` | 4.3.1 | ISC | Copyright (c) 2026, webdiscus<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | security-scanning |
-| `ansis` | 4.4.0 | ISC | Copyright (c) 2026, webdiscus<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | analysis-reporting |
-| `ansis` | 4.5.0 | ISC | Copyright (c) 2026, webdiscus<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | external-integrations, file-management, global-management, policy-management |
+| `ansis` | 4.3.1 | ISC | Copyright (c) 2026, webdiscus<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | security-scanning |
+| `ansis` | 4.4.0 | ISC | Copyright (c) 2026, webdiscus<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | analysis-reporting |
+| `ansis` | 4.5.0 | ISC | Copyright (c) 2026, webdiscus<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | external-integrations, file-management, global-management, policy-management |
 | `any-promise` | 1.3.0 | MIT | Copyright (C) 2014-2016 Kevin Beaty | [T15](#t15) | dashboard |
-| `anymatch` | 3.1.3 | ISC | Copyright (c) 2019 Elan Shanker, Paul Miller (https://paulmillr.com)<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | dashboard |
+| `anymatch` | 3.1.3 | ISC | Copyright (c) 2019 Elan Shanker, Paul Miller (https://paulmillr.com)<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | dashboard |
 | `app-root-path` | 3.1.0 | MIT | Copyright (c) 2014 Chris Morrell | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `append-field` | 1.0.0 | MIT | Copyright (c) 2015 Linus Unnebäck | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `archiver-utils` | 5.0.2 | MIT | Copyright (c) 2015 Chris Talkington. | [T15](#t15) | external-integrations, file-management |
 | `archiver` | 7.0.1 | MIT | Copyright (c) 2012-2014 Chris Talkington, contributors. | [T15](#t15) | external-integrations, file-management |
 | `arg` | 4.1.3 | MIT | Copyright (c) 2017-2019 Zeit, Inc. | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `arg` | 5.0.2 | MIT | Copyright (c) 2021 Vercel, Inc. | [T5](#t5) | dashboard |
-| `argparse` | 2.0.1 | Python-2.0 | Copyright (c) 1991 - 1995, Stichting Mathematisch Centrum Amsterdam, | [T29](#t29) | gateway, security-scanning |
-| `argparse` | 3.0.4 | PSF-2.0 |  | [T30](#t30) | dashboard |
+| `argparse` | 2.0.1 | Python-2.0 | Copyright (c) 1991 - 1995, Stichting Mathematisch Centrum Amsterdam, | [T28](#t28) | gateway, security-scanning |
+| `argparse` | 3.0.4 | PSF-2.0 |  | [T29](#t29) | dashboard |
 | `aria-hidden` | 1.2.6 | MIT | Copyright (c) 2017 Anton Korzunov | [T1](#t1) | dashboard |
 | `aria-query` | 5.3.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2020 A11yance | [T2](#t2) | dashboard |
 | `async-function` | 1.0.0 | MIT | Copyright (c) 2016 EduardoRFS | [T1](#t1) | external-integrations, file-management, global-management, policy-management |
@@ -540,13 +530,13 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `available-typed-arrays` | 1.0.7 | MIT | Copyright (c) 2020 Inspect JS | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `avvio` | 9.3.0 | MIT | Copyright (c) 2016-2020 Matteo Collina<br>Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `aws-ssl-profiles` | 1.1.2 | MIT | Copyright (c) 2024 Andrey Sidorov, Douglas Wilson, Weslley Araújo and contributors. | [T15](#t15) | analysis-reporting, external-integrations, file-management, global-management, security-scanning |
-| `axios` | 1.20.0 | MIT | (author) Matt Zabriskie | [T31](#t31) | analysis-reporting |
-| `axios` | 1.22.0 | MIT | (author) Matt Zabriskie | [T31](#t31) | dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `axios` | 1.20.0 | MIT | (author) Matt Zabriskie | [T30](#t30) | analysis-reporting |
+| `axios` | 1.22.0 | MIT | (author) Matt Zabriskie | [T30](#t30) | dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `b4a` | 1.8.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `b4a` | 1.9.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management |
 | `bail` | 2.0.2 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `balanced-match` | 1.0.2 | MIT | Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt; | [T32](#t32) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `balanced-match` | 4.0.4 | MIT |  | [T33](#t33) | gateway |
+| `balanced-match` | 1.0.2 | MIT | Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt; | [T31](#t31) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `balanced-match` | 4.0.4 | MIT |  | [T32](#t32) | gateway |
 | `bare-buffer` | 3.7.4 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management |
 | `bare-events` | 2.8.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | security-scanning |
 | `bare-events` | 2.9.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management |
@@ -562,16 +552,16 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `base64-arraybuffer` | 1.0.2 | MIT | Copyright (c) 2012 Niklas von Hertzen | [T15](#t15) | dashboard |
 | `base64-js` | 1.5.1 | MIT | Copyright (c) 2014 Jameson Little | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `before-after-hook` | 4.0.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018 Gregor Martynus and other contributors. | [T2](#t2) | external-integrations |
-| `bignumber.js` | 9.3.1 | MIT | Copyright © `&lt;2025&gt;` `Michael Mclaughlin` | [T34](#t34) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `bignumber.js` | 9.3.1 | MIT | Copyright © `&lt;2025&gt;` `Michael Mclaughlin` | [T33](#t33) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `binary-extensions` | 2.3.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com)<br>Copyright (c) Paul Miller (https://paulmillr.com) | [T1](#t1) | dashboard |
 | `body-parser` | 2.4.0 | MIT | Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014-2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `bottleneck` | 2.19.5 | MIT | Copyright (c) 2014 Simon Grondin<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | external-integrations |
-| `bowser` | 2.15.1 | MIT | Copyright 2015, Dustin Diaz (the "Original Author") | [T36](#t36) | file-management |
+| `bottleneck` | 2.19.5 | MIT | Copyright (c) 2014 Simon Grondin<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | external-integrations |
+| `bowser` | 2.15.1 | MIT | Copyright 2015, Dustin Diaz (the "Original Author") | [T35](#t35) | file-management |
 | `brace-expansion` | 2.1.8 | MIT | Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt; | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `brace-expansion` | 5.1.4 | MIT | Copyright Julian Gruber &lt;julian@juliangruber.com&gt; | [T37](#t37) | gateway |
+| `brace-expansion` | 5.1.4 | MIT | Copyright Julian Gruber &lt;julian@juliangruber.com&gt; | [T36](#t36) | gateway |
 | `braces` | 3.0.3 | MIT | Copyright (c) 2014-present, Jon Schlinkert. | [T5](#t5) | dashboard |
 | `buffer-crc32` | 1.0.0 | MIT | Copyright (c) 2013-2024 Brian J. Brennan | [T19](#t19) | external-integrations, file-management |
-| `buffer-equal-constant-time` | 1.0.1 | BSD-3-Clause | Copyright (c) 2013, GoInstant Inc., a salesforce.com company | [T38](#t38) | gateway |
+| `buffer-equal-constant-time` | 1.0.1 | BSD-3-Clause | Copyright (c) 2013, GoInstant Inc., a salesforce.com company | [T37](#t37) | gateway |
 | `buffer-from` | 1.1.2 | MIT | Copyright (c) 2016, 2018 Linus Unnebäck | [T1](#t1) | gateway |
 | `buffer` | 6.0.3 | MIT | Copyright (c) Feross Aboukhadijeh, and other contributors. | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `bullmq` | 5.77.7 | MIT | Copyright (c) 2018 BullForce Labs AB and contributors. | [T1](#t1) | analysis-reporting |
@@ -590,23 +580,22 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `character-entities-legacy` | 3.0.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `character-entities` | 2.0.2 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `character-reference-invalid` | 2.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `chokidar` | 3.6.0 | MIT | Copyright (c) 2012-2019 Paul Miller (https://paulmillr.com), Elan Shanker | [T39](#t39) | dashboard |
+| `chokidar` | 3.6.0 | MIT | Copyright (c) 2012-2019 Paul Miller (https://paulmillr.com), Elan Shanker | [T38](#t38) | dashboard |
 | `chromium-bidi` | 16.0.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting |
-| `ci-info` | 3.9.0 | MIT | Copyright (c) 2016 Thomas Watson Steen | [T5](#t5) | dashboard |
-| `cjs-module-lexer` | 2.2.0 | MIT | Copyright (C) 2018-2020 Guy Bedford | [T40](#t40) | analysis-reporting, security-scanning |
-| `cjs-module-lexer` | 2.3.0 | MIT | Copyright (C) 2018-2020 Guy Bedford | [T40](#t40) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `cjs-module-lexer` | 2.2.0 | MIT | Copyright (C) 2018-2020 Guy Bedford | [T39](#t39) | analysis-reporting, security-scanning |
+| `cjs-module-lexer` | 2.3.0 | MIT | Copyright (C) 2018-2020 Guy Bedford | [T39](#t39) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `class-transformer` | 0.5.1 | MIT | Copyright (c) 2015-2020 TypeStack | [T19](#t19) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `class-validator` | 0.15.1 | MIT | Copyright (c) 2015-2020 TypeStack | [T19](#t19) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `class-variance-authority` | 0.7.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2022 Joe Bell | [T41](#t41) | dashboard |
+| `class-variance-authority` | 0.7.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2022 Joe Bell | [T40](#t40) | dashboard |
 | `cliui` | 8.0.1 | ISC | Copyright (c) 2015, Contributors | [T13](#t13) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `clone-regexp` | 3.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | dashboard |
 | `clsx` | 2.1.1 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com&gt; (lukeed.com) | [T1](#t1) | dashboard |
-| `cluster-key-slot` | 1.1.1 | Apache-2.0 | Copyright (c) 2018 Mike Diarmid (Salakar) &lt;mike.diarmid@gmail.com&gt; | [T42](#t42) | analysis-reporting, external-integrations, gateway, mcp, policy-management, security-scanning |
-| `cluster-key-slot` | 1.1.2 | Apache-2.0 | Copyright (c) 2018 Mike Diarmid (Salakar) &lt;mike.diarmid@gmail.com&gt; | [T42](#t42) | analysis-reporting, global-management |
+| `cluster-key-slot` | 1.1.1 | Apache-2.0 | Copyright (c) 2018 Mike Diarmid (Salakar) &lt;mike.diarmid@gmail.com&gt; | [T41](#t41) | analysis-reporting, external-integrations, gateway, mcp, policy-management, security-scanning |
+| `cluster-key-slot` | 1.1.2 | Apache-2.0 | Copyright (c) 2018 Mike Diarmid (Salakar) &lt;mike.diarmid@gmail.com&gt; | [T41](#t41) | analysis-reporting, global-management |
 | `cmdk` | 1.1.1 | MIT | Copyright (c) 2022 Paco Coursey | [T1](#t1) | dashboard |
 | `color-convert` | 2.0.1 | MIT | Copyright (c) 2011-2016 Heather Arthur &lt;fayearthur@gmail.com&gt; | [T15](#t15) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `color-name` | 1.1.4 | MIT | Copyright (c) 2015 Dmitry Ivanov | [T5](#t5) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `colorette` | 2.0.20 | MIT | Copyright © Jorge Bucaran &lt;&lt;https://jorgebucaran.com&gt;&gt; | [T43](#t43) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `colorette` | 2.0.20 | MIT | Copyright © Jorge Bucaran &lt;&lt;https://jorgebucaran.com&gt;&gt; | [T42](#t42) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `combined-stream` | 1.0.8 | MIT | Copyright (c) 2011 Debuggable Limited &lt;felix@debuggable.com&gt; | [T15](#t15) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `comma-separated-tokens` | 2.0.3 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `commander` | 4.1.1 | MIT | Copyright (c) 2011 TJ Holowaychuk &lt;tj@vision-media.ca&gt; | [T18](#t18) | dashboard |
@@ -626,23 +615,25 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `cors` | 2.8.6 | MIT | Copyright (c) 2013 Troy Goode &lt;troygoode@gmail.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `crc-32` | 1.2.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright (C) 2014-present   SheetJS LLC | [T2](#t2) | external-integrations, file-management |
 | `crc32-stream` | 6.0.0 | MIT | Copyright (c) 2014 Chris Talkington, contributors. | [T15](#t15) | external-integrations, file-management |
-| `create-require` | 1.1.1 | MIT | Copyright (c) 2020 | [T44](#t44) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `create-require` | 1.1.1 | MIT | Copyright (c) 2020 | [T43](#t43) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `cron-parser` | 4.9.0 | MIT | Copyright (c) 2014-2016 Harri Siirak | [T5](#t5) | analysis-reporting, external-integrations, policy-management |
-| `cron` | 4.4.0 | MIT | Copyright © 2017 Nicholas Campbell &lt;nicholas.j.campbell@gmail.com&gt; | [T39](#t39) | analysis-reporting, file-management, security-scanning |
+| `cron` | 4.4.0 | MIT | Copyright © 2017 Nicholas Campbell &lt;nicholas.j.campbell@gmail.com&gt; | [T38](#t38) | analysis-reporting, file-management, security-scanning |
 | `cross-spawn` | 7.1.2 | MIT | Copyright (c) 2018 Made With MOXY Lda &lt;hello@moxy.studio&gt; | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
 | `css-line-break` | 2.1.0 | MIT | Copyright (c) 2017 Niklas von Hertzen | [T15](#t15) | dashboard |
-| `cssesc` | 3.0.0 | MIT | Copyright Mathias Bynens &lt;https://mathiasbynens.be/&gt; | [T15](#t15) | dashboard |
 | `csstype` | 3.2.3 | MIT | Copyright (c) 2017-2018 Fredrik Nicol | [T15](#t15) | dashboard |
+| `csstype` | 3.2.4 | MIT | Copyright (c) 2017-2018 Fredrik Nicol | [T15](#t15) | dashboard |
 | `d3-array` | 3.2.4 | ISC | Copyright 2010-2023 Mike Bostock | [T13](#t13) | dashboard |
-| `d3-color` | 3.1.0 | ISC | Copyright 2010-2022 Mike Bostock | [T13](#t13) | dashboard |
-| `d3-ease` | 3.0.1 | BSD-3-Clause | Copyright 2010-2021 Mike Bostock<br>Copyright 2001 Robert Penner | [T45](#t45) | dashboard |
-| `d3-format` | 3.1.2 | ISC | Copyright 2010-2026 Mike Bostock | [T13](#t13) | dashboard |
+| `d3-array` | 3.2.5 | ISC | Copyright 2010-2026 Mike Bostock | [T13](#t13) | dashboard |
+| `d3-color` | 3.1.1 | ISC | Copyright 2010-2026 Mike Bostock | [T13](#t13) | dashboard |
+| `d3-ease` | 3.0.1 | BSD-3-Clause | Copyright 2010-2021 Mike Bostock<br>Copyright 2001 Robert Penner | [T44](#t44) | dashboard |
+| `d3-format` | 3.1.3 | ISC | Copyright 2010-2026 Mike Bostock | [T13](#t13) | dashboard |
 | `d3-interpolate` | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | [T13](#t13) | dashboard |
 | `d3-path` | 3.1.0 | ISC | Copyright 2015-2022 Mike Bostock | [T13](#t13) | dashboard |
 | `d3-scale` | 4.0.2 | ISC | Copyright 2010-2021 Mike Bostock | [T13](#t13) | dashboard |
 | `d3-shape` | 3.2.0 | ISC | Copyright 2010-2022 Mike Bostock | [T13](#t13) | dashboard |
-| `d3-time-format` | 4.1.0 | ISC | Copyright 2010-2021 Mike Bostock | [T13](#t13) | dashboard |
+| `d3-time-format` | 4.1.1 | ISC | Copyright 2010-2026 Mike Bostock | [T13](#t13) | dashboard |
 | `d3-time` | 3.1.0 | ISC | Copyright 2010-2022 Mike Bostock | [T13](#t13) | dashboard |
+| `d3-time` | 3.1.1 | ISC | Copyright 2010-2026 Mike Bostock | [T13](#t13) | dashboard |
 | `d3-timer` | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | [T13](#t13) | dashboard |
 | `data-uri-to-buffer` | 4.0.1 | MIT | (author) Nathan Rajlich |  | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `date-fns` | 4.4.0 | MIT | Copyright (c) 2021 Sasha Koss and Lesha Koss https://kossnocorp.mit-license.org | [T1](#t1) | dashboard, global-management |
@@ -650,9 +641,9 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `dayjs` | 1.11.21 | MIT | Copyright (c) 2018-present, iamkun | [T1](#t1) | security-scanning |
 | `dayjs` | 1.11.23 | MIT | Copyright (c) 2018-present, iamkun | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management |
 | `debug` | 4.4.3 | MIT | Copyright (c) 2014-2017 TJ Holowaychuk &lt;tj@vision-media.ca&gt;<br>Copyright (c) 2018-2021 Josh Junon | [T18](#t18) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `decimal.js-light` | 2.5.1 | MIT | Copyright (c) 2020 Michael Mclaughlin | [T46](#t46) | dashboard |
+| `decimal.js-light` | 2.5.1 | MIT | Copyright (c) 2020 Michael Mclaughlin | [T45](#t45) | dashboard |
 | `decode-named-character-reference` | 1.3.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `dedent` | 1.7.2 | MIT | (author) Desmond Brand | [T47](#t47) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `dedent` | 1.7.2 | MIT | (author) Desmond Brand | [T46](#t46) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `define-data-property` | 1.1.4 | MIT | Copyright (c) 2023 Jordan Harband | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `delayed-stream` | 1.0.0 | MIT | Copyright (c) 2011 Debuggable Limited &lt;felix@debuggable.com&gt; | [T15](#t15) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `denque` | 2.1.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2018-present Invertase Limited | [T3](#t3) | analysis-reporting, external-integrations, gateway, global-management, mcp, policy-management, security-scanning |
@@ -662,18 +653,17 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `detect-libc` | 2.1.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright {yyyy} {name of copyright owner} | [T2](#t2) | analysis-reporting, external-integrations, policy-management |
 | `detect-node-es` | 1.1.0 | MIT | Copyright (c) 2017 Ilya Kantor | [T1](#t1) | dashboard |
 | `devlop` | 1.1.0 | MIT | Copyright (c) 2023 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `devtools-protocol` | 0.0.1624250 | BSD-3-Clause | (author) The Chromium Authors | [T48](#t48) | analysis-reporting |
-| `didyoumean` | 1.2.2 | Apache-2.0 | (author) Dave Porter | [T49](#t49) | dashboard |
-| `diff-sequences` | 29.6.3 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `diff` | 4.0.4 | BSD-3-Clause | Copyright (c) 2009-2015, Kevin Decker &lt;kpdecker@gmail.com&gt;<br>copyright notice, this list of conditions and the<br>copyright notice, this list of conditions and the | [T50](#t50) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `devtools-protocol` | 0.0.1624250 | BSD-3-Clause | (author) The Chromium Authors | [T47](#t47) | analysis-reporting |
+| `didyoumean` | 1.2.2 | Apache-2.0 | (author) Dave Porter | [T48](#t48) | dashboard |
+| `diff` | 4.0.4 | BSD-3-Clause | Copyright (c) 2009-2015, Kevin Decker &lt;kpdecker@gmail.com&gt;<br>copyright notice, this list of conditions and the<br>copyright notice, this list of conditions and the | [T49](#t49) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `dlv` | 1.1.3 | MIT | (author) Jason Miller |  | dashboard |
 | `dom-accessibility-api` | 0.5.16 | MIT | Copyright (c) 2020 Sebastian Silbermann | [T1](#t1) | dashboard |
 | `dom-helpers` | 5.2.1 | MIT | Copyright (c) 2015 Jason Quense | [T5](#t5) | dashboard |
 | `dompurify` | 3.5.1 | (MPL-2.0 OR Apache-2.0) | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | dashboard |
-| `dotenv-expand` | 13.0.0 | BSD-2-Clause | Copyright (c) 2016, Scott Motte | [T51](#t51) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `dotenv` | 16.6.1 | BSD-2-Clause | Copyright (c) 2015, Scott Motte | [T51](#t51) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `dotenv` | 17.4.2 | BSD-2-Clause | Copyright (c) 2015, Scott Motte | [T51](#t51) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `dotenv` | 18.0.3 | BSD-2-Clause | Copyright (c) 2015, Scott Motte | [T51](#t51) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `dotenv-expand` | 13.0.0 | BSD-2-Clause | Copyright (c) 2016, Scott Motte | [T50](#t50) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `dotenv` | 16.6.1 | BSD-2-Clause | Copyright (c) 2015, Scott Motte | [T50](#t50) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `dotenv` | 17.4.2 | BSD-2-Clause | Copyright (c) 2015, Scott Motte | [T50](#t50) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `dotenv` | 18.0.3 | BSD-2-Clause | Copyright (c) 2015, Scott Motte | [T50](#t50) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `dprint-node` | 1.0.8 | MIT | Copyright (c) 2021 Devon Govett | [T1](#t1) | file-management |
 | `dunder-proto` | 1.0.1 | MIT | Copyright (c) 2024 ECMAScript Shims | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `duplexify` | 3.7.1 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | gateway |
@@ -688,8 +678,8 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `end-of-stream` | 1.4.5 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `es-define-property` | 1.0.1 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `es-errors` | 1.3.0 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `es-module-lexer` | 3.0.5 | MIT | Copyright (C) 2018-2022 Guy Bedford | [T40](#t40) | external-integrations, file-management, global-management, policy-management |
-| `es-module-lexer` | 3.0.6 | MIT | Copyright (C) 2018-2022 Guy Bedford | [T40](#t40) | gateway, mcp, security-scanning |
+| `es-module-lexer` | 3.0.5 | MIT | Copyright (C) 2018-2022 Guy Bedford | [T39](#t39) | external-integrations, file-management, global-management, policy-management |
+| `es-module-lexer` | 3.0.6 | MIT | Copyright (C) 2018-2022 Guy Bedford | [T39](#t39) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `es-object-atoms` | 1.1.1 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | analysis-reporting |
 | `es-object-atoms` | 1.1.2 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `es-set-tostringtag` | 2.1.0 | MIT | Copyright (c) 2022 ECMAScript Shims | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -697,17 +687,15 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `es-toolkit` | 1.53.2 | MIT | Copyright (c) 2024 Viva Republica, Inc. | [T1](#t1) | gateway |
 | `escalade` | 3.2.0 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com&gt; (lukeed.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `escape-html` | 1.0.3 | MIT | Copyright (c) 2012-2013 TJ Holowaychuk<br>Copyright (c) 2015 Andreas Lubbe<br>Copyright (c) 2015 Tiancheng "Timothy" Gu | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `escape-string-regexp` | 2.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
 | `escape-string-regexp` | 5.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | dashboard |
 | `estree-util-is-identifier-name` | 3.0.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `etag` | 1.8.1 | MIT | Copyright (c) 2014-2016 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `event-target-shim` | 5.0.1 | MIT | Copyright (c) 2015 Toru Nagashima | [T5](#t5) | external-integrations, file-management, gateway |
 | `eventemitter3` | 4.0.7 | MIT | Copyright (c) 2014 Arnout Kazemier | [T5](#t5) | dashboard |
 | `events-universal` | 1.0.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, security-scanning |
-| `events` | 3.3.0 | MIT | Copyright Joyent, Inc. and other Node contributors. | [T52](#t52) | external-integrations, file-management, gateway |
+| `events` | 3.3.0 | MIT | Copyright Joyent, Inc. and other Node contributors. | [T51](#t51) | external-integrations, file-management, gateway |
 | `eventsource-parser` | 3.1.1 | MIT | Copyright (c) 2026 Espen Hovlandsdal &lt;espen@hovlandsdal.com&gt; | [T1](#t1) | mcp |
 | `eventsource` | 3.0.7 | MIT | Copyright (c) EventSource GitHub organisation | [T19](#t19) | mcp |
-| `expect` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
 | `express-rate-limit` | 8.7.1 | MIT | Copyright 2023 Nathan Friedly, Vedant K | [T1](#t1) | mcp |
 | `express` | 5.3.0 | MIT | Copyright (c) 2009-2014 TJ Holowaychuk &lt;tj@vision-media.ca&gt;<br>Copyright (c) 2013-2014 Roman Shtylman &lt;shtylman+expressjs@gmail.com&gt;<br>Copyright (c) 2014-2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `extend` | 3.0.2 | MIT | Copyright (c) 2014 Stefan Thomas | [T5](#t5) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -722,12 +710,12 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `fast-png` | 6.4.0 | MIT | Copyright (c) 2015 Michaël Zasso | [T1](#t1) | dashboard |
 | `fast-querystring` | 1.1.2 | MIT | Copyright (c) 2022 Yagiz Nizipli | [T15](#t15) | gateway, mcp |
 | `fast-safe-stringify` | 2.1.1 | MIT | Copyright (c) 2016 David Mark Clements<br>Copyright (c) 2017 David Mark Clements & Matteo Collina<br>Copyright (c) 2018 David Mark Clements, Matteo Collina & Ruben Bridgewater | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `fast-uri` | 3.1.9 | BSD-3-Clause | Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T53](#t53) | gateway, mcp |
+| `fast-uri` | 3.1.9 | BSD-3-Clause | Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T52](#t52) | gateway, mcp |
 | `fastify-plugin` | 5.1.0 | MIT | Copyright (c) 2017-present The Fastify team | [T7](#t7) | gateway |
 | `fastify-plugin` | 6.0.1 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
 | `fastify` | 5.12.10 | MIT | Copyright (c) 2016-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | gateway, mcp |
-| `fastq` | 1.20.1 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T54](#t54) | dashboard |
-| `fastq` | 1.20.3 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T54](#t54) | gateway, mcp |
+| `fastq` | 1.20.1 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T53](#t53) | dashboard |
+| `fastq` | 1.20.3 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T53](#t53) | gateway, mcp |
 | `fdir` | 6.5.0 | MIT | Copyright 2023 Abdullah Atta | [T15](#t15) | dashboard |
 | `fetch-blob` | 3.2.0 | MIT | Copyright (c) 2019 David Frank | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `fflate` | 0.8.3 | MIT | Copyright (c) 2026 Arjun Barrett | [T1](#t1) | dashboard |
@@ -738,15 +726,14 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `follow-redirects` | 1.16.2 | MIT | Copyright 2014–present Olivier Lalonde &lt;olalonde@gmail.com&gt;, James Talmage &lt;james@talmage.io&gt;, Ruben Verborgh | [T15](#t15) | analysis-reporting, dashboard, gateway, mcp, security-scanning |
 | `follow-redirects` | 1.16.3 | MIT | Copyright 2014–present Olivier Lalonde &lt;olalonde@gmail.com&gt;, James Talmage &lt;james@talmage.io&gt;, Ruben Verborgh | [T15](#t15) | external-integrations, file-management, global-management, policy-management |
 | `for-each` | 0.3.5 | MIT | Copyright (c) 2012 Raynos. | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `foreground-child` | 3.3.1 | ISC | Copyright (c) 2015-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `form-data` | 4.0.6 | MIT | Copyright (c) 2012 Felix Geisendörfer (felix@debuggable.com) and contributors | [T15](#t15) | analysis-reporting, dashboard, gateway, mcp, security-scanning |
-| `form-data` | 4.0.7 | MIT | Copyright (c) 2012 Felix Geisendörfer (felix@debuggable.com) and contributors | [T15](#t15) | external-integrations, file-management, global-management, policy-management |
+| `foreground-child` | 3.3.1 | ISC | Copyright (c) 2015-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `form-data` | 4.0.7 | MIT | Copyright (c) 2012 Felix Geisendörfer (felix@debuggable.com) and contributors | [T15](#t15) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `formdata-polyfill` | 4.0.10 | MIT | Copyright (c) 2016 Jimmy Karl Roland Wärting | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `forwarded-parse` | 2.1.2 | MIT | Copyright (c) 2015 Luigi Pinca | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `forwarded` | 0.2.0 | MIT | Copyright (c) 2014-2017 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `framer-motion` | 12.43.0 | MIT | Copyright (c) 2018 Framer B.V. | [T5](#t5) | dashboard |
 | `fresh` | 2.0.0 | MIT | Copyright (c) 2012 TJ Holowaychuk &lt;tj@vision-media.ca&gt;<br>Copyright (c) 2016-2017 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `fsevents` | 2.3.3 | MIT | Copyright (C) 2010-2020 by Philipp Dunkel, Ben Noordhuis, Elan Shankar, Paul Miller | [T40](#t40) | dashboard |
+| `fsevents` | 2.3.3 | MIT | Copyright (C) 2010-2020 by Philipp Dunkel, Ben Noordhuis, Elan Shankar, Paul Miller | [T39](#t39) | dashboard |
 | `function-bind` | 1.1.2 | MIT | Copyright (c) 2013 Raynos. | [T15](#t15) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `function-timeout` | 0.1.1 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | dashboard |
 | `gaxios` | 7.1.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
@@ -755,18 +742,17 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `gcp-metadata` | 8.1.4 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
 | `generate-function` | 2.3.1 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, security-scanning |
 | `generator-function` | 2.0.1 | MIT | Copyright (c) 2015 Tiancheng “Timothy” Gu | [T15](#t15) | external-integrations, file-management, global-management, policy-management |
-| `get-caller-file` | 2.0.5 | ISC | Copyright 2018 Stefan Penner | [T55](#t55) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `get-caller-file` | 2.0.5 | ISC | Copyright 2018 Stefan Penner | [T54](#t54) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `get-intrinsic` | 1.3.0 | MIT | Copyright (c) 2020 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, gateway, mcp, security-scanning |
 | `get-intrinsic` | 1.3.1 | MIT | Copyright (c) 2020 Jordan Harband | [T1](#t1) | external-integrations, file-management, global-management, policy-management |
 | `get-nonce` | 1.0.1 | MIT | Copyright (c) 2020 Anton Korzunov | [T1](#t1) | dashboard |
 | `get-proto` | 1.0.1 | MIT | Copyright (c) 2025 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `glob-parent` | 5.1.2 | ISC | Copyright (c) 2015, 2019 Elan Shanker<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | dashboard |
-| `glob-parent` | 6.0.2 | ISC | Copyright (c) 2015, 2019 Elan Shanker, 2021 Blaine Bublitz &lt;blaine.bublitz@gmail.com&gt;, Eric Schoffstall &lt;yo@contra.io&gt; and other contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | dashboard |
-| `glob` | 10.5.0 | ISC | Copyright (c) 2009-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `glob` | 14.0.6 | BlueOak-1.0.0 | copyright in it. | [T56](#t56) | gateway |
+| `glob-parent` | 5.1.2 | ISC | Copyright (c) 2015, 2019 Elan Shanker<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | dashboard |
+| `glob-parent` | 6.0.2 | ISC | Copyright (c) 2015, 2019 Elan Shanker, 2021 Blaine Bublitz &lt;blaine.bublitz@gmail.com&gt;, Eric Schoffstall &lt;yo@contra.io&gt; and other contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | dashboard |
+| `glob` | 10.5.0 | ISC | Copyright (c) 2009-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `glob` | 14.0.6 | BlueOak-1.0.0 | copyright in it. | [T55](#t55) | gateway |
 | `google-logging-utils` | 1.1.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `gopd` | 1.2.0 | MIT | Copyright (c) 2022 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `graceful-fs` | 4.2.11 | ISC | Copyright (c) 2011-2022 Isaac Z. Schlueter, Ben Noordhuis, and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | dashboard |
 | `graceful-fs` | 4.2.12 | BlueOak-1.0.0 | copyright in it. | [T14](#t14) | external-integrations, file-management |
 | `handlebars` | 4.7.10 | MIT | Copyright (C) 2011-2019 by Yehuda Katz | [T15](#t15) | global-management |
 | `has-flag` | 4.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
@@ -777,30 +763,29 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `hast-util-to-jsx-runtime` | 2.3.6 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `hast-util-whitespace` | 3.0.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `help-me` | 5.0.0 | MIT | Copyright (c) 2014-2022 Matteo Collina | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `hono` | 4.13.23 | MIT | Copyright (c) 2021 - present, Yusuke Wada and Hono contributors | [T1](#t1) | mcp |
+| `hono` | 4.13.27 | MIT | Copyright (c) 2021 - present, Yusuke Wada and Hono contributors | [T1](#t1) | mcp |
 | `hpagent` | 1.2.0 | MIT | Copyright (c) 2020 Tomas Della Vedova | [T1](#t1) | security-scanning |
 | `html-parse-stringify` | 3.0.1 | MIT | (author) Henrik Joreteg |  | dashboard |
 | `html-to-image` | 1.11.13 | MIT | Copyright (c) 2017-2025 W.Y. | [T1](#t1) | dashboard |
-| `html-url-attributes` | 3.0.1 | MIT | Copyright (c) Titus Wormer | [T57](#t57) | dashboard |
+| `html-url-attributes` | 3.0.1 | MIT | Copyright (c) Titus Wormer | [T56](#t56) | dashboard |
 | `html2canvas` | 1.4.1 | MIT | Copyright (c) 2012 Niklas von Hertzen | [T15](#t15) | dashboard |
 | `http-errors` | 2.0.1 | MIT | Copyright (c) 2014 Jonathan Ong me@jongleberry.com<br>Copyright (c) 2016 Douglas Christopher Wilson doug@somethingdoug.com | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `https-proxy-agent` | 5.0.1 | MIT | (author) Nathan Rajlich |  | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `https-proxy-agent` | 7.0.6 | MIT | Copyright (c) 2013 Nathan Rajlich &lt;nathan@tootallnate.net&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `i18next` | 26.7.2 | MIT | Copyright (c) 2011-present i18next | [T5](#t5) | dashboard |
 | `iconv-lite` | 0.7.3 | MIT | Copyright (c) 2011 Alexander Shtuchkin | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `ieee754` | 1.2.1 | BSD-3-Clause | Copyright 2008 Fair Oaks Labs, Inc. | [T58](#t58) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `ieee754` | 1.2.1 | BSD-3-Clause | Copyright 2008 Fair Oaks Labs, Inc. | [T57](#t57) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `immer` | 11.2.14 | MIT | Copyright (c) 2017 Michel Weststrate | [T1](#t1) | dashboard |
 | `import-in-the-middle` | 3.0.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, gateway, mcp, security-scanning |
 | `import-in-the-middle` | 3.6.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, global-management, policy-management |
-| `import-in-the-middle` | 3.7.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | gateway, mcp, security-scanning |
-| `inherits` | 2.0.4 | ISC | Copyright (c) Isaac Z. Schlueter<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `import-in-the-middle` | 3.7.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `inherits` | 2.0.4 | ISC | Copyright (c) Isaac Z. Schlueter<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `inline-style-parser` | 0.2.7 | MIT | Copyright (c) 2012 TJ Holowaychuk &lt;tj@vision-media.ca&gt; | [T18](#t18) | dashboard |
 | `internmap` | 2.0.3 | ISC | Copyright 2021 Mike Bostock | [T13](#t13) | dashboard |
 | `iobuffer` | 5.4.0 | MIT | Copyright (c) 2015 Michaël Zasso | [T5](#t5) | dashboard |
 | `ioredis` | 5.10.1 | MIT | Copyright (c) 2015-2022 Zihua Li | [T5](#t5) | analysis-reporting, global-management |
 | `ioredis` | 5.11.1 | MIT | Copyright (c) 2015-2022 Zihua Li | [T5](#t5) | analysis-reporting, external-integrations, gateway, mcp, policy-management, security-scanning |
-| `ip-address` | 10.7.5 | MIT | Copyright (C) 2011 by Beau Gunderson | [T15](#t15) | security-scanning |
-| `ip-address` | 10.7.7 | MIT | Copyright (C) 2011 by Beau Gunderson | [T15](#t15) | mcp |
+| `ip-address` | 10.7.7 | MIT | Copyright (C) 2011 by Beau Gunderson | [T15](#t15) | mcp, security-scanning |
 | `ip-regex` | 5.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | dashboard |
 | `ipaddr.js` | 1.9.1 | MIT | Copyright (C) 2011-2017 whitequark &lt;whitequark@whitequark.org&gt; | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `ipaddr.js` | 2.5.0 | MIT | Copyright (C) 2011-2017 whitequark &lt;whitequark@whitequark.org&gt; | [T15](#t15) | gateway, mcp |
@@ -808,7 +793,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `is-alphanumerical` | 2.0.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `is-binary-path` | 2.1.0 | MIT | Copyright (c) 2019 Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com), Paul Miller (https://paulmillr.com) | [T1](#t1) | dashboard |
 | `is-callable` | 1.2.7 | MIT | Copyright (c) 2015 Jordan Harband | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `is-core-module` | 2.16.1 | MIT | Copyright (c) 2014 Dave Justice<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
+| `is-core-module` | 2.16.1 | MIT | Copyright (c) 2014 Dave Justice<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `is-decimal` | 2.0.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `is-extglob` | 2.1.1 | MIT | Copyright (c) 2014-2016, Jon Schlinkert | [T5](#t5) | dashboard |
 | `is-fullwidth-code-point` | 3.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -824,31 +809,26 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `is-typed-array` | 1.1.15 | MIT | Copyright (c) 2015 Jordan Harband | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `isarray` | 1.0.0 | MIT | (author) Julian Gruber |  | external-integrations, file-management, gateway |
 | `isarray` | 2.0.5 | MIT | Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt; | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `isexe` | 2.0.0 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
+| `isexe` | 2.0.0 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
 | `isomorphic-ws` | 5.0.0 | MIT | Copyright (c) 2018 Zejin Zhuang &lt;heineiuo@gmail.com&gt; | [T5](#t5) | security-scanning |
-| `iterare` | 1.2.1 | ISC | Copyright (c) 2016, Felix Frederick Becker<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `jackspeak` | 3.4.3 | BlueOak-1.0.0 | copyright in it. | [T59](#t59) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `jest-diff` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `jest-get-type` | 29.6.3 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `jest-matcher-utils` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `jest-message-util` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `jest-util` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
+| `iterare` | 1.2.1 | ISC | Copyright (c) 2016, Felix Frederick Becker<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `jackspeak` | 3.4.3 | BlueOak-1.0.0 | copyright in it. | [T58](#t58) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `jiti` | 1.21.7 | MIT | Copyright (c) Pooya Parsa &lt;pooya@pi0.io&gt; | [T1](#t1) | dashboard |
 | `joi` | 18.3.2 | BSD-3-Clause | Copyright (c) 2012-2022, Project contributors.<br>Copyright (c) 2012-2022, Sideway. Inc.<br>Copyright (c) 2012-2014, Walmart. | [T11](#t11) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `jose` | 6.2.3 | MIT | Copyright (c) 2018 Filip Skokan | [T5](#t5) | security-scanning |
 | `jose` | 6.3.1 | MIT | Copyright (c) 2018 Filip Skokan | [T5](#t5) | gateway, mcp |
 | `joycon` | 3.1.1 | MIT | Copyright (c) egoist &lt;0x142857@gmail.com&gt; (https://github.com/egoist) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `js-tokens` | 4.0.0 | MIT | Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell | [T5](#t5) | dashboard |
-| `js-yaml` | 4.3.3 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin | [T57](#t57) | security-scanning |
-| `js-yaml` | 5.4.3 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin | [T57](#t57) | gateway |
-| `js-yaml` | 5.6.0 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin | [T57](#t57) | dashboard |
+| `js-yaml` | 4.3.3 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin | [T56](#t56) | security-scanning |
+| `js-yaml` | 5.4.3 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin | [T56](#t56) | gateway |
+| `js-yaml` | 5.6.0 | MIT | Copyright (C) 2011-2015 by Vitaly Puzrin | [T56](#t56) | dashboard |
 | `jsep` | 1.4.0 | MIT | Copyright (c) 2013 Stephen Oney, https://ericsmekens.github.io/jsep/ | [T15](#t15) | security-scanning |
-| `json-bigint` | 1.0.0 | MIT | Copyright (c) 2013 Andrey Sidorov<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `json-bigint` | 1.0.0 | MIT | Copyright (c) 2013 Andrey Sidorov<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `json-schema-ref-resolver` | 3.0.0 | MIT | Copyright (c) 2023 Fastify | [T1](#t1) | gateway, mcp |
 | `json-schema-traverse` | 1.0.0 | MIT | Copyright (c) 2017 Evgeny Poberezkin | [T1](#t1) | gateway, mcp |
-| `json-schema-typed` | 8.0.2 | BSD-2-Clause | (author) Remy Rylan | [T60](#t60) | mcp |
+| `json-schema-typed` | 8.0.2 | BSD-2-Clause | (author) Remy Rylan | [T59](#t59) | mcp |
 | `json-with-bigint` | 3.5.13 | MIT | Copyright (c) 2023 Ivan Korolenko | [T1](#t1) | external-integrations |
-| `jsonpath-plus` | 10.4.0 | MIT | Copyright (c) 2011-2019 Stefan Goessner, Subbu Allamaraju, Mike Brevoort, | [T61](#t61) | security-scanning |
+| `jsonpath-plus` | 10.4.0 | MIT | Copyright (c) 2011-2019 Stefan Goessner, Subbu Allamaraju, Mike Brevoort, | [T60](#t60) | security-scanning |
 | `jsonwebtoken` | 9.0.3 | MIT | Copyright (c) 2015 Auth0, Inc. &lt;support@auth0.com&gt; (http://auth0.com) | [T5](#t5) | gateway |
 | `jspdf` | 4.2.1 | MIT | Copyright<br>(c) 2010-2025 James Hall, https://github.com/MrRio/jsPDF<br>(c) 2015-2025 yWorks GmbH, https://www.yworks.com/ | [T15](#t15) | dashboard |
 | `jwa` | 2.0.1 | MIT | Copyright (c) 2013 Brian J. Brennan | [T15](#t15) | gateway |
@@ -857,29 +837,30 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `libphonenumber-js` | 1.12.42 | MIT | Copyright (c) 2016 @catamphetamine &lt;purecatamphetamine@gmail.com&gt; | [T18](#t18) | analysis-reporting, gateway, mcp |
 | `libphonenumber-js` | 1.13.18 | MIT | Copyright (c) 2016 @catamphetamine &lt;purecatamphetamine@gmail.com&gt; | [T18](#t18) | external-integrations, file-management, global-management, policy-management |
 | `libphonenumber-js` | 1.13.4 | MIT | Copyright (c) 2016 @catamphetamine &lt;purecatamphetamine@gmail.com&gt; | [T18](#t18) | security-scanning |
-| `light-my-request` | 6.8.1 | BSD-3-Clause | Copyright (c) 2012-2014, Walmart<br>Copyright (c) 2012-2017, Project contributors<br>Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T62](#t62) | gateway, mcp |
+| `light-my-request` | 6.8.1 | BSD-3-Clause | Copyright (c) 2012-2014, Walmart<br>Copyright (c) 2012-2017, Project contributors<br>Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T61](#t61) | gateway, mcp |
+| `light-my-request` | 6.8.4 | BSD-3-Clause | Copyright (c) 2012-2014, Walmart<br>Copyright (c) 2012-2017, Project contributors<br>Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T61](#t61) | gateway, mcp |
 | `lilconfig` | 3.1.3 | MIT | Copyright (c) 2022 Anton Kastritskiy | [T1](#t1) | analysis-reporting, dashboard |
 | `lines-and-columns` | 1.2.4 | MIT | Copyright (c) 2015 Brian Donovan | [T5](#t5) | dashboard |
 | `load-esm` | 1.0.3 | MIT | Copyright © 2025 Borewit | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `lodash.camelcase` | 4.3.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `lodash.defaults` | 4.2.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | analysis-reporting, global-management |
-| `lodash.includes` | 4.3.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | gateway |
-| `lodash.isarguments` | 3.1.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | analysis-reporting, global-management |
-| `lodash.isboolean` | 3.0.3 | MIT | Copyright 2012-2016 The Dojo Foundation &lt;http://dojofoundation.org/&gt; | [T64](#t64) | gateway |
-| `lodash.isinteger` | 4.0.4 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | gateway |
-| `lodash.isnumber` | 3.0.3 | MIT | Copyright 2012-2016 The Dojo Foundation &lt;http://dojofoundation.org/&gt; | [T64](#t64) | gateway |
-| `lodash.isplainobject` | 4.0.6 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | gateway |
-| `lodash.isstring` | 4.0.1 | MIT | Copyright 2012-2016 The Dojo Foundation &lt;http://dojofoundation.org/&gt; | [T64](#t64) | gateway |
-| `lodash.once` | 4.1.1 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | gateway |
-| `lodash` | 4.18.1 | MIT | Copyright OpenJS Foundation and other contributors &lt;https://openjsf.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T63](#t63) | dashboard, external-integrations, file-management |
+| `lodash.camelcase` | 4.3.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `lodash.defaults` | 4.2.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | analysis-reporting, global-management |
+| `lodash.includes` | 4.3.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | gateway |
+| `lodash.isarguments` | 3.1.0 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | analysis-reporting, global-management |
+| `lodash.isboolean` | 3.0.3 | MIT | Copyright 2012-2016 The Dojo Foundation &lt;http://dojofoundation.org/&gt; | [T63](#t63) | gateway |
+| `lodash.isinteger` | 4.0.4 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | gateway |
+| `lodash.isnumber` | 3.0.3 | MIT | Copyright 2012-2016 The Dojo Foundation &lt;http://dojofoundation.org/&gt; | [T63](#t63) | gateway |
+| `lodash.isplainobject` | 4.0.6 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | gateway |
+| `lodash.isstring` | 4.0.1 | MIT | Copyright 2012-2016 The Dojo Foundation &lt;http://dojofoundation.org/&gt; | [T63](#t63) | gateway |
+| `lodash.once` | 4.1.1 | MIT | Copyright jQuery Foundation and other contributors &lt;https://jquery.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | gateway |
+| `lodash` | 4.18.1 | MIT | Copyright OpenJS Foundation and other contributors &lt;https://openjsf.org/&gt;<br>Copyright and related rights for sample code are waived via CC0. Sample | [T62](#t62) | dashboard, external-integrations, file-management |
 | `long` | 5.3.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `longest-streak` | 3.1.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `loose-envify` | 1.4.0 | MIT | Copyright (c) 2015 Andres Suarez &lt;zertosh@gmail.com&gt; | [T5](#t5) | dashboard |
-| `lru-cache` | 10.4.3 | ISC | Copyright (c) 2010-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `lru-cache` | 10.4.3 | ISC | Copyright (c) 2010-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `lru-cache` | 11.5.3 | BlueOak-1.0.0 | copyright in it. | [T14](#t14) | gateway |
 | `lru.min` | 1.1.4 | MIT | Copyright (c) 2024-current Weslley Araújo (@wellwelwel) | [T1](#t1) | analysis-reporting |
 | `lru.min` | 1.1.5 | MIT | Copyright (c) 2024-current Weslley Araújo (@wellwelwel) | [T1](#t1) | external-integrations, file-management, global-management, security-scanning |
-| `lucide-react` | 0.487.0 | ISC | Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | dashboard |
+| `lucide-react` | 0.487.0 | ISC | Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | dashboard |
 | `luxon` | 3.7.2 | MIT | Copyright 2019 JS Foundation and other contributors | [T15](#t15) | analysis-reporting, external-integrations, file-management, policy-management, security-scanning |
 | `lz-string` | 1.5.0 | MIT | Copyright (c) 2013 pieroxy | [T1](#t1) | dashboard |
 | `make-error` | 1.3.6 | ISC | Copyright 2014 Julien Fontanet | [T13](#t13) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
@@ -940,10 +921,10 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `mime-types` | 3.0.2 | MIT | Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `mime` | 3.0.0 | MIT | Copyright (c) 2010 Benjamin Thomas, Robert Kieffer | [T5](#t5) | gateway |
 | `mini-svg-data-uri` | 1.4.4 | MIT | Copyright (c) 2018 Taylor Hunt | [T1](#t1) | dashboard |
-| `minimatch` | 11.0.13 | BlueOak-1.0.0 | copyright in it. | [T59](#t59) | gateway |
-| `minimatch` | 5.1.9 | ISC | Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | external-integrations, file-management |
-| `minimatch` | 9.0.9 | ISC | Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `minimist` | 1.2.8 | MIT | COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T65](#t65) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `minimatch` | 11.0.13 | BlueOak-1.0.0 | copyright in it. | [T58](#t58) | gateway |
+| `minimatch` | 5.1.9 | ISC | Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | external-integrations, file-management |
+| `minimatch` | 9.0.9 | ISC | Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `minimist` | 1.2.8 | MIT | COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T64](#t64) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 | copyright in it. | [T14](#t14) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `mitt` | 3.0.1 | MIT | Copyright (c) 2021 Jason Miller | [T1](#t1) | analysis-reporting |
 | `modern-tar` | 0.7.6 | MIT | Copyright (c) 2025 Ayuhito | [T1](#t1) | analysis-reporting |
@@ -957,26 +938,26 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `msgpackr` | 2.0.5 | MIT | Copyright (c) 2020 Kris Zyp | [T1](#t1) | external-integrations, policy-management |
 | `multer` | 2.5.0 | MIT | Copyright (c) 2014 Hage Yaapa &lt;[http://www.hacksparrow.com](http://www.hacksparrow.com)&gt; | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `mysql2` | 3.24.6 | MIT | Copyright (c) 2016 Andrey Sidorov (sidorares@yandex.ru) and contributors | [T15](#t15) | analysis-reporting |
-| `mysql2` | 3.26.7 | MIT | Copyright (c) 2016 Andrey Sidorov (sidorares@yandex.ru) and contributors | [T15](#t15) | external-integrations, file-management, global-management, security-scanning |
+| `mysql2` | 3.27.0 | MIT | Copyright (c) 2016 Andrey Sidorov (sidorares@yandex.ru) and contributors | [T15](#t15) | external-integrations, file-management, global-management, security-scanning |
 | `mz` | 2.7.0 | MIT | Copyright (c) 2014-2016 Jonathan Ong me@jongleberry.com and Contributors | [T5](#t5) | dashboard |
 | `named-placeholders` | 1.1.6 | MIT | Copyright (c) 2014 Andrey Sidorov | [T5](#t5) | analysis-reporting |
-| `nanoid` | 3.3.20 | MIT | Copyright 2017 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
+| `nanoid` | 3.3.20 | MIT | Copyright 2017 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `negotiator` | 1.0.0 | MIT | Copyright (c) 2012-2014 Federico Romero<br>Copyright (c) 2012-2014 Isaac Z. Schlueter<br>Copyright (c) 2014-2015 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting |
 | `negotiator` | 1.1.0 | MIT | Copyright (c) 2012-2014 Federico Romero<br>Copyright (c) 2012-2014 Isaac Z. Schlueter<br>Copyright (c) 2014-2015 Douglas Christopher Wilson | [T18](#t18) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `neo-async` | 2.6.2 | MIT | Copyright (c) 2014-2018 Suguru Motegi | [T66](#t66) | global-management |
-| `nestjs-otel` | 8.1.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T67](#t67) | analysis-reporting |
-| `nestjs-otel` | 8.1.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T67](#t67) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `neo-async` | 2.6.2 | MIT | Copyright (c) 2014-2018 Suguru Motegi | [T65](#t65) | global-management |
+| `nestjs-otel` | 8.1.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T66](#t66) | analysis-reporting |
+| `nestjs-otel` | 8.1.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T66](#t66) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `nestjs-pino` | 5.3.2 | MIT | Copyright (c) 2019 iamolegga | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `nice-grpc-common` | 2.0.3 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | gateway |
-| `nice-grpc-common` | 2.0.4 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | global-management |
-| `nice-grpc` | 2.1.16 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | gateway |
-| `nice-grpc` | 2.1.18 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | global-management |
+| `nice-grpc-common` | 2.0.3 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | gateway |
+| `nice-grpc-common` | 2.0.4 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | global-management |
+| `nice-grpc` | 2.1.16 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | gateway |
+| `nice-grpc` | 2.1.18 | MIT | Copyright (c) 2021 Deeplay<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | global-management |
 | `node-abort-controller` | 3.1.1 | MIT | Copyright (c) 2019 Steve Faulkner | [T1](#t1) | analysis-reporting, external-integrations, policy-management |
 | `node-domexception` | 1.0.0 | MIT | Copyright (c) 2021 Jimmy Wärting | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `node-fetch` | 2.7.0 | MIT | Copyright (c) 2016 David Frank | [T5](#t5) | security-scanning |
 | `node-fetch` | 3.3.2 | MIT | Copyright (c) 2016 - 2020 Node Fetch Team | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `node-gyp-build-optional-packages` | 5.2.2 | MIT | Copyright (c) 2017 Mathias Buus | [T5](#t5) | analysis-reporting, external-integrations, policy-management |
-| `nodemailer` | 10.6.7 | MIT-0 | Copyright (c) 2011-2023 Andris Reinman | [T68](#t68) | global-management |
+| `nodemailer` | 10.6.7 | MIT-0 | Copyright (c) 2011-2023 Andris Reinman | [T67](#t67) | global-management |
 | `normalize-path` | 3.0.0 | MIT | Copyright (c) 2014-2018, Jon Schlinkert. | [T5](#t5) | dashboard, external-integrations, file-management |
 | `oauth4webapi` | 3.8.6 | MIT | Copyright (c) 2022 Filip Skokan | [T5](#t5) | security-scanning |
 | `object-assign` | 4.1.1 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T5](#t5) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -985,13 +966,13 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `on-exit-leak-free` | 2.1.2 | MIT | Copyright (c) 2021 Matteo Collina | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `on-finished` | 2.4.1 | MIT | Copyright (c) 2013 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, mcp |
 | `on-finished` | 2.4.2 | MIT | Copyright (c) 2013 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
-| `once` | 1.4.0 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `once` | 1.4.0 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `openid-client` | 6.8.4 | MIT | Copyright (c) 2016 Filip Skokan | [T5](#t5) | security-scanning |
 | `otlp-logger` | 2.0.0 | MIT | Copyright (c) 2023 Vladimir Adamić | [T1](#t1) | analysis-reporting, gateway, mcp |
 | `otlp-logger` | 2.1.0 | MIT | Copyright (c) 2023 Vladimir Adamić | [T1](#t1) | security-scanning |
 | `otlp-logger` | 2.1.1 | MIT | Copyright (c) 2023 Vladimir Adamić | [T1](#t1) | external-integrations, file-management, global-management, policy-management |
-| `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 | copyright in it. | [T56](#t56) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `pako` | 2.1.0 | (MIT AND Zlib) | Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn | [T57](#t57) | dashboard |
+| `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 | copyright in it. | [T55](#t55) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `pako` | 2.1.0 | (MIT AND Zlib) | Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn | [T56](#t56) | dashboard |
 | `parse-entities` | 4.0.2 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `parseurl` | 1.3.3 | MIT | Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014-2017 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `path-key` | 3.1.1 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
@@ -1001,11 +982,11 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `path-to-regexp` | 8.4.2 | MIT | Copyright (c) 2014 Blake Embrey (hello@blakeembrey.com) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `path-to-regexp` | 9.0.1 | MIT | Copyright (c) 2014 Blake Embrey (hello@blakeembrey.com) | [T5](#t5) | gateway, mcp |
 | `peek-stream` | 1.1.3 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | gateway |
-| `pend` | 1.2.0 | MIT | Copyright (c) 2014 Andrew Kelley | [T69](#t69) | external-integrations, file-management |
+| `pend` | 1.2.0 | MIT | Copyright (c) 2014 Andrew Kelley | [T68](#t68) | external-integrations, file-management |
 | `performance-now` | 2.1.0 | MIT | Copyright (c) 2013 Braveg1rl | [T15](#t15) | dashboard |
 | `pg-cloudflare` | 1.4.1 | MIT | Copyright (c) 2010 - 2021 Brian Carlson | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `pg-connection-string` | 2.14.1 | MIT | Copyright (c) 2014 Iced Development | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `pg-int8` | 1.0.1 | ISC | Copyright © 2017, Charmander &lt;~@charmander.me&gt;<br>copyright notice and this permission notice appear in all copies. | [T70](#t70) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `pg-int8` | 1.0.1 | ISC | Copyright © 2017, Charmander &lt;~@charmander.me&gt;<br>copyright notice and this permission notice appear in all copies. | [T69](#t69) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `pg-pool` | 3.14.0 | MIT | Copyright (c) 2017 Brian M. Carlson | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `pg-protocol` | 1.13.0 | MIT | Copyright (c) 2010 - 2021 Brian Carlson | [T1](#t1) | analysis-reporting, gateway, mcp |
 | `pg-protocol` | 1.14.0 | MIT | Copyright (c) 2010 - 2021 Brian Carlson | [T1](#t1) | security-scanning |
@@ -1013,7 +994,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `pg-types` | 2.2.0 | MIT | (author) Brian M. Carlson |  | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `pg` | 8.23.1 | MIT | Copyright (c) 2010 - 2021 Brian Carlson | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `pgpass` | 1.0.5 | MIT | (author) Hannes Hörl |  | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `picocolors` | 1.1.1 | ISC | Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | dashboard |
+| `picocolors` | 1.1.1 | ISC | Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | dashboard |
 | `picomatch` | 2.3.2 | MIT | Copyright (c) 2017-present, Jon Schlinkert. | [T5](#t5) | dashboard |
 | `picomatch` | 4.0.7 | MIT | Copyright (c) 2017-present, Jon Schlinkert. | [T5](#t5) | dashboard, policy-management |
 | `pify` | 2.3.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T5](#t5) | dashboard |
@@ -1026,41 +1007,39 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `pino` | 10.4.0 | MIT | Copyright (c) 2016-present Matteo Collina, David Mark Clements and the Pino contributors listed at &lt;https://github.com/pinojs/pino#the-team&gt; and in the README file. | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `pirates` | 4.0.7 | MIT | Copyright (c) 2016-2018 Ari Porad | [T1](#t1) | dashboard |
 | `pkce-challenge` | 5.0.1 | MIT | Copyright (c) 2019 | [T1](#t1) | mcp |
-| `playwright-core` | 1.66.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T22](#t22) | dashboard |
-| `playwright` | 1.66.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T22](#t22) | dashboard |
+| `playwright-core` | 1.66.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T22](#t22) | dashboard |
+| `playwright` | 1.66.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works | [T22](#t22) | dashboard |
 | `possible-typed-array-names` | 1.1.0 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `postcss-import` | 15.1.0 | MIT | Copyright (c) 2014 Maxime Thirouin, Jason Campbell & Kevin Mårtensson<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
-| `postcss-js` | 4.1.0 | MIT | Copyright 2015 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
-| `postcss-load-config` | 6.0.1 | MIT | Copyright Michael Ciniawsky &lt;michael.ciniawsky@gmail.com&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
-| `postcss-nested` | 6.2.0 | MIT | Copyright 2014 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
-| `postcss-selector-parser` | 6.1.5 | MIT | Copyright (c) Ben Briggs &lt;beneb.info@gmail.com&gt; (http://beneb.info) | [T15](#t15) | dashboard |
+| `postcss-import` | 15.1.0 | MIT | Copyright (c) 2014 Maxime Thirouin, Jason Campbell & Kevin Mårtensson<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
+| `postcss-js` | 4.1.0 | MIT | Copyright 2015 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
+| `postcss-load-config` | 6.0.1 | MIT | Copyright Michael Ciniawsky &lt;michael.ciniawsky@gmail.com&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
+| `postcss-nested` | 6.2.0 | MIT | Copyright 2014 Andrey Sitnik &lt;andrey@sitnik.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
+| `postcss-selector-parser` | 6.1.6 | MIT | Copyright (c) Ben Briggs &lt;beneb.info@gmail.com&gt; (http://beneb.info) | [T15](#t15) | dashboard |
 | `postcss-value-parser` | 4.2.0 | MIT | Copyright (c) Bogdan Chadkin &lt;trysound@yandex.ru&gt; | [T15](#t15) | dashboard |
-| `postcss` | 8.5.35 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
+| `postcss` | 8.5.35 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `postgres-array` | 2.0.0 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `postgres-bytea` | 1.0.1 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `postgres-date` | 1.0.7 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `postgres-interval` | 1.2.0 | MIT | Copyright (c) Ben Drucker &lt;bvdrucker@gmail.com&gt; (bendrucker.me) | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `pretty-format` | 27.5.1 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
-| `pretty-format` | 29.7.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
 | `prism-react-renderer` | 2.4.1 | MIT | Copyright (c) 2018 Nearform | [T1](#t1) | dashboard |
-| `process-nextick-args` | 2.0.1 | MIT |  | [T71](#t71) | external-integrations, file-management, gateway |
+| `process-nextick-args` | 2.0.1 | MIT |  | [T70](#t70) | external-integrations, file-management, gateway |
 | `process-warning` | 5.1.0 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | analysis-reporting, gateway |
-| `process-warning` | 5.1.1 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
+| `process-warning` | 5.1.1 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T1](#t1) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `process` | 0.11.10 | MIT | Copyright (c) 2013 Roman Shtylman &lt;shtylman@gmail.com&gt; | [T18](#t18) | external-integrations, file-management, gateway |
 | `prop-types` | 15.8.1 | MIT | Copyright (c) 2013-present, Facebook, Inc. | [T1](#t1) | dashboard |
 | `property-information` | 7.1.0 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `protobufjs` | 7.6.6 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T72](#t72) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `protobufjs` | 8.8.0 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T72](#t72) | analysis-reporting, gateway, mcp, security-scanning |
+| `protobufjs` | 7.6.6 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T71](#t71) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `protobufjs` | 8.8.0 | BSD-3-Clause | Copyright (c) 2016, Daniel Wirtz  All rights reserved. | [T71](#t71) | analysis-reporting, gateway, mcp, security-scanning |
 | `proxy-addr` | 2.0.8 | MIT | Copyright (c) 2014-2016 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `proxy-from-env` | 2.1.0 | MIT | Copyright (C) 2016-2018 Rob Wu &lt;rob@robwu.nl&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T73](#t73) | analysis-reporting |
+| `proxy-from-env` | 2.1.0 | MIT | Copyright (C) 2016-2018 Rob Wu &lt;rob@robwu.nl&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T72](#t72) | analysis-reporting |
 | `pump` | 3.0.4 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `pumpify` | 2.0.1 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | gateway |
 | `puppeteer-core` | 25.1.0 | Apache-2.0 | (author) The Chromium Authors |  | analysis-reporting |
 | `puppeteer` | 25.1.0 | Apache-2.0 | (author) The Chromium Authors |  | analysis-reporting |
-| `qs` | 6.16.1 | BSD-3-Clause | Copyright (c) 2014, Nathan LaFreniere and other [contributors](https://github.com/ljharb/qs/graphs/contributors) | [T74](#t74) | gateway, security-scanning |
-| `qs` | 6.17.1 | BSD-3-Clause | Copyright (c) 2014, Nathan LaFreniere and other [contributors](https://github.com/ljharb/qs/graphs/contributors) | [T74](#t74) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management |
-| `qs` | 6.17.2 | BSD-3-Clause | Copyright (c) 2014, Nathan LaFreniere and other [contributors](https://github.com/ljharb/qs/graphs/contributors) | [T74](#t74) | dashboard |
-| `queue-microtask` | 1.2.3 | MIT | Copyright (c) Feross Aboukhadijeh<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
+| `qs` | 6.17.1 | BSD-3-Clause | Copyright (c) 2014, Nathan LaFreniere and other [contributors](https://github.com/ljharb/qs/graphs/contributors) | [T73](#t73) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management |
+| `qs` | 6.17.2 | BSD-3-Clause | Copyright (c) 2014, Nathan LaFreniere and other [contributors](https://github.com/ljharb/qs/graphs/contributors) | [T73](#t73) | dashboard, gateway, security-scanning |
+| `queue-microtask` | 1.2.3 | MIT | Copyright (c) Feross Aboukhadijeh<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `quick-format-unescaped` | 4.0.4 | MIT | Copyright (c) 2016-2019 David Mark Clements | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `raf` | 3.4.1 | MIT | Copyright 2013 Chris Dickinson &lt;chris@neversaw.us&gt; | [T15](#t15) | dashboard |
 | `range-parser` | 1.2.1 | MIT | Copyright (c) 2012-2014 TJ Holowaychuk &lt;tj@vision-media.ca&gt;<br>Copyright (c) 2015-2016 Douglas Christopher Wilson &lt;doug@somethingdoug.com | [T18](#t18) | analysis-reporting |
@@ -1068,7 +1047,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `raw-body` | 3.0.2 | MIT | Copyright (c) 2013-2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014-2022 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `react-dom` | 18.3.1 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
 | `react-i18next` | 15.7.4 | MIT | Copyright (c) 2025 i18next | [T5](#t5) | dashboard |
-| `react-icons` | 5.7.0 | MIT | Copyright 2018 kamijin_fanta &lt;kamijin@live.jp&gt; | [T75](#t75) | dashboard |
+| `react-icons` | 5.7.0 | MIT | Copyright 2018 kamijin_fanta &lt;kamijin@live.jp&gt; | [T74](#t74) | dashboard |
 | `react-is` | 16.13.1 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
 | `react-is` | 17.0.2 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
 | `react-is` | 18.3.1 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
@@ -1077,18 +1056,18 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `react-redux` | 9.3.1 | MIT | Copyright (c) 2015-present Dan Abramov | [T5](#t5) | dashboard |
 | `react-remove-scroll-bar` | 2.3.8 | MIT | (author) Anton Korzunov |  | dashboard |
 | `react-remove-scroll` | 2.7.2 | MIT | Copyright (c) 2017 Anton Korzunov | [T1](#t1) | dashboard |
-| `react-router-dom` | 7.18.7 | MIT | Copyright (c) React Training LLC 2015-2019<br>Copyright (c) Remix Software Inc. 2020-2021<br>Copyright (c) Shopify Inc. 2022-2023 | [T1](#t1) | dashboard |
-| `react-router` | 7.18.7 | MIT | Copyright (c) React Training LLC 2015-2019<br>Copyright (c) Remix Software Inc. 2020-2021<br>Copyright (c) Shopify Inc. 2022-2023 | [T1](#t1) | dashboard |
+| `react-router-dom` | 7.18.8 | MIT | Copyright (c) React Training LLC 2015-2019<br>Copyright (c) Remix Software Inc. 2020-2021<br>Copyright (c) Shopify Inc. 2022-2023 | [T1](#t1) | dashboard |
+| `react-router` | 7.18.8 | MIT | Copyright (c) React Training LLC 2015-2019<br>Copyright (c) Remix Software Inc. 2020-2021<br>Copyright (c) Shopify Inc. 2022-2023 | [T1](#t1) | dashboard |
 | `react-smooth` | 4.0.4 | MIT | Copyright (c) 2016 recharts | [T5](#t5) | dashboard |
 | `react-style-singleton` | 2.2.3 | MIT | Copyright (c) 2017 Anton Korzunov | [T1](#t1) | dashboard |
 | `react-toastify` | 11.2.0 | MIT | Copyright (c) Fadi Khadra | [T1](#t1) | dashboard |
-| `react-transition-group` | 4.4.5 | BSD-3-Clause | Copyright (c) 2018, React Community | [T76](#t76) | dashboard |
+| `react-transition-group` | 4.4.5 | BSD-3-Clause | Copyright (c) 2018, React Community | [T75](#t75) | dashboard |
 | `react` | 18.3.1 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
-| `read-cache` | 1.0.0 | MIT | Copyright 2016 Bogdan Chadkin &lt;trysound@yandex.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
-| `readable-stream` | 2.3.8 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T77](#t77) | external-integrations, file-management, gateway |
-| `readable-stream` | 3.6.2 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T77](#t77) | gateway |
-| `readable-stream` | 4.7.0 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T77](#t77) | gateway |
-| `readable-stream` | 4.8.0 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T77](#t77) | external-integrations, file-management |
+| `read-cache` | 1.0.0 | MIT | Copyright 2016 Bogdan Chadkin &lt;trysound@yandex.ru&gt;<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
+| `readable-stream` | 2.3.8 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T76](#t76) | external-integrations, file-management, gateway |
+| `readable-stream` | 3.6.2 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T76](#t76) | gateway |
+| `readable-stream` | 4.7.0 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T76](#t76) | gateway |
+| `readable-stream` | 4.8.0 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T76](#t76) | external-integrations, file-management |
 | `readdir-glob` | 1.1.3 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2020 Yann Armelin | [T3](#t3) | external-integrations, file-management |
 | `readdirp` | 3.6.0 | MIT | Copyright (c) 2012-2019 Thorsten Lorenz, Paul Miller (https://paulmillr.com) | [T1](#t1) | dashboard |
 | `real-require` | 0.2.0 | MIT | Copyright (c) 2021 Paolo Insogna and the real-require contributors | [T5](#t5) | analysis-reporting, gateway |
@@ -1099,12 +1078,12 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `redis-parser` | 3.0.0 | MIT | Copyright (c) 2015 NodeRedis | [T5](#t5) | analysis-reporting, external-integrations, gateway, global-management, mcp, policy-management, security-scanning |
 | `redux-thunk` | 3.1.0 | MIT | Copyright (c) 2015-present Dan Abramov | [T5](#t5) | dashboard |
 | `redux` | 5.0.1 | MIT | Copyright (c) 2015-present Dan Abramov | [T5](#t5) | dashboard |
-| `reflect-metadata` | 0.2.2 | Apache-2.0 | (author) Ron Buckton | [T78](#t78) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `reflect-metadata` | 0.2.2 | Apache-2.0 | (author) Ron Buckton | [T77](#t77) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `regenerator-runtime` | 0.13.11 | MIT | Copyright (c) 2014-present, Facebook, Inc. | [T1](#t1) | dashboard |
 | `remark-gfm` | 4.0.1 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `remark-parse` | 11.0.0 | MIT | Copyright (c) 2014 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T57](#t57) | dashboard |
+| `remark-parse` | 11.0.0 | MIT | Copyright (c) 2014 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T56](#t56) | dashboard |
 | `remark-rehype` | 11.1.2 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `remark-stringify` | 11.0.0 | MIT | Copyright (c) 2014 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T57](#t57) | dashboard |
+| `remark-stringify` | 11.0.0 | MIT | Copyright (c) 2014 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T56](#t56) | dashboard |
 | `require-directory` | 2.1.1 | MIT | Copyright (c) 2011 Troy Goode &lt;troygoode@gmail.com&gt; | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `require-from-string` | 2.0.2 | MIT | Copyright (c) Vsevolod Strukchinsky &lt;floatdrop@gmail.com&gt; (github.com/floatdrop) | [T5](#t5) | gateway, mcp |
 | `require-in-the-middle` | 8.0.1 | MIT | Copyright (c) 2016-2019, Thomas Watson Steen<br>Copyright (c) 2019-2025, Elasticsearch B.V.<br>Copyright (c) 2025+, require-in-the-middle contributors | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
@@ -1112,12 +1091,12 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `resolve` | 1.22.12 | MIT | Copyright (c) 2012 James Halliday | [T1](#t1) | dashboard |
 | `ret` | 0.5.1 | MIT | Copyright (C) 2011 by fent | [T1](#t1) | gateway, mcp |
 | `reusify` | 1.1.0 | MIT | Copyright (c) 2015-2024 Matteo Collina | [T5](#t5) | dashboard, gateway, mcp |
-| `rfc4648` | 1.5.4 | MIT | Copyright © 2022 William R Swanson | [T39](#t39) | security-scanning |
+| `rfc4648` | 1.5.4 | MIT | Copyright © 2022 William R Swanson | [T38](#t38) | security-scanning |
 | `rfdc` | 1.4.1 | MIT | Copyright 2019 "David Mark Clements &lt;david.mark.clements@gmail.com&gt;" | [T15](#t15) | gateway, mcp |
-| `rgbcolor` | 1.0.1 | MIT OR SEE LICENSE IN FEEL-FREE.md | Copyright (c) 2016 Stoyan Stefanov, http://phpied.com/ | [T79](#t79) | dashboard |
-| `rimraf` | 5.0.10 | ISC | Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | external-integrations, file-management, global-management, policy-management |
+| `rgbcolor` | 1.0.1 | MIT OR SEE LICENSE IN FEEL-FREE.md | Copyright (c) 2016 Stoyan Stefanov, http://phpied.com/ | [T78](#t78) | dashboard |
+| `rimraf` | 5.0.10 | ISC | Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | external-integrations, file-management, global-management, policy-management |
 | `router` | 2.2.0 | MIT | Copyright (c) 2013 Roman Shtylman<br>Copyright (c) 2014-2022 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `run-parallel` | 1.2.0 | MIT | Copyright (c) Feross Aboukhadijeh<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | dashboard |
+| `run-parallel` | 1.2.0 | MIT | Copyright (c) Feross Aboukhadijeh<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | dashboard |
 | `rxjs` | 7.8.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors | [T3](#t3) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `safe-buffer` | 5.1.2 | MIT | Copyright (c) Feross Aboukhadijeh | [T5](#t5) | external-integrations, file-management, gateway |
 | `safe-buffer` | 5.2.1 | MIT | Copyright (c) Feross Aboukhadijeh | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
@@ -1125,54 +1104,53 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `safe-stable-stringify` | 2.5.0 | MIT | Copyright (c) Ruben Bridgewater | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `safer-buffer` | 2.1.2 | MIT | Copyright (c) 2018 Nikita Skovoroda &lt;chalkerx@gmail.com&gt; | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `scheduler` | 0.23.2 | MIT | Copyright (c) Facebook, Inc. and its affiliates. | [T1](#t1) | dashboard |
-| `secure-json-parse` | 4.1.0 | BSD-3-Clause | Copyright (c) 2019, Sideway Inc, and project contributors<br>Copyright (c) 2019-present The Fastify team | [T80](#t80) | analysis-reporting, gateway, mcp, security-scanning |
-| `secure-json-parse` | 4.1.1 | BSD-3-Clause | Copyright (c) 2019, Sideway Inc, and project contributors<br>Copyright (c) 2019-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T81](#t81) | external-integrations, file-management, global-management, policy-management |
-| `semver` | 7.7.4 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | gateway |
-| `semver` | 7.8.0 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting |
-| `semver` | 7.8.5 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | external-integrations, policy-management |
-| `semver` | 7.8.6 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, gateway, mcp |
+| `secure-json-parse` | 4.1.0 | BSD-3-Clause | Copyright (c) 2019, Sideway Inc, and project contributors<br>Copyright (c) 2019-present The Fastify team | [T79](#t79) | analysis-reporting, gateway, mcp, security-scanning |
+| `secure-json-parse` | 4.1.1 | BSD-3-Clause | Copyright (c) 2019, Sideway Inc, and project contributors<br>Copyright (c) 2019-present The Fastify team &lt;https://github.com/fastify/fastify#team&gt; | [T80](#t80) | external-integrations, file-management, global-management, policy-management |
+| `semver` | 7.7.4 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | gateway |
+| `semver` | 7.8.0 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting |
+| `semver` | 7.8.5 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | external-integrations, policy-management |
+| `semver` | 7.8.6 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, gateway, mcp |
 | `send` | 1.2.1 | MIT | Copyright (c) 2012 TJ Holowaychuk<br>Copyright (c) 2014-2022 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `serve-static` | 2.2.1 | MIT | Copyright (c) 2010 Sencha Inc.<br>Copyright (c) 2011 LearnBoost<br>Copyright (c) 2011 TJ Holowaychuk<br>Copyright (c) 2014-2016 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `set-cookie-parser` | 2.7.3 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com&gt; (http://nfriedly.com/) | [T5](#t5) | dashboard |
-| `set-cookie-parser` | 3.2.2 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com&gt; (http://nfriedly.com/) | [T5](#t5) | gateway, mcp |
+| `set-cookie-parser` | 3.2.3 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com&gt; (http://nfriedly.com/) | [T5](#t5) | gateway, mcp |
+| `set-cookie-parser` | 4.1.0 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com&gt; (http://nfriedly.com/) | [T5](#t5) | gateway, mcp |
 | `set-function-length` | 1.2.2 | MIT | Copyright (c) Jordan Harband and contributors | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `setprototypeof` | 1.2.0 | ISC | Copyright (c) 2015, Wes Todd<br>copyright notice and this permission notice appear in all copies. | [T54](#t54) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `sha.js` | 2.4.12 | (MIT AND BSD-3-Clause) | Copyright (c) 2013-2018 sha.js contributors<br>Copyright (c) 1998 - 2009, Paul Johnston & Contributors | [T82](#t82) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `setprototypeof` | 1.2.0 | ISC | Copyright (c) 2015, Wes Todd<br>copyright notice and this permission notice appear in all copies. | [T53](#t53) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `sha.js` | 2.4.12 | (MIT AND BSD-3-Clause) | Copyright (c) 2013-2018 sha.js contributors<br>Copyright (c) 1998 - 2009, Paul Johnston & Contributors | [T81](#t81) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `shebang-command` | 2.0.0 | MIT | Copyright (c) Kevin Mårtensson &lt;kevinmartensson@gmail.com&gt; (github.com/kevva) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
 | `shebang-regex` | 3.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
 | `side-channel-list` | 1.0.1 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `side-channel-map` | 1.0.1 | MIT | Copyright (c) 2024 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `side-channel-weakmap` | 1.0.2 | MIT | Copyright (c) 2019 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `side-channel` | 1.1.1 | MIT | Copyright (c) 2019 Jordan Harband | [T1](#t1) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `signal-exit` | 4.1.0 | ISC | Copyright (c) 2015-2023 Benjamin Coe, Isaac Z. Schlueter, and Contributors | [T83](#t83) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `slash` | 3.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
-| `smart-buffer` | 4.2.0 | MIT | Copyright (c) 2013-2017 Josh Glazebrook<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | security-scanning |
+| `signal-exit` | 4.1.0 | ISC | Copyright (c) 2015-2023 Benjamin Coe, Isaac Z. Schlueter, and Contributors | [T82](#t82) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
+| `smart-buffer` | 4.2.0 | MIT | Copyright (c) 2013-2017 Josh Glazebrook<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | security-scanning |
 | `socks-proxy-agent` | 8.0.5 | MIT | Copyright (c) 2013 Nathan Rajlich &lt;nathan@tootallnate.net&gt; | [T18](#t18) | security-scanning |
-| `socks` | 2.8.9 | MIT | Copyright (c) 2013 Josh Glazebrook<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | security-scanning |
+| `socks` | 2.8.9 | MIT | Copyright (c) 2013 Josh Glazebrook<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | security-scanning |
 | `sonic-boom` | 4.2.1 | MIT | Copyright (c) 2017 Matteo Collina | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `sonic-boom` | 5.0.2 | MIT | Copyright (c) 2017 Matteo Collina | [T1](#t1) | external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `source-map-js` | 1.3.0 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T84](#t84) | dashboard |
-| `source-map` | 0.6.1 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T84](#t84) | global-management |
+| `source-map-js` | 1.3.0 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T83](#t83) | dashboard |
+| `source-map` | 0.6.1 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | [T83](#t83) | global-management |
 | `space-separated-tokens` | 2.0.2 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `split2` | 4.2.0 | ISC | Copyright (c) 2014-2018, Matteo Collina &lt;hello@matteocollina.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T54](#t54) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `split2` | 4.2.0 | ISC | Copyright (c) 2014-2018, Matteo Collina &lt;hello@matteocollina.com&gt;<br>copyright notice and this permission notice appear in all copies. | [T53](#t53) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `sql-escaper` | 1.10.5 | MIT | Copyright (c) 2026 Weslley Araújo, Andrey Sidorov, Douglas Wilson, and contributors. | [T1](#t1) | external-integrations, file-management, global-management, security-scanning |
 | `sql-escaper` | 1.5.2 | MIT | Copyright (c) 2026 Weslley Araújo, Andrey Sidorov, Douglas Wilson, and contributors. | [T1](#t1) | analysis-reporting |
 | `sql-highlight` | 6.1.0 | MIT | Copyright (c) 2018 Malcolm Nihlén | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `stack-utils` | 2.0.6 | MIT | Copyright (c) 2016-2022 Isaac Z. Schlueter &lt;i@izs.me&gt;, James Talmage &lt;james@talmage.io&gt; (github.com/jamestalmage), and Contributors | [T5](#t5) | dashboard |
 | `stackblur-canvas` | 2.7.0 | MIT | Copyright (c) 2010 Mario Klingemann | [T15](#t15) | dashboard |
 | `standard-as-callback` | 2.1.0 | MIT | Copyright (c) 2018 Zihua Li<br>Copyright (c) 2013-2017 Petka Antonov | [T1](#t1) | analysis-reporting, external-integrations, gateway, global-management, mcp, policy-management, security-scanning |
 | `statuses` | 2.0.2 | MIT | Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2016 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `stream-buffers` | 3.0.3 | Unlicense | (author) Sam Day |  | security-scanning |
-| `stream-chain` | 4.4.1 | BSD-3-Clause | Copyright 2005-2026 Eugene Lazutkin | [T58](#t58) | analysis-reporting |
-| `stream-json` | 3.7.0 | BSD-3-Clause | Copyright 2005-2026 Eugene Lazutkin | [T58](#t58) | analysis-reporting |
+| `stream-chain` | 4.4.1 | BSD-3-Clause | Copyright 2005-2026 Eugene Lazutkin | [T57](#t57) | analysis-reporting |
+| `stream-json` | 3.7.0 | BSD-3-Clause | Copyright 2005-2026 Eugene Lazutkin | [T57](#t57) | analysis-reporting |
 | `stream-shift` | 1.0.3 | MIT | Copyright (c) 2016 Mathias Buus | [T5](#t5) | gateway |
 | `streamsearch` | 1.1.0 | MIT | Copyright Brian White. All rights reserved. | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `streamx` | 2.26.0 | MIT | Copyright (c) 2019 Mathias Buus | [T5](#t5) | security-scanning |
 | `streamx` | 2.28.1 | MIT | Copyright (c) 2019 Mathias Buus | [T5](#t5) | external-integrations, file-management |
 | `string-width` | 4.2.3 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `string-width` | 5.1.2 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `string_decoder` | 1.1.1 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T77](#t77) | external-integrations, file-management, gateway |
-| `string_decoder` | 1.3.0 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T77](#t77) | external-integrations, file-management, gateway |
+| `string_decoder` | 1.1.1 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T76](#t76) | external-integrations, file-management, gateway |
+| `string_decoder` | 1.3.0 | MIT | Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | [T76](#t76) | external-integrations, file-management, gateway |
 | `stringify-entities` | 4.0.4 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `strip-ansi` | 6.0.1 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `strip-ansi` | 7.2.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
@@ -1184,11 +1162,10 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `super-regex` | 0.2.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | dashboard |
 | `supports-color` | 7.2.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | dashboard |
 | `supports-preserve-symlinks-flag` | 1.0.0 | MIT | Copyright (c) 2022 Inspect JS | [T1](#t1) | dashboard |
-| `svg-pathdata` | 6.0.3 | MIT | Copyright © 2017 Nicolas Froidure | [T39](#t39) | dashboard |
+| `svg-pathdata` | 6.0.3 | MIT | Copyright © 2017 Nicolas Froidure | [T38](#t38) | dashboard |
 | `swagger-ui-dist` | 5.35.0 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | gateway |
-| `systeminformation` | 5.33.16 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | security-scanning |
-| `systeminformation` | 5.33.18 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | gateway |
-| `systeminformation` | 5.33.32 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T35](#t35) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management |
+| `systeminformation` | 5.33.34 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | external-integrations, file-management, global-management, policy-management, security-scanning |
+| `systeminformation` | 5.33.35 | MIT | Copyright (c) 2014-2026 Sebastian Hildebrandt<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T34](#t34) | analysis-reporting, gateway, mcp |
 | `tailwind-merge` | 3.7.3 | MIT | Copyright (c) 2021 Dany Castillo | [T1](#t1) | dashboard |
 | `tailwindcss` | 3.4.19 | MIT | Copyright (c) Tailwind Labs, Inc. | [T1](#t1) | dashboard |
 | `tar-fs` | 3.1.2 | MIT | Copyright (c) 2014 Mathias Buus | [T5](#t5) | security-scanning |
@@ -1201,7 +1178,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `thenify` | 3.3.1 | MIT | Copyright (c) 2014-2016 Jonathan Ong me@jongleberry.com and contributors | [T5](#t5) | dashboard |
 | `thread-stream` | 4.0.0 | MIT | Copyright (c) 2021 Matteo Collina | [T1](#t1) | analysis-reporting, gateway |
 | `thread-stream` | 4.2.1 | MIT | Copyright (c) 2021 Matteo Collina | [T1](#t1) | external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
-| `through2` | 2.0.5 | MIT | (author) Rod Vagg | [T85](#t85) | gateway |
+| `through2` | 2.0.5 | MIT | (author) Rod Vagg | [T84](#t84) | gateway |
 | `time-span` | 5.1.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | dashboard |
 | `tiny-invariant` | 1.3.3 | MIT | Copyright (c) 2019 Alexander Reardon | [T1](#t1) | dashboard |
 | `tinyglobby` | 0.2.17 | MIT | Copyright (c) 2024 Madeline Gurriarán | [T1](#t1) | dashboard |
@@ -1213,40 +1190,40 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `token-types` | 6.2.0 | MIT | Copyright © 2026 Borewit | [T5](#t5) | external-integrations, file-management, global-management, policy-management |
 | `tr46` | 0.0.3 | MIT | (author) Sebastian Mayr |  | security-scanning |
 | `trim-lines` | 3.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `trough` | 2.2.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T57](#t57) | dashboard |
+| `trough` | 2.2.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T56](#t56) | dashboard |
 | `ts-error` | 1.0.6 | MIT | Copyright (c) 2018 Frédérique Mittelstaedt | [T1](#t1) | gateway, global-management |
 | `ts-interface-checker` | 0.1.13 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright {yyyy} {name of copyright owner} | [T2](#t2) | dashboard |
 | `ts-node` | 10.9.2 | MIT | Copyright (c) 2014 Blake Embrey (hello@blakeembrey.com) | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `ts-poet` | 6.12.1 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | file-management |
 | `ts-proto-descriptors` | 2.1.0 | ISC |  |  | file-management |
 | `ts-proto` | 2.25.0 | ISC | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright [yyyy] [name of copyright owner] | [T3](#t3) | file-management |
-| `tslib` | 2.8.1 | 0BSD | Copyright (c) Microsoft Corporation. | [T86](#t86) | analysis-reporting, dashboard, external-integrations, gateway, mcp, policy-management, security-scanning |
-| `tslib` | 2.9.1 | 0BSD | Copyright (c) Microsoft Corporation. | [T86](#t86) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `tslib` | 2.8.1 | 0BSD | Copyright (c) Microsoft Corporation. | [T85](#t85) | analysis-reporting, dashboard, external-integrations, gateway, mcp, policy-management, security-scanning |
+| `tslib` | 2.9.1 | 0BSD | Copyright (c) Microsoft Corporation. | [T85](#t85) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `type-is` | 1.6.18 | MIT | Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014-2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
 | `type-is` | 2.1.0 | MIT | Copyright (c) 2014 Jonathan Ong &lt;me@jongleberry.com&gt;<br>Copyright (c) 2014-2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `typed-array-buffer` | 1.0.3 | MIT | Copyright (c) 2023 Jordan Harband | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `typed-query-selector` | 2.12.2 | MIT | Copyright (c) 2020-present Pig Fang | [T1](#t1) | analysis-reporting |
 | `typeorm` | 0.3.31 | MIT | (author) TypeORM |  | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `typescript` | 6.0.3 | Apache-2.0 | (author) Microsoft Corp. | [T78](#t78) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
-| `uglify-js` | 3.19.3 | BSD-2-Clause | Copyright 2012-2024 (c) Mihai Bazon &lt;mihai.bazon@gmail.com&gt;<br>copyright notice, this list of conditions and the following<br>copyright notice, this list of conditions and the following | [T87](#t87) | global-management |
+| `typescript` | 6.0.3 | Apache-2.0 | (author) Microsoft Corp. | [T77](#t77) | analysis-reporting, dashboard, external-integrations, file-management, gateway, global-management, policy-management, security-scanning |
+| `uglify-js` | 3.19.3 | BSD-2-Clause | Copyright 2012-2024 (c) Mihai Bazon &lt;mihai.bazon@gmail.com&gt;<br>copyright notice, this list of conditions and the following<br>copyright notice, this list of conditions and the following | [T86](#t86) | global-management |
 | `uid` | 2.0.2 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com&gt; (lukeed.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `uint8array-extras` | 1.6.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `ulid` | 3.0.2 | MIT | Copyright (c) 2017 Alizain Feerasta | [T5](#t5) | analysis-reporting, gateway, global-management, policy-management, security-scanning |
 | `undici-types` | 7.16.0 | MIT | Copyright (c) Matteo Collina and Undici contributors | [T1](#t1) | analysis-reporting |
 | `undici-types` | 7.24.6 | MIT | Copyright (c) Matteo Collina and Undici contributors | [T1](#t1) | dashboard, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `unified` | 11.0.5 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T57](#t57) | dashboard |
-| `unist-util-is` | 6.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T88](#t88) | dashboard |
+| `unified` | 11.0.5 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T56](#t56) | dashboard |
+| `unist-util-is` | 6.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T87](#t87) | dashboard |
 | `unist-util-position` | 5.0.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `unist-util-stringify-position` | 4.0.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `unist-util-visit-parents` | 6.0.2 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `unist-util-visit` | 5.1.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 | `universal-github-app-jwt` | 2.2.2 | MIT | Copyright (c) 2019 Gregor Martynus | [T19](#t19) | external-integrations |
-| `universal-user-agent` | 7.0.3 | ISC | Copyright (c) 2018-2021, Gregor Martynus (https://github.com/gr2m) | [T89](#t89) | external-integrations |
+| `universal-user-agent` | 7.0.3 | ISC | Copyright (c) 2018-2021, Gregor Martynus (https://github.com/gr2m) | [T88](#t88) | external-integrations |
 | `unpipe` | 1.0.0 | MIT | Copyright (c) 2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com&gt; | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `use-callback-ref` | 1.3.3 | MIT | Copyright (c) 2017 Anton Korzunov | [T1](#t1) | dashboard |
 | `use-sidecar` | 1.1.3 | MIT | Copyright (c) 2017 Anton Korzunov | [T1](#t1) | dashboard |
 | `use-sync-external-store` | 1.6.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | [T1](#t1) | dashboard |
-| `util-deprecate` | 1.0.2 | MIT | Copyright (c) 2014 Nathan Rajlich &lt;nathan@tootallnate.net&gt; | [T57](#t57) | dashboard, external-integrations, file-management, gateway |
+| `util-deprecate` | 1.0.2 | MIT | Copyright (c) 2014 Nathan Rajlich &lt;nathan@tootallnate.net&gt; | [T56](#t56) | dashboard, external-integrations, file-management, gateway |
 | `utrie` | 1.0.2 | MIT | Copyright (c) 2021 Niklas von Hertzen | [T15](#t15) | dashboard |
 | `uuid` | 11.1.1 | MIT | Copyright (c) 2010-2020 Robert Kieffer and other contributors | [T5](#t5) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `uuid` | 14.0.3 | MIT | Copyright (c) 2010-2020 Robert Kieffer and other contributors | [T5](#t5) | external-integrations, file-management, gateway, policy-management, security-scanning |
@@ -1254,23 +1231,23 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `validator` | 13.15.35 | MIT | Copyright (c) 2018 Chris O'Hara &lt;cohara87@gmail.com&gt; | [T15](#t15) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `vary` | 1.1.2 | MIT | Copyright (c) 2014-2017 Douglas Christopher Wilson | [T18](#t18) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `vfile-message` | 4.0.3 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
-| `vfile` | 6.0.3 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T57](#t57) | dashboard |
+| `vfile` | 6.0.3 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T56](#t56) | dashboard |
 | `victory-vendor` | 36.9.2 | MIT AND ISC | (author) Formidable |  | dashboard |
 | `void-elements` | 3.1.0 | MIT | Copyright (c) 2014 hemanth | [T18](#t18) | dashboard |
 | `web-streams-polyfill` | 3.3.3 | MIT | Copyright (c) 2024 Mattias Buelens<br>Copyright (c) 2016 Diwank Singh Tomer | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `web-vitals` | 4.2.4 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2020 Google LLC | [T90](#t90) | dashboard |
+| `web-vitals` | 4.2.4 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2020 Google LLC | [T89](#t89) | dashboard |
 | `webdriver-bidi-protocol` | 0.4.2 | Apache-2.0 | copyright notice that is included in or attached to the work<br>copyright license to reproduce, prepare Derivative Works of,<br>(c) You must retain, in the Source form of any Derivative Works<br>Copyright 2024 Google Inc. | [T3](#t3) | analysis-reporting |
-| `webidl-conversions` | 3.0.1 | BSD-2-Clause | Copyright (c) 2014, Domenic Denicola | [T91](#t91) | security-scanning |
+| `webidl-conversions` | 3.0.1 | BSD-2-Clause | Copyright (c) 2014, Domenic Denicola | [T90](#t90) | security-scanning |
 | `whatwg-url` | 5.0.0 | MIT | Copyright (c) 2015–2016 Sebastian Mayr | [T5](#t5) | security-scanning |
 | `which-typed-array` | 1.1.20 | MIT | Copyright (c) 2015 Jordan Harband | [T5](#t5) | analysis-reporting |
 | `which-typed-array` | 1.1.22 | MIT | Copyright (c) 2015 Jordan Harband | [T5](#t5) | security-scanning |
 | `which-typed-array` | 1.1.24 | MIT | Copyright (c) 2015 Jordan Harband | [T5](#t5) | external-integrations, file-management, global-management, policy-management |
-| `which` | 2.0.2 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
-| `wordwrap` | 1.0.0 | MIT | COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T65](#t65) | global-management |
+| `which` | 2.0.2 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, global-management, mcp, policy-management, security-scanning |
+| `wordwrap` | 1.0.0 | MIT | COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T64](#t64) | global-management |
 | `wrap-ansi` | 7.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `wrap-ansi` | 8.1.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (https://sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
-| `wrappy` | 1.0.2 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T28](#t28) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
-| `ws` | 8.23.1 | MIT | Copyright (c) 2011 Einar Otto Stangvik &lt;einaros@gmail.com&gt;<br>Copyright (c) 2013 Arnout Kazemier and contributors<br>Copyright (c) 2016 Luigi Pinca and contributors<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T92](#t92) | analysis-reporting, security-scanning |
+| `wrappy` | 1.0.2 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors<br>copyright notice and this permission notice appear in all copies. | [T27](#t27) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
+| `ws` | 8.23.3 | MIT | Copyright (c) 2011 Einar Otto Stangvik &lt;einaros@gmail.com&gt;<br>Copyright (c) 2013 Arnout Kazemier and contributors<br>Copyright (c) 2016 Luigi Pinca and contributors<br>COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER | [T91](#t91) | analysis-reporting, security-scanning |
 | `xtend` | 4.0.2 | MIT | Copyright (c) 2012-2014 Raynos. | [T5](#t5) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `y18n` | 5.0.8 | ISC | Copyright (c) 2015, Contributors | [T13](#t13) | analysis-reporting, external-integrations, file-management, gateway, global-management, mcp, policy-management, security-scanning |
 | `yaml` | 2.8.4 | ISC | Copyright Eemeli Aro &lt;eemeli@gmail.com&gt; | [T13](#t13) | analysis-reporting, mcp |
@@ -1282,7 +1259,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 | `yauzl` | 3.4.0 | MIT | Copyright (c) 2014 Josh Wolfe | [T5](#t5) | external-integrations, file-management |
 | `yn` | 3.1.1 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com&gt; (sindresorhus.com) | [T1](#t1) | analysis-reporting, external-integrations, file-management, global-management, policy-management, security-scanning |
 | `zip-stream` | 6.0.1 | MIT | Copyright (c) 2014 Chris Talkington, contributors. | [T15](#t15) | external-integrations, file-management |
-| `zod-to-json-schema` | 3.25.2 | ISC | Copyright (c) 2020, Stefan Terdell<br>copyright notice and this permission notice appear in all copies. | [T26](#t26) | mcp |
+| `zod-to-json-schema` | 3.25.2 | ISC | Copyright (c) 2020, Stefan Terdell<br>copyright notice and this permission notice appear in all copies. | [T25](#t25) | mcp |
 | `zod` | 4.6.7 | MIT | Copyright (c) 2025 Colin McDonnell | [T1](#t1) | analysis-reporting, mcp |
 | `zwitch` | 2.0.4 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com&gt; | [T18](#t18) | dashboard |
 
@@ -1290,7 +1267,7 @@ A package that ships a NOTICE file has it reproduced in section 2.
 
 Reproduced verbatim from each package that ships one.
 
-### @playwright/test@1.66.0
+### @playwright/test@1.66.1
 
 ```text
 Playwright
@@ -1571,7 +1548,7 @@ https://github.com/DataDog/import-in-the-middle repository:
     limitations under the License.
 ```
 
-### playwright-core@1.66.0
+### playwright-core@1.66.1
 
 ```text
 Playwright
@@ -1581,7 +1558,7 @@ This software contains code derived from the Puppeteer project (https://github.c
 available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).
 ```
 
-### playwright@1.66.0
+### playwright@1.66.1
 
 ```text
 Playwright
@@ -1626,15 +1603,15 @@ Each image also contains the Alpine packages listed below, under their own licen
 
 | Image | Base image | Packages added by its Dockerfile |
 |---|---|---|
-| analysis-reporting | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl`, `chromium`, `nss`, `freetype`, `harfbuzz`, `ttf-freefont`, `font-noto-emoji`, `git` |
+| analysis-reporting | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl`, `chromium`, `nss`, `freetype`, `harfbuzz`, `ttf-freefont`, `font-noto-emoji`, `git` |
 | dashboard | `nginx:1.31.10-alpine3.24` | (none) |
-| external-integrations | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl`, `git`, `tini` |
-| file-management | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl` |
-| gateway | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl` |
-| global-management | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl` |
-| mcp | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl` |
-| policy-management | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl` |
-| security-scanning | `node:26.15.0-alpine3.24` | `ca-certificates`, `openssl` |
+| external-integrations | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl`, `git`, `tini` |
+| file-management | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl` |
+| gateway | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl` |
+| global-management | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl` |
+| mcp | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl` |
+| policy-management | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl` |
+| security-scanning | `node:26.15.1-alpine3.24` | `ca-certificates`, `openssl` |
 
 | Requested name | Installed package | Licence |
 |---|---|---|
@@ -1681,7 +1658,7 @@ Each image also contains the Alpine packages listed below, under their own licen
 | `chromium` | 158.0.8127.107-r0 | chromium | BSD-3-Clause | analysis-reporting |
 | `cjson` | 1.7.19-r1 | cjson | MIT | analysis-reporting |
 | `crc32c` | 1.1.2-r3 | crc32c | BSD-3-Clause | analysis-reporting |
-| `cups-libs` | 2.4.19-r1 | cups | Apache-2.0 | analysis-reporting |
+| `cups-libs` | 2.4.21-r0 | cups | Apache-2.0 | analysis-reporting |
 | `curl` | 8.23.0-r0 | curl | curl | dashboard |
 | `dbus-libs` | 1.16.6-r0 | dbus | AFL-2.1 OR GPL-2.0-or-later | analysis-reporting |
 | `directfb` | 1.7.7-r8 | directfb | LGPL-2.0-or-later | analysis-reporting |
@@ -1907,7 +1884,7 @@ Each image also contains the Alpine packages listed below, under their own licen
 | `spandsp` | 0.0.6-r5 | spandsp | LGPL-2.1-only | analysis-reporting |
 | `speexdsp` | 1.2.1-r2 | speexdsp | BSD-3-Clause | analysis-reporting |
 | `spirv-tools` | 1.4.341.0-r0 | spirv-tools | Apache-2.0 | analysis-reporting |
-| `sqlite-libs` | 3.54.1-r0 | sqlite | blessing | analysis-reporting |
+| `sqlite-libs` | 3.54.1-r1 | sqlite | blessing | analysis-reporting |
 | `ssl_client` | 1.37.0-r31 | busybox | GPL-2.0-only | all |
 | `tdb-libs` | 1.4.15-r1 | tdb | LGPL-3.0-or-later | analysis-reporting |
 | `tiff` | 4.7.2-r0 | tiff | libtiff | analysis-reporting, dashboard |
@@ -1940,7 +1917,7 @@ Each image also contains the Alpine packages listed below, under their own licen
 Each text below is reproduced from the packages that ship it, with their copyright lines set apart in section 1.
 A package with no text here ships no licence file; its licence is the SPDX identifier in section 1 (https://spdx.org/licenses/).
 
-### <a id="t1"></a>T1: MIT (305 packages)
+### <a id="t1"></a>T1: MIT (290 packages)
 
 ```text
 MIT License
@@ -2153,7 +2130,7 @@ Apache License
    limitations under the License.
 ```
 
-### <a id="t3"></a>T3: (MPL-2.0 OR Apache-2.0), Apache-2.0, ISC, MIT (213 packages)
+### <a id="t3"></a>T3: (MPL-2.0 OR Apache-2.0), Apache-2.0, ISC, MIT (216 packages)
 
 ```text
 Apache License
@@ -2530,7 +2507,7 @@ Apache License
       of your accepting any such warranty or additional liability.
 ```
 
-### <a id="t5"></a>T5: MIT (152 packages)
+### <a id="t5"></a>T5: MIT (151 packages)
 
 ```text
 The MIT License (MIT)
@@ -2895,7 +2872,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS AND CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS OFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t13"></a>T13: ISC (19 packages)
+### <a id="t13"></a>T13: ISC (21 packages)
 
 ```text
 Permission to use, copy, modify, and/or distribute this software
@@ -2971,7 +2948,7 @@ will be liable to anyone for any damages related to this
 software or this license, under any kind of legal claim.***
 ```
 
-### <a id="t15"></a>T15: MIT (70 packages)
+### <a id="t15"></a>T15: MIT (68 packages)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -2993,7 +2970,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t16"></a>T16: MIT (55 packages)
+### <a id="t16"></a>T16: MIT (48 packages)
 
 ```text
 MIT License
@@ -3367,33 +3344,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t24"></a>T24: MIT (1 package)
-
-```text
-TypeBox: JSON Schema Type Builder with Static Type Resolution for TypeScript
-
-The MIT License (MIT)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-```
-
-### <a id="t25"></a>T25: MIT (2 packages)
+### <a id="t24"></a>T24: MIT (2 packages)
 
 ```text
 All rights reserved.
@@ -3411,7 +3362,7 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t26"></a>T26: ISC (8 packages)
+### <a id="t25"></a>T25: ISC (8 packages)
 
 ```text
 ISC License
@@ -3428,7 +3379,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t27"></a>T27: Apache-2.0 (1 package)
+### <a id="t26"></a>T26: Apache-2.0 (1 package)
 
 ```text
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -3442,7 +3393,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### <a id="t28"></a>T28: ISC (19 packages)
+### <a id="t27"></a>T27: ISC (18 packages)
 
 ```text
 The ISC License
@@ -3459,7 +3410,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t29"></a>T29: Python-2.0 (1 package)
+### <a id="t28"></a>T28: Python-2.0 (1 package)
 
 ```text
 A. HISTORY OF THE SOFTWARE
@@ -3713,7 +3664,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t30"></a>T30: PSF-2.0 (1 package)
+### <a id="t29"></a>T29: PSF-2.0 (1 package)
 
 ```text
 PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
@@ -3765,7 +3716,7 @@ agrees to be bound by the terms and conditions of this License
 Agreement.
 ```
 
-### <a id="t31"></a>T31: MIT (2 packages)
+### <a id="t30"></a>T30: MIT (2 packages)
 
 ```text
 # Copyright (c) 2014-present Matt Zabriskie & Collaborators
@@ -3777,7 +3728,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t32"></a>T32: MIT (1 package)
+### <a id="t31"></a>T31: MIT (1 package)
 
 ```text
 (MIT)
@@ -3801,7 +3752,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t33"></a>T33: MIT (1 package)
+### <a id="t32"></a>T32: MIT (1 package)
 
 ```text
 (MIT)
@@ -3829,7 +3780,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t34"></a>T34: MIT (1 package)
+### <a id="t33"></a>T33: MIT (1 package)
 
 ```text
 The MIT License (MIT)
@@ -3857,7 +3808,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t35"></a>T35: MIT (21 packages)
+### <a id="t34"></a>T34: MIT (20 packages)
 
 ```text
 The MIT License (MIT)
@@ -3879,7 +3830,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t36"></a>T36: MIT (1 package)
+### <a id="t35"></a>T35: MIT (1 package)
 
 ```text
 All rights reserved.
@@ -3921,7 +3872,7 @@ programs and associated documentation files created by the
 Original Author, when distributed with the Software.
 ```
 
-### <a id="t37"></a>T37: MIT (1 package)
+### <a id="t36"></a>T36: MIT (1 package)
 
 ```text
 MIT License
@@ -3947,7 +3898,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t38"></a>T38: BSD-3-Clause (1 package)
+### <a id="t37"></a>T37: BSD-3-Clause (1 package)
 
 ```text
 All rights reserved.
@@ -3963,7 +3914,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t39"></a>T39: MIT (4 packages)
+### <a id="t38"></a>T38: MIT (4 packages)
 
 ```text
 The MIT License (MIT)
@@ -3987,7 +3938,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### <a id="t40"></a>T40: MIT (5 packages)
+### <a id="t39"></a>T39: MIT (5 packages)
 
 ```text
 MIT License
@@ -4000,7 +3951,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t41"></a>T41: Apache-2.0 (1 package)
+### <a id="t40"></a>T40: Apache-2.0 (1 package)
 
 ```text
 Apache License
@@ -4190,7 +4141,7 @@ Apache License
    limitations under the License.
 ```
 
-### <a id="t42"></a>T42: Apache-2.0 (2 packages)
+### <a id="t41"></a>T41: Apache-2.0 (2 packages)
 
 ```text
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -4206,7 +4157,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### <a id="t43"></a>T43: MIT (1 package)
+### <a id="t42"></a>T42: MIT (1 package)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -4216,7 +4167,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t44"></a>T44: MIT (1 package)
+### <a id="t43"></a>T43: MIT (1 package)
 
 ```text
 MIT License
@@ -4244,7 +4195,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t45"></a>T45: BSD-3-Clause (1 package)
+### <a id="t44"></a>T44: BSD-3-Clause (1 package)
 
 ```text
 All rights reserved.
@@ -4275,7 +4226,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t46"></a>T46: MIT (1 package)
+### <a id="t45"></a>T45: MIT (1 package)
 
 ```text
 The MIT Expat Licence.
@@ -4300,7 +4251,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t47"></a>T47: MIT (1 package)
+### <a id="t46"></a>T46: MIT (1 package)
 
 ```text
 # MIT License
@@ -4325,7 +4276,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t48"></a>T48: BSD-3-Clause (1 package)
+### <a id="t47"></a>T47: BSD-3-Clause (1 package)
 
 ```text
 // Copyright 2014 The Chromium Authors. All rights reserved.
@@ -4357,7 +4308,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t49"></a>T49: Apache-2.0 (1 package)
+### <a id="t48"></a>T48: Apache-2.0 (1 package)
 
 ```text
 ## License
@@ -4376,7 +4327,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### <a id="t50"></a>T50: BSD-3-Clause (1 package)
+### <a id="t49"></a>T49: BSD-3-Clause (1 package)
 
 ```text
 Software License Agreement (BSD License)
@@ -4408,7 +4359,7 @@ IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISI
 OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t51"></a>T51: BSD-2-Clause (4 packages)
+### <a id="t50"></a>T50: BSD-2-Clause (4 packages)
 
 ```text
 All rights reserved.
@@ -4435,7 +4386,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t52"></a>T52: MIT (1 package)
+### <a id="t51"></a>T51: MIT (1 package)
 
 ```text
 MIT
@@ -4460,7 +4411,7 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t53"></a>T53: BSD-3-Clause (1 package)
+### <a id="t52"></a>T52: BSD-3-Clause (1 package)
 
 ```text
 All rights reserved.
@@ -4493,7 +4444,7 @@ The complete list of contributors can be found at:
 - https://github.com/garycourt/uri-js/graphs/contributors
 ```
 
-### <a id="t54"></a>T54: ISC (4 packages)
+### <a id="t53"></a>T53: ISC (4 packages)
 
 ```text
 Permission to use, copy, modify, and/or distribute this software for any
@@ -4508,7 +4459,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t55"></a>T55: ISC (1 package)
+### <a id="t54"></a>T54: ISC (1 package)
 
 ```text
 ISC License (ISC)
@@ -4518,7 +4469,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t56"></a>T56: BlueOak-1.0.0 (2 packages)
+### <a id="t55"></a>T55: BlueOak-1.0.0 (2 packages)
 
 ```text
 All packages under `src/` are licensed according to the terms in
@@ -4585,7 +4536,7 @@ will be liable to anyone for any damages related to this
 software or this license, under any kind of legal claim.***
 ```
 
-### <a id="t57"></a>T57: (MIT AND Zlib), MIT (11 packages)
+### <a id="t56"></a>T56: (MIT AND Zlib), MIT (11 packages)
 
 ```text
 (The MIT License)
@@ -4609,7 +4560,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### <a id="t58"></a>T58: BSD-3-Clause (3 packages)
+### <a id="t57"></a>T57: BSD-3-Clause (3 packages)
 
 ```text
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
@@ -4623,7 +4574,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t59"></a>T59: BlueOak-1.0.0 (2 packages)
+### <a id="t58"></a>T58: BlueOak-1.0.0 (2 packages)
 
 ```text
 # Blue Oak Model License
@@ -4682,7 +4633,7 @@ will be liable to anyone for any damages related to this
 software or this license, under any kind of legal claim._**
 ```
 
-### <a id="t60"></a>T60: BSD-2-Clause (1 package)
+### <a id="t59"></a>T59: BSD-2-Clause (1 package)
 
 ```text
 BSD 2-Clause License
@@ -4744,7 +4695,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t61"></a>T61: MIT (1 package)
+### <a id="t60"></a>T60: MIT (1 package)
 
 ```text
 MIT License
@@ -4770,7 +4721,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t62"></a>T62: BSD-3-Clause (1 package)
+### <a id="t61"></a>T61: BSD-3-Clause (2 packages)
 
 ```text
 All rights reserved.
@@ -4804,7 +4755,7 @@ The complete list of contributors can be found at:
 - https://github.com/fastify/light-my-request/graphs/contributors
 ```
 
-### <a id="t63"></a>T63: MIT (8 packages)
+### <a id="t62"></a>T62: MIT (8 packages)
 
 ```text
 Based on Underscore.js, copyright Jeremy Ashkenas,
@@ -4853,7 +4804,7 @@ licenses; we recommend you read them, as their terms may differ from the
 terms above.
 ```
 
-### <a id="t64"></a>T64: MIT (3 packages)
+### <a id="t63"></a>T63: MIT (3 packages)
 
 ```text
 Based on Underscore.js, copyright 2009-2016 Jeremy Ashkenas,
@@ -4879,7 +4830,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t65"></a>T65: MIT (2 packages)
+### <a id="t64"></a>T64: MIT (2 packages)
 
 ```text
 This software is released under the MIT license:
@@ -4901,7 +4852,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t66"></a>T66: MIT (1 package)
+### <a id="t65"></a>T65: MIT (1 package)
 
 ```text
 MIT License
@@ -4927,7 +4878,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t67"></a>T67: Apache-2.0 (2 packages)
+### <a id="t66"></a>T66: Apache-2.0 (2 packages)
 
 ```text
 Apache License
@@ -5105,7 +5056,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 ```
 
-### <a id="t68"></a>T68: MIT-0 (1 package)
+### <a id="t67"></a>T67: MIT-0 (1 package)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -5124,7 +5075,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t69"></a>T69: MIT (1 package)
+### <a id="t68"></a>T68: MIT (1 package)
 
 ```text
 The MIT License (Expat)
@@ -5150,7 +5101,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### <a id="t70"></a>T70: ISC (1 package)
+### <a id="t69"></a>T69: ISC (1 package)
 
 ```text
 Permission to use, copy, modify, and/or distribute this software for any
@@ -5165,7 +5116,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t71"></a>T71: MIT (1 package)
+### <a id="t70"></a>T70: MIT (1 package)
 
 ```text
 # Copyright (c) 2015 Calvin Metcalf
@@ -5189,7 +5140,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.**
 ```
 
-### <a id="t72"></a>T72: BSD-3-Clause (2 packages)
+### <a id="t71"></a>T71: BSD-3-Clause (2 packages)
 
 ```text
 This license applies to all parts of protobuf.js except those files
@@ -5231,7 +5182,7 @@ standalone and requires a support library to be linked with it. This
 support library is itself covered by the above license.
 ```
 
-### <a id="t73"></a>T73: MIT (1 package)
+### <a id="t72"></a>T72: MIT (1 package)
 
 ```text
 The MIT License
@@ -5253,7 +5204,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t74"></a>T74: BSD-3-Clause (3 packages)
+### <a id="t73"></a>T73: BSD-3-Clause (2 packages)
 
 ```text
 BSD 3-Clause License
@@ -5286,7 +5237,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t75"></a>T75: MIT (1 package)
+### <a id="t74"></a>T74: MIT (1 package)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -5393,7 +5344,7 @@ Icons8 Line Awesome - https://icons8.com/line-awesome
 License: MIT https://github.com/icons8/line-awesome/blob/master/LICENSE.md
 ```
 
-### <a id="t76"></a>T76: BSD-3-Clause (1 package)
+### <a id="t75"></a>T75: BSD-3-Clause (1 package)
 
 ```text
 BSD 3-Clause License
@@ -5427,7 +5378,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t77"></a>T77: MIT (6 packages)
+### <a id="t76"></a>T76: MIT (6 packages)
 
 ```text
 Node.js is licensed for use as follows:
@@ -5477,7 +5428,7 @@ IN THE SOFTWARE.
 """
 ```
 
-### <a id="t78"></a>T78: Apache-2.0 (2 packages)
+### <a id="t77"></a>T77: Apache-2.0 (2 packages)
 
 ```text
 Apache License
@@ -5537,7 +5488,7 @@ If the Work includes a "NOTICE" text file as part of its distribution, then any 
 END OF TERMS AND CONDITIONS
 ```
 
-### <a id="t79"></a>T79: MIT OR SEE LICENSE IN FEEL-FREE.md (1 package)
+### <a id="t78"></a>T78: MIT OR SEE LICENSE IN FEEL-FREE.md (1 package)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining
@@ -5565,7 +5516,7 @@ Exemptions
 Please either apply this, the MIT license, or the license in './FEEL-FREE.md'
 ```
 
-### <a id="t80"></a>T80: BSD-3-Clause (1 package)
+### <a id="t79"></a>T79: BSD-3-Clause (1 package)
 
 ```text
 All rights reserved.
@@ -5587,7 +5538,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t81"></a>T81: BSD-3-Clause (1 package)
+### <a id="t80"></a>T80: BSD-3-Clause (1 package)
 
 ```text
 All rights reserved.
@@ -5607,7 +5558,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t82"></a>T82: (MIT AND BSD-3-Clause) (1 package)
+### <a id="t81"></a>T81: (MIT AND BSD-3-Clause) (1 package)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -5656,7 +5607,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t83"></a>T83: ISC (1 package)
+### <a id="t82"></a>T82: ISC (1 package)
 
 ```text
 The ISC License
@@ -5675,7 +5626,7 @@ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t84"></a>T84: BSD-3-Clause (2 packages)
+### <a id="t83"></a>T83: BSD-3-Clause (2 packages)
 
 ```text
 All rights reserved.
@@ -5706,7 +5657,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t85"></a>T85: MIT (1 package)
+### <a id="t84"></a>T84: MIT (1 package)
 
 ```text
 # The MIT License (MIT)
@@ -5720,7 +5671,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t86"></a>T86: 0BSD (2 packages)
+### <a id="t85"></a>T85: 0BSD (2 packages)
 
 ```text
 Permission to use, copy, modify, and/or distribute this software for any
@@ -5735,7 +5686,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t87"></a>T87: BSD-2-Clause (1 package)
+### <a id="t86"></a>T86: BSD-2-Clause (1 package)
 
 ```text
 UglifyJS is released under the BSD license:
@@ -5765,7 +5716,7 @@ THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 SUCH DAMAGE.
 ```
 
-### <a id="t88"></a>T88: MIT (1 package)
+### <a id="t87"></a>T87: MIT (1 package)
 
 ```text
 (The MIT license)
@@ -5790,7 +5741,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### <a id="t89"></a>T89: ISC (1 package)
+### <a id="t88"></a>T88: ISC (1 package)
 
 ```text
 # [ISC License](https://spdx.org/licenses/ISC)
@@ -5800,7 +5751,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### <a id="t90"></a>T90: Apache-2.0 (1 package)
+### <a id="t89"></a>T89: Apache-2.0 (1 package)
 
 ```text
 Apache License
@@ -6001,7 +5952,7 @@ Apache License
    limitations under the License.
 ```
 
-### <a id="t91"></a>T91: BSD-2-Clause (1 package)
+### <a id="t90"></a>T90: BSD-2-Clause (1 package)
 
 ```text
 # The BSD 2-Clause License
@@ -6017,7 +5968,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### <a id="t92"></a>T92: MIT (1 package)
+### <a id="t91"></a>T91: MIT (1 package)
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy of

@@ -395,8 +395,10 @@ describe('communityAuthClient', () => {
     const tabB = await loadTab();
     // The same user in both tabs (a broadcast of another user reloads the tab instead).
     tabB.adoptToken(jwtAt(Date.now() - 5_000, 900, 'a'), 600);
-    tabA.adoptToken(jwt(900, 'a'));
-    expect(tabB.store.getState().auth.accessToken).toBe(jwt(900, 'a'));
+    // One token, built once: two jwt() calls on either side of a second differ in iat.
+    const token = jwt(900, 'a');
+    tabA.adoptToken(token);
+    expect(tabB.store.getState().auth.accessToken).toBe(token);
     tabA.communityAuthClient.forgetSession?.();
     expect(tabA.store.getState().auth.accessToken).toBeNull();
     expect(tabB.store.getState().auth.accessToken).toBeNull();
@@ -465,8 +467,9 @@ describe('communityAuthClient', () => {
       const tabA = await loadTab();
       const tabB = await loadTab();
       tabA.communityAuthClient.forgetSession?.();
-      tabB.adoptToken(jwt(20, 'x'));
-      expect(tabA.store.getState().auth.accessToken).toBe(jwt(20, 'x'));
+      const token = jwt(20, 'x');
+      tabB.adoptToken(token);
+      expect(tabA.store.getState().auth.accessToken).toBe(token);
       posted.length = 0;
       const pending = tabB.refreshNow();
       await vi.waitFor(() => expect(held.answer).not.toBeNull());
@@ -534,18 +537,20 @@ describe('communityAuthClient', () => {
   describe('a broadcast token of another user', () => {
     it('reloads the page instead of holding it', async () => {
       const tab = await loadTab();
-      tab.adoptToken(jwt(900, 'b'));
+      const held = jwt(900, 'b');
+      tab.adoptToken(held);
       peerBroadcasts({ type: 'token', accessToken: jwt(900, 'c'), expiresIn: 900, sentAt: Date.now() });
       expect(tab.nav.reload).toHaveBeenCalledTimes(1);
-      expect(tab.store.getState().auth.accessToken).toBe(jwt(900, 'b'));
+      expect(tab.store.getState().auth.accessToken).toBe(held);
     });
 
     it('a tab holding no token adopts it', async () => {
       const tab = await loadTab();
       tab.communityAuthClient.forgetSession?.();
-      peerBroadcasts({ type: 'token', accessToken: jwt(900, 'c'), expiresIn: 900, sentAt: Date.now() });
+      const broadcast = jwt(900, 'c');
+      peerBroadcasts({ type: 'token', accessToken: broadcast, expiresIn: 900, sentAt: Date.now() });
       expect(tab.nav.reload).not.toHaveBeenCalled();
-      expect(tab.store.getState().auth.accessToken).toBe(jwt(900, 'c'));
+      expect(tab.store.getState().auth.accessToken).toBe(broadcast);
     });
   });
 
