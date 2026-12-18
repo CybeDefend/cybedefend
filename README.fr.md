@@ -280,7 +280,7 @@ Il vous faut une instance que vos runners peuvent joindre, un projet, et le jeto
 <br>
 
 ```yaml
-- uses: CybeDefend/cybedefend-scanners@v1.1.0
+- uses: CybeDefend/cybedefend-scanners@v1.2.0
   with:
     scanner: opengrep
     api-url: ${{ vars.CYBEDEFEND_API_URL }}
@@ -297,7 +297,7 @@ Il vous faut une instance que vos runners peuvent joindre, un projet, et le jeto
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.1.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
+  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.2.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
 
 sast:
   extends: .cybedefend-sast

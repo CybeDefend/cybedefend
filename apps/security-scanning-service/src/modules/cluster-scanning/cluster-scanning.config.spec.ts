@@ -78,7 +78,7 @@ describe('readClusterScanningConfig', () => {
         kubeconfigFile: '/run/k',
         namespace: 'scans',
         imageRegistry: 'ghcr.io/cybedefend',
-        imageTag: '1.1.0',
+        imageTag: DEFAULT_SCANNER_IMAGE_TAG,
         maxConcurrent: 2,
         maxConcurrentPerOrganization: 2,
         keepPods: false,
@@ -90,24 +90,26 @@ describe('readClusterScanningConfig', () => {
         resources: expect.objectContaining({
           opengrep: {
             cpuRequest: '500m',
-            cpuLimit: '1',
-            memoryRequest: '1Gi',
-            memoryLimit: '2Gi',
+            cpuLimit: '2',
+            memoryRequest: '2Gi',
+            memoryLimit: '8Gi',
           },
         }),
       }),
     );
-    expect(DEFAULT_SCANNER_IMAGE_TAG).toBe('1.1.0');
+    expect(DEFAULT_SCANNER_IMAGE_TAG).toBe('1.2.0');
     expect(CLUSTER_SCANNING_CONFIG).toBe('CLUSTER_SCANNING_CONFIG');
   });
 
   it('gives every adapter its catalogue requests and limits by default', () => {
     expect(readClusterScanningConfig(BOTH).resources).toEqual({
+      // Opengrep follows values across files only with 4 GB or more (the
+      // image reads its cgroup limit): 8Gi leaves room for a large repository.
       opengrep: {
         cpuRequest: '500m',
-        cpuLimit: '1',
-        memoryRequest: '1Gi',
-        memoryLimit: '2Gi',
+        cpuLimit: '2',
+        memoryRequest: '2Gi',
+        memoryLimit: '8Gi',
       },
       zizmor: {
         cpuRequest: '100m',
@@ -285,7 +287,7 @@ describe('readClusterScanningConfig', () => {
       memoryRequest: '1Gi',
       memoryLimit: '2Gi',
     });
-    expect(cfg.resources.opengrep.memoryLimit).toBe('2Gi');
+    expect(cfg.resources.opengrep.memoryLimit).toBe('8Gi');
   });
 
   it('refuses an unknown adapter, naming it', () => {

@@ -489,12 +489,20 @@ async function main(argv) {
 
   // In auto mode, a registry image that cannot be had is replaced by the same
   // tool's line of the fallback registry.
+  const firstWord = (command) => command.trim().split(/\s+/)[0];
+
+  // Without Docker, an image's line runs from its program only when that
+  // program is installed: the CybeDefend images run cybedefend-scanner, seldom
+  // installed, so the tool's fallback line (its own binary) runs instead.
   const resolveTool = (t) => {
     const same = { image: t.image, command: t.command, fallbackNote: '' };
     if (t.image === '-' || t.image.startsWith('uvx:')) return same;
-    if (!(mode === 'auto' && dockerOk)) return same;
-    if (imageReady(t.image)) return same;
     const f = fallbackTools.find((x) => x.name === t.name);
+    if (!(mode === 'auto' && dockerOk)) {
+      if (mode === 'docker' || !f || which(firstWord(t.command))) return same;
+      return { image: f.image, command: f.command, fallbackNote: `${t.image} cannot run without Docker` };
+    }
+    if (imageReady(t.image)) return same;
     if (!f) return same;
     const image = f.image !== '-' && !imageReady(f.image) ? '-' : f.image;
     return { image, command: f.command, fallbackNote: `${t.image} not available` };
@@ -515,7 +523,6 @@ async function main(argv) {
     return which(bin) ? 'local' : 'none';
   };
 
-  const firstWord = (command) => command.trim().split(/\s+/)[0];
   let fallbacks = 0;
 
   if (plan) {
@@ -771,8 +778,10 @@ async function main(argv) {
       }
       rmSync(log, { force: true });
       if (!docker && WIN && file.endsWith('.sarif')) slashUris(file);
-      // Opengrep names its rules after the path of its --config: the same ids as
-      // the CybeDefend image, whatever the machine (cybedefend.mjs strip-rule-prefix).
+      // Opengrep run from its own binary (the fallback registry) names its rules
+      // after the path of its --config: the same ids as the CybeDefend image,
+      // whatever the machine (cybedefend.mjs strip-rule-prefix). Through the
+      // image, cybedefend-scanner has already written them that way.
       if (bin === 'opengrep') {
         // The prefix is the --config the command gave (the image's own rules
         // folder for the CybeDefend image, the fetched rules otherwise).

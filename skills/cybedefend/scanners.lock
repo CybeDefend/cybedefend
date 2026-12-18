@@ -32,13 +32,23 @@
 # cicd: the dashboard keeps each tool's findings apart (finalization per tool
 # and per type, analysis-reporting-service, results-import.processor.ts).
 #
-# Core versions: Opengrep 1.33.1, Trivy 0.76.2, Gitleaks 8.30.1, zizmor 1.32.0
+# Core versions: Opengrep 2.2.0, Trivy 0.76.2, Gitleaks 8.30.1, zizmor 1.32.0
 # (the versions of the CybeDefend scanner images). The
-# tag 1.1.0 is the default of CYBEDEFEND_SCANNER_IMAGE_TAG in the Community
+# tag 1.2.0 is the default of CYBEDEFEND_SCANNER_IMAGE_TAG in the Community
 # Edition, so a local scan runs the same tools as a cluster scan.
-# The core commands call each tool's own binary in the CybeDefend images, with
-# the entrypoint replaced (scan.mjs); Opengrep reads the rules bundled in its
-# image, /opt/cybedefend-scanners/rules/opengrep.
+# Opengrep, Trivy config and zizmor run through the image's own program,
+# cybedefend-scanner, as a cluster scan does: it chooses Opengrep's cross-file
+# analysis from the memory Docker gives (4 GB or more; OPENGREP_INTERFILE in
+# the image's documentation), runs the rules again one file at a time when
+# that analysis runs out of memory or time, and writes a SARIF with paths
+# relative to the repository and rule ids without the rules folder. A newer
+# image brings its own improvements without a change here.
+# The other core commands call the tool's own binary in its image, with the
+# entrypoint replaced (scan.mjs): Gitleaks, because the program drops the
+# snippets of secret findings that the masking step reads; Trivy fs, because
+# the program keeps Trivy's database in the container, where every run would
+# download it again instead of reading {cache}; Trivy image, because it reads
+# the image to scan through the Docker socket.
 #
 # Deep and context versions, read at the source: Bandit 1.9.4
 # (PyPI), gosec 2.30.0 (Go proxy; its newest image on Docker Hub is 2.24.6),
@@ -47,13 +57,13 @@
 # (Go proxy). Commands checked with the binaries on test repositories.
 
 # ─── core ────────────────────────────────────────────────────────────────────
-opengrep|sast|core|always|none|ghcr.io/cybedefend/cybedefend-scanners/opengrep:1.1.0|opengrep scan --config /opt/cybedefend-scanners/rules/opengrep --sarif --output {out}/opengrep.sarif --quiet {src}
-trivy-fs|sca|core|always|bridge|ghcr.io/cybedefend/cybedefend-scanners/trivy-fs:1.1.0|trivy fs --scanners vuln --cache-dir {cache}/trivy --format sarif --output {out}/trivy-fs.sarif --quiet {src}
-trivy-fs-sbom|sbom|core|always|bridge|ghcr.io/cybedefend/cybedefend-scanners/trivy-fs:1.1.0|trivy fs --cache-dir {cache}/trivy --format cyclonedx --output {out}/trivy-fs-sbom.cdx.json --quiet {src}
-trivy-config|iac|core|always|none|ghcr.io/cybedefend/cybedefend-scanners/trivy-config:1.1.0|trivy config --cache-dir {cache}/trivy --skip-check-update --format sarif --output {out}/trivy-config.sarif --quiet {src}
-gitleaks|secret|core|always|none|ghcr.io/cybedefend/cybedefend-scanners/gitleaks:1.1.0|gitleaks dir {src} --redact --no-banner --exit-code 0 --report-format sarif --report-path {out}/gitleaks.sarif
-zizmor|cicd|core|dir:.github/workflows|none|ghcr.io/cybedefend/cybedefend-scanners/zizmor:1.1.0|zizmor --offline --no-exit-codes --format sarif {src} -
-trivy-image|container|core|image|bridge|ghcr.io/cybedefend/cybedefend-scanners/trivy-image:1.1.0|trivy image --cache-dir {cache}/trivy --format sarif --quiet {image} -
+opengrep|sast|core|always|none|ghcr.io/cybedefend/cybedefend-scanners/opengrep:1.2.0|cybedefend-scanner run opengrep --source {src} --out {out}/opengrep.sarif
+trivy-fs|sca|core|always|bridge|ghcr.io/cybedefend/cybedefend-scanners/trivy-fs:1.2.0|trivy fs --scanners vuln --cache-dir {cache}/trivy --format sarif --output {out}/trivy-fs.sarif --quiet {src}
+trivy-fs-sbom|sbom|core|always|bridge|ghcr.io/cybedefend/cybedefend-scanners/trivy-fs:1.2.0|trivy fs --cache-dir {cache}/trivy --format cyclonedx --output {out}/trivy-fs-sbom.cdx.json --quiet {src}
+trivy-config|iac|core|always|none|ghcr.io/cybedefend/cybedefend-scanners/trivy-config:1.2.0|cybedefend-scanner run trivy-config --source {src} --out {out}/trivy-config.sarif
+gitleaks|secret|core|always|none|ghcr.io/cybedefend/cybedefend-scanners/gitleaks:1.2.0|gitleaks dir {src} --redact --no-banner --exit-code 0 --report-format sarif --report-path {out}/gitleaks.sarif
+zizmor|cicd|core|dir:.github/workflows|none|ghcr.io/cybedefend/cybedefend-scanners/zizmor:1.2.0|cybedefend-scanner run zizmor --source {src} --out {out}/zizmor.sarif
+trivy-image|container|core|image|bridge|ghcr.io/cybedefend/cybedefend-scanners/trivy-image:1.2.0|trivy image --cache-dir {cache}/trivy --format sarif --quiet {image} -
 
 # ─── deep: by stack ──────────────────────────────────────────────────────────
 # Python. B101 (assert) is left out: it fires on every test file. Bandit writes

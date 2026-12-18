@@ -17,7 +17,7 @@ import { FactoryProvider } from '@nestjs/common';
  */
 
 /** The cybedefend-scanners image tag this platform release is compatible with. */
-export const DEFAULT_SCANNER_IMAGE_TAG = '1.1.0';
+export const DEFAULT_SCANNER_IMAGE_TAG = '1.2.0';
 export const DEFAULT_SCANNER_IMAGE_REGISTRY = 'ghcr.io/cybedefend';
 export const DEFAULT_SCANNER_MAX_CONCURRENT = 2;
 
@@ -142,13 +142,24 @@ export const SCANNER_TRIVY_DB_REPOSITORY_PATTERN = new RegExp(
 /** A Kubernetes quantity as accepted here: 500m, 1, 0.5, 512Mi, 2Gi. */
 export const SCANNER_QUANTITY_PATTERN = /^[0-9]+(\.[0-9]+)?(m|Ki|Mi|Gi)?$/;
 
-/** The catalogue's requests and limits. */
+/**
+ * The catalogue's requests and limits.
+ *
+ * Opengrep follows values across files only when its container has 4 GB of
+ * memory or more (the image reads its cgroup limit and otherwise runs the
+ * rules one file at a time). Measured needs: 1.5 to 4.5 GB on repositories of
+ * a few thousand files, 10 to 15 GB on a large TypeScript monorepo; under
+ * 2 GB even the file-by-file run can be killed. 8Gi lets most repositories
+ * use the cross-file analysis, and the scanner falls back to file by file
+ * when that analysis runs out of memory or time. 2 CPUs because it is 4 to
+ * 10 times longer than a file-by-file run.
+ */
 const DEFAULT_RESOURCES: Record<ScannerAdapter, ScannerResources> = {
   opengrep: {
     cpuRequest: '500m',
-    cpuLimit: '1',
-    memoryRequest: '1Gi',
-    memoryLimit: '2Gi',
+    cpuLimit: '2',
+    memoryRequest: '2Gi',
+    memoryLimit: '8Gi',
   },
   zizmor: {
     cpuRequest: '100m',

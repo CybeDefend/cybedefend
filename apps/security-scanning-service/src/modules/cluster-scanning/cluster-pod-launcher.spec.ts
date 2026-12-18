@@ -12,6 +12,7 @@ import type { ScanStateManager } from '../scan/core/scanStateManager';
 import type { ScanStateStore } from '../scan/core/scanStateStore';
 import type { ScanUploadTokens } from '../scan/cluster-results/scan-upload-tokens';
 import {
+  DEFAULT_SCANNER_IMAGE_TAG,
   readClusterScanningConfig,
   type ClusterScanningConfig,
 } from './cluster-scanning.config';
@@ -191,7 +192,8 @@ describe('ClusterPodLauncher', () => {
     expect(h.inserted).toHaveLength(5);
     for (const row of h.inserted) {
       expect(ids.has(row.scanner.id)).toBe(true);
-      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:1\.1\.0$/);
+      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:[^:]+$/);
+      expect(row.image.endsWith(`:${DEFAULT_SCANNER_IMAGE_TAG}`)).toBe(true);
     }
   });
 
@@ -220,12 +222,14 @@ describe('ClusterPodLauncher', () => {
     const opengrep = h.inserted.find((r) =>
       r.podName.startsWith('cd-scan-opengrep-'),
     );
-    expect(opengrep.image).toBe('cybedefend-scanners/opengrep:1.1.0');
+    expect(opengrep.image).toBe(
+      `cybedefend-scanners/opengrep:${DEFAULT_SCANNER_IMAGE_TAG}`,
+    );
     const pod = pods(h).find(
       (p) => p.metadata.labels['cybedefend.io/adapter'] === 'opengrep',
     );
     expect(pod.spec.containers[0].image).toBe(
-      'registry.container-hub.example/acme/cybedefend-scanners/opengrep:1.1.0',
+      `registry.container-hub.example/acme/cybedefend-scanners/opengrep:${DEFAULT_SCANNER_IMAGE_TAG}`,
     );
   });
 

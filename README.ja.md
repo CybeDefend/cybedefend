@@ -280,7 +280,7 @@ SOC 2 と ISO 27001 の監査人が求める証跡を、あなたが作業して
 <br>
 
 ```yaml
-- uses: CybeDefend/cybedefend-scanners@v1.1.0
+- uses: CybeDefend/cybedefend-scanners@v1.2.0
   with:
     scanner: opengrep
     api-url: ${{ vars.CYBEDEFEND_API_URL }}
@@ -297,7 +297,7 @@ SOC 2 と ISO 27001 の監査人が求める証跡を、あなたが作業して
 
 ```yaml
 include:
-  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.1.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
+  - remote: https://raw.githubusercontent.com/CybeDefend/cybedefend-scanners/v1.2.0/templates/gitlab/cybedefend-scanners.gitlab-ci.yml
 
 sast:
   extends: .cybedefend-sast

@@ -15,7 +15,10 @@ import type { FileManagementService } from '../file/file-management.service';
 import type { ScanStateManager } from '../scan/core/scanStateManager';
 import type { ScanStateStore } from '../scan/core/scanStateStore';
 import { ScanUploadTokens } from '../scan/cluster-results/scan-upload-tokens';
-import { readClusterScanningConfig } from './cluster-scanning.config';
+import {
+  DEFAULT_SCANNER_IMAGE_TAG,
+  readClusterScanningConfig,
+} from './cluster-scanning.config';
 import type { CommunityKubeClient } from './kube-client';
 import {
   COMMUNITY_SCANNER_CATALOGUE,
@@ -143,7 +146,8 @@ describeLive('Community pod launcher on a real database', () => {
     expect(rows).toHaveLength(5);
     for (const row of rows) {
       expect(catalogueIds).toContain(row.scanner.id);
-      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:1\.1\.0$/);
+      expect(row.image).toMatch(/^cybedefend-scanners\/[a-z-]+:[^:]+$/);
+      expect(row.image.endsWith(`:${DEFAULT_SCANNER_IMAGE_TAG}`)).toBe(true);
       expect(row.podName).toBe(
         `cd-scan-${row.image.split(':')[0].replace('cybedefend-scanners/', '')}-${row.id}`,
       );

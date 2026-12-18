@@ -1,6 +1,7 @@
 import type { Repository } from 'typeorm';
 import type { Scanner } from 'src/entities/scanner.entity';
 import {
+  DEFAULT_SCANNER_IMAGE_TAG,
   readClusterScanningConfig,
   type ClusterScanningConfig,
 } from './cluster-scanning.config';
@@ -75,7 +76,7 @@ describe('storedImage and pullReference', () => {
 
   it('pulls from the configured registry and tag', () => {
     expect(pullReference(config(), 'opengrep')).toBe(
-      'ghcr.io/cybedefend/cybedefend-scanners/opengrep:1.1.0',
+      `ghcr.io/cybedefend/cybedefend-scanners/opengrep:${DEFAULT_SCANNER_IMAGE_TAG}`,
     );
     expect(
       pullReference(
@@ -173,19 +174,19 @@ describe('CommunityScannerCatalogue.seed', () => {
     expect(rows[0]).toEqual({
       id: '00000000-0000-4000-8000-0000000000c1',
       name: 'cybedefend-scanners/opengrep',
-      imageName: 'cybedefend-scanners/opengrep:1.1.0',
+      imageName: `cybedefend-scanners/opengrep:${DEFAULT_SCANNER_IMAGE_TAG}`,
       enabled: true,
       scannerType: 'sast',
       cpuRequest: '500m',
-      cpuLimit: '1',
-      memoryRequest: '1Gi',
+      cpuLimit: '2',
+      memoryRequest: '2Gi',
       memoryLimit: '4Gi',
       deletePodsOnFinish: true,
       deletePodsOnError: true,
     });
     expect(rows[1]).toMatchObject({
       name: 'cybedefend-scanners/zizmor',
-      imageName: 'cybedefend-scanners/zizmor:1.1.0',
+      imageName: `cybedefend-scanners/zizmor:${DEFAULT_SCANNER_IMAGE_TAG}`,
       scannerType: 'sast',
       cpuRequest: '100m',
       memoryLimit: '512Mi',

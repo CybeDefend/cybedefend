@@ -581,13 +581,26 @@ the branch shows only its vulnerable packages.
 
 | Project setting | Scanner | Image | CPU request / limit | Memory request / limit |
 |---|---|---|---|---|
-| SAST | Opengrep | `cybedefend-scanners/opengrep` | 500m / 1 | 1Gi / 2Gi |
+| SAST | Opengrep | `cybedefend-scanners/opengrep` | 500m / 2 | 2Gi / 8Gi |
 | SAST (CI/CD workflows) | zizmor | `cybedefend-scanners/zizmor` | 100m / 500m | 256Mi / 512Mi |
 | Secrets | Gitleaks | `cybedefend-scanners/gitleaks` | 250m / 500m | 512Mi / 1Gi |
 | IaC | Trivy (config) | `cybedefend-scanners/trivy-config` | 250m / 1 | 512Mi / 1Gi |
 | SCA | Trivy (filesystem) | `cybedefend-scanners/trivy-fs` | 500m / 1 | 1Gi / 2Gi |
 
 Every pod also requests 1Gi of `ephemeral-storage`, limited to 5Gi.
+
+Opengrep follows values from one file to another (a request parameter read in
+a controller and used in a query two files away) only when its pod may use
+4 GB of memory or more: below that, the image runs its rules one file at a
+time and says so in the pod's log. Measured needs are 1.5 to 4.5 GB for a
+repository of a few thousand files and 10 to 15 GB for a large TypeScript
+monorepo; under 2 GB even the file-by-file run can be killed. The 8Gi limit
+covers most repositories, and when the cross-file analysis runs out of memory
+or of time the scanner runs the rules again one file at a time, so the scan
+still ends with results. A cluster that cannot give 8Gi to one pod lowers it
+with `CYBEDEFEND_SCANNER_RESOURCES` (for example
+`{"opengrep":{"memoryLimit":"3Gi"}}`), at the cost of the cross-file
+findings.
 
 The scanners are open source, in the [`cybedefend-scanners`](https://github.com/CybeDefend/cybedefend-scanners)
 repository, which publishes their images as
@@ -979,11 +992,11 @@ Each variable is set in `.env`. An empty value counts as unset.
 | `CYBEDEFEND_SCANNER_KUBECONFIG_FILE` | unset | The kubeconfig, as a path inside the container: `/run/cybedefend-cluster/kubeconfig` for `cluster/kubeconfig`. |
 | `CYBEDEFEND_SCANNER_NAMESPACE` | unset | The namespace of the scan pods (a DNS label). |
 | `CYBEDEFEND_SCANNER_IMAGE_REGISTRY` | `ghcr.io/cybedefend` | Where the images are pulled from: `<registry>/cybedefend-scanners/<scanner>:<tag>`. Set it to your mirror of those images. |
-| `CYBEDEFEND_SCANNER_IMAGE_TAG` | `1.1.0` | The version of the images. The default is the one this release speaks; change it only to a version that the release notes name. |
+| `CYBEDEFEND_SCANNER_IMAGE_TAG` | `1.2.0` | The version of the images. The default is the one this release speaks; change it only to a version that the release notes name. |
 | `CYBEDEFEND_SCANNER_IMAGE_PULL_SECRET` | unset | The name of a `docker-registry` Secret, in the namespace, for a private registry. |
 | `CYBEDEFEND_SCANNER_MAX_CONCURRENT` | `2` | How many scans run at once (1 to 50). Each scan runs up to five pods. |
 | `CYBEDEFEND_SCANNER_MAX_CONCURRENT_PER_ORGANIZATION` | the maximum | How many scans of one organization run at once (1 to 50, never more than `CYBEDEFEND_SCANNER_MAX_CONCURRENT`). Lower it to reserve slots for the other organizations. |
-| `CYBEDEFEND_SCANNER_RESOURCES` | the table above | JSON that overrides the requests or limits of a scanner, for example `{"opengrep":{"memoryLimit":"4Gi"}}`. |
+| `CYBEDEFEND_SCANNER_RESOURCES` | the table above | JSON that overrides the requests or limits of a scanner, for example `{"opengrep":{"memoryLimit":"12Gi"}}`. |
 | `CYBEDEFEND_SCANNER_KEEP_PODS` | `false` | `true` keeps the pods and Secrets of finished scans, to read their logs; a pod past its deadline is deleted anyway. |
 | `CYBEDEFEND_SCANNER_ALLOW_INSECURE_TLS` | `false` | `true` accepts a kubeconfig with `insecure-skip-tls-verify: true` or an `http://` server: the API server is then not verified. For a test cluster only. |
 | `CYBEDEFEND_SCANNER_TRIVY_DB_REPOSITORY` | unset | Your mirror of Trivy's vulnerability database (`host[:port]/path[:tag]`), given to the SCA scanner as `TRIVY_DB_REPOSITORY`. Unset, Trivy downloads the public one. |
@@ -1220,12 +1233,12 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml build
 
 The scanners, from a clone of the `cybedefend-scanners` repository. `make images`
 tags them `cybedefend-scanners/<name>:dev`; tag them again with the name and
-version the instance asks for, `ghcr.io/cybedefend/cybedefend-scanners/<name>:1.1.0`
-(`1.1.0` is the default of `CYBEDEFEND_SCANNER_IMAGE_TAG`):
+version the instance asks for, `ghcr.io/cybedefend/cybedefend-scanners/<name>:1.2.0`
+(`1.2.0` is the default of `CYBEDEFEND_SCANNER_IMAGE_TAG`):
 
 ```bash
 make images
-for a in opengrep zizmor gitleaks trivy-config trivy-fs trivy-image; do docker tag "cybedefend-scanners/$a:dev" "ghcr.io/cybedefend/cybedefend-scanners/$a:1.1.0"; done
+for a in opengrep zizmor gitleaks trivy-config trivy-fs trivy-image; do docker tag "cybedefend-scanners/$a:dev" "ghcr.io/cybedefend/cybedefend-scanners/$a:1.2.0"; done
 ```
 
 OrbStack's Kubernetes shares Docker's image store, and the scan pods use

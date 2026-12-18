@@ -5,7 +5,10 @@ import {
   liveEnabled,
   LiveDatabase,
 } from 'src/core/db/live-database';
-import { readClusterScanningConfig } from './cluster-scanning.config';
+import {
+  DEFAULT_SCANNER_IMAGE_TAG,
+  readClusterScanningConfig,
+} from './cluster-scanning.config';
 import {
   COMMUNITY_SCANNER_CATALOGUE,
   CommunityScannerCatalogue,
@@ -73,41 +76,41 @@ describeLive('Community scanner seed on a real database', () => {
     expect(seeded.map((s) => [s.name, s.imageName, s.scannerType])).toEqual([
       [
         'cybedefend-scanners/opengrep',
-        'cybedefend-scanners/opengrep:1.1.0',
+        `cybedefend-scanners/opengrep:${DEFAULT_SCANNER_IMAGE_TAG}`,
         'sast',
       ],
       [
         'cybedefend-scanners/zizmor',
-        'cybedefend-scanners/zizmor:1.1.0',
+        `cybedefend-scanners/zizmor:${DEFAULT_SCANNER_IMAGE_TAG}`,
         'sast',
       ],
       [
         'cybedefend-scanners/gitleaks',
-        'cybedefend-scanners/gitleaks:1.1.0',
+        `cybedefend-scanners/gitleaks:${DEFAULT_SCANNER_IMAGE_TAG}`,
         'secret',
       ],
       [
         'cybedefend-scanners/trivy-config',
-        'cybedefend-scanners/trivy-config:1.1.0',
+        `cybedefend-scanners/trivy-config:${DEFAULT_SCANNER_IMAGE_TAG}`,
         'iac',
       ],
       [
         'cybedefend-scanners/trivy-fs',
-        'cybedefend-scanners/trivy-fs:1.1.0',
+        `cybedefend-scanners/trivy-fs:${DEFAULT_SCANNER_IMAGE_TAG}`,
         'sca',
       ],
     ]);
     expect(seeded.every((s) => s.enabled && s.deletePodsOnFinish)).toBe(true);
-    expect(seeded[0].memoryLimit).toBe('2Gi');
+    expect(seeded[0].memoryLimit).toBe('8Gi');
 
     await new CommunityScannerCatalogue(
       repo,
       readClusterScanningConfig({
         ...BASE,
-        CYBEDEFEND_SCANNER_IMAGE_TAG: '1.1.0',
+        CYBEDEFEND_SCANNER_IMAGE_TAG: '1.0.0',
         CYBEDEFEND_SCANNER_KEEP_PODS: 'true',
         CYBEDEFEND_SCANNER_RESOURCES: JSON.stringify({
-          opengrep: { memoryLimit: '6Gi', cpuLimit: '2' },
+          opengrep: { memoryLimit: '12Gi', cpuLimit: '3' },
         }),
       }),
     ).seed();
@@ -122,9 +125,9 @@ describeLive('Community scanner seed on a real database', () => {
       }),
     ).toEqual(others);
     expect(updated[0]).toMatchObject({
-      imageName: 'cybedefend-scanners/opengrep:1.1.0',
-      memoryLimit: '6Gi',
-      cpuLimit: '2',
+      imageName: 'cybedefend-scanners/opengrep:1.0.0',
+      memoryLimit: '12Gi',
+      cpuLimit: '3',
       deletePodsOnFinish: false,
       deletePodsOnError: false,
     });
