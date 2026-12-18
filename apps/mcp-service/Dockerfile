@@ -3,12 +3,12 @@
 # longer busts the pnpm install layer below. COPY --from is content-addressed, so it
 # re-converges on the identical stripped output even after the version changed.
 # cybedefend-ignore[CD-IAC-0210]: KICS <= 2.1 attaches to this first FROM the HEALTHCHECK missing from the final stage (same image); the health check is defined by the orchestrator, not the image: the Compose file declares the container's healthcheck, and a Kubernetes deployment uses its probes, which ignore Docker's HEALTHCHECK instruction
-FROM node:26.15.0-alpine3.24 AS deps-manifest
+FROM node:26.15.1-alpine3.24 AS deps-manifest
 WORKDIR /m
 COPY apps/mcp-service/package.json apps/mcp-service/pnpm-lock.yaml ./
 RUN node -e "const p=JSON.parse(require('fs').readFileSync('package.json'));p.version='0.0.0';require('fs').writeFileSync('package.json',JSON.stringify(p))"
 
-FROM node:26.15.0-alpine3.24 AS builder
+FROM node:26.15.1-alpine3.24 AS builder
 WORKDIR /app
 
 RUN addgroup -S -g 10001 appgroup && adduser -S -u 10001 -G appgroup appuser
@@ -39,7 +39,7 @@ WORKDIR /app
 
 # Production dependencies only, in a stage of their own: the running image takes
 # node_modules from here, without pnpm, its store or the dev dependencies.
-FROM node:26.15.0-alpine3.24 AS prod-deps
+FROM node:26.15.1-alpine3.24 AS prod-deps
 WORKDIR /app
 
 RUN npm install -g pnpm@10.34.9
@@ -51,7 +51,7 @@ WORKDIR /app/mcp-service
 RUN pnpm install --prod --frozen-lockfile
 
 # cybedefend-ignore[CD-IAC-0210]: The health check is defined by the orchestrator, not the image: the Compose file declares the container's healthcheck, and a Kubernetes deployment uses its probes, which ignore Docker's HEALTHCHECK instruction
-FROM node:26.15.0-alpine3.24
+FROM node:26.15.1-alpine3.24
 WORKDIR /app
 
 RUN addgroup -S -g 10001 appgroup && adduser -S -u 10001 -G appgroup appuser

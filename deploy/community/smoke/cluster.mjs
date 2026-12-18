@@ -540,7 +540,7 @@ export class KindCluster {
     this.wroteKubeconfig = true;
     run('docker', [
       'run', '--rm', '--label', CLUSTER_SMOKE_LABEL, '--network', 'none',
-      '-v', `${dirname(path)}:/cluster`, 'node:26.12.1-alpine3.24', 'chown', '10001:10001', `/cluster/${basename(path)}`,
+      '-v', `${dirname(path)}:/cluster`, 'node:26.15.1-alpine3.24', 'chown', '10001:10001', `/cluster/${basename(path)}`,
     ]);
     return text;
   }
