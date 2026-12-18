@@ -10,7 +10,7 @@
   "homepage": "https://github.com/CybeDefend/cybedefend",
   "repository": "https://github.com/CybeDefend/cybedefend",
   "license": "AGPL-3.0-only",
-  "logo": "assets/icon.png",
+  "logo": ".claude-plugin/icon.png",
   "keywords": [
     "security",
     "appsec",

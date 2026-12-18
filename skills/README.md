@@ -37,8 +37,9 @@ npx skills add CybeDefend/cybedefend -g
 
 ## What it runs, what it sends
 
-Everything stays on your machine. No account, no API key, no other model: the
-AI part is the coding agent you already use.
+Everything stays on your machine. Nothing is sent to CybeDefend: no account,
+no API key, no telemetry, no other model. The AI part is the coding agent you
+already use.
 
 - **Docker.** The first run starts the open source CybeDefend dashboard with
   Docker Compose on this machine, in `~/.cybedefend/appsec`. It downloads the
