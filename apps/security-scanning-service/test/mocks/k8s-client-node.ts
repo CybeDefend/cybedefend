@@ -8,6 +8,8 @@ export class KubeConfig {
   loadFromOptions(_opts: any) {}
   loadFromDefault() {}
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  loadFromCluster(_pathPrefix?: string) {}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   loadFromFile(_file: string) {}
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   loadFromString(_s: string) {}

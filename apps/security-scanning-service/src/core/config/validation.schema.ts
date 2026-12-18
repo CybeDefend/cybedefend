@@ -41,8 +41,12 @@ export const validationSchema = Joi.object({
   // management that reads it is closed.
   KUBERNETES_ENV: Joi.when('CYBEDEFEND_EDITION', {
     is: 'community',
-    then: Joi.string().valid('local', 'gke', 'kubeconfig').optional(), // NOSONAR - 'then' is part of Joi's conditional validation API
-    otherwise: Joi.string().valid('local', 'gke', 'kubeconfig').required(),
+    then: Joi.string()
+      .valid('local', 'gke', 'kubeconfig', 'in-cluster')
+      .optional(), // NOSONAR - 'then' is part of Joi's conditional validation API
+    otherwise: Joi.string()
+      .valid('local', 'gke', 'kubeconfig', 'in-cluster')
+      .required(),
   }),
   KUBERNETES_LOCAL_CONTEXT: Joi.when('KUBERNETES_ENV', {
     is: 'local',
@@ -94,8 +98,10 @@ export const validationSchema = Joi.object({
     then: Joi.string().required(), // NOSONAR - 'then' is part of Joi's conditional validation API
     otherwise: Joi.optional(),
   }),
+  // The scanner images come from this registry in the kubeconfig and
+  // in-cluster modes (kubernete.service.ts usesScanImageRegistry).
   SCAN_IMAGE_REGISTRY: Joi.when('KUBERNETES_ENV', {
-    is: 'kubeconfig',
+    is: Joi.valid('kubeconfig', 'in-cluster').required(),
     then: Joi.string().required(), // NOSONAR - 'then' is part of Joi's conditional validation API
     otherwise: Joi.optional(),
   }),
